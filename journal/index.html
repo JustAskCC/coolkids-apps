@@ -153,6 +153,53 @@ footer{text-align:center;font-size:13px;font-weight:600;color:var(--soft);paddin
 .bcard img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid var(--bc);display:block;margin:0 auto 8px}
 .bcard b{display:block;font-weight:900;font-size:16px}
 .bcard small{display:block;font-size:12px;color:var(--soft);line-height:1.3;margin-top:3px}
+/* writing coach */
+.coach-btn{width:100%;margin-top:12px;border-radius:18px;padding:14px;font-weight:900;font-size:16px;background:#E6F7F4;box-shadow:0 4px 0 #BCE9E1}
+.coach{margin-top:14px;border-radius:24px;padding:18px;background:#fff;border:3px solid var(--bc,#12B5A6);box-shadow:0 6px 0 #EEE7DA}
+.coach .rh{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.coach .rh img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--bc)}
+.coach .rh b{display:block;font-weight:900;font-size:18px}
+.coach .rh small{color:var(--soft);font-size:13px}
+.coach h3{font-size:15px;font-weight:900;margin:14px 0 6px}
+.coach ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.coach li{border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.45;font-weight:600}
+.coach li b{display:block;font-weight:900}
+.coach .glow li{background:#E5F8EA}
+.coach .grow li{background:#FFF3C4}
+.coach .note{font-size:13px;color:var(--soft);margin:12px 0 0}
+/* look it up */
+.lu-open{margin:16px 0 0;background:#E6F7F4;box-shadow:0 4px 0 #BCE9E1}
+.lookup{margin-top:12px;border:3px solid var(--teal);border-radius:22px;padding:14px;background:#F4FBFA}
+.lu-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lu-top .grow{flex:1}
+.lu-tab{border-radius:999px;padding:9px 15px;font-weight:900;background:#fff;box-shadow:0 3px 0 #DDEFEC}
+.lu-tab[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:0 3px 0 #0C8A7E}
+.lu-form{display:flex;gap:8px;margin-top:12px}
+.lu-form input{flex:1;min-width:0;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;background:#fff}
+.lu-form input:focus{border-color:var(--teal);outline:none}
+.lu-level{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--soft)}
+.lu-help{font-size:13px;color:var(--soft);margin:8px 2px 0}
+.lu-out{max-height:420px;overflow:auto;margin-top:10px}
+.lu-msg{font-size:15px;margin:6px 2px}
+.lu-res{display:block;width:100%;text-align:left;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:0 3px 0 #DDEFEC}
+.lu-res b{display:block;font-weight:900;font-size:16px}
+.lu-res span{display:block;font-size:13px;color:var(--soft);font-weight:600;line-height:1.4;margin-top:2px}
+.lu-art{background:#fff;border-radius:16px;padding:14px 16px;margin-top:10px;line-height:1.65;font-weight:500}
+.lu-art h3{font-weight:900;font-size:22px;margin:0 0 8px}
+.lu-art h4{font-weight:900;font-size:16px;margin:14px 0 4px}
+.lu-art p{margin:0 0 10px}
+.lu-src{font-size:13px;color:var(--soft)}
+.lu-src a{color:var(--purpleD)}
+.lu-word{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:12px 14px}
+.lu-word h3{margin:0;font-weight:900;font-size:26px}
+.lu-word span{color:var(--soft)}
+.lu-pos{font-weight:900;color:var(--teal);margin:12px 2px 4px}
+.lu-defs{margin:0;padding-left:1.4em;font-weight:500;line-height:1.5}
+.lu-defs li{margin:4px 0}
+.lu-defs i{display:block;color:var(--soft);font-size:14px}
+.lu-chips{display:flex;flex-wrap:wrap;gap:6px}
+.lu-chip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px}
+.lu-chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 @media(max-width:700px){.bgrid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:450px){.bgrid{grid-template-columns:repeat(2,1fr)}.bcard img{width:70px;height:70px}}
 @media(max-width:700px){.smalls:not(.two){grid-template-columns:1fr}.choices{grid-template-columns:1fr}.choice img{width:64px;height:64px}}
@@ -229,11 +276,21 @@ footer{text-align:center;font-size:13px;font-weight:600;color:var(--soft);paddin
       <input class="title" id="title" placeholder="My thoughts today" autocomplete="off" maxlength="80">
 
       <div class="bubble-row" id="bubbleRow"><img id="bubbleImg" alt=""><div class="bubble" id="bubble" role="status" aria-live="polite"></div></div>
+      <button class="btn lu-open" id="luToggle" type="button" aria-expanded="false" aria-controls="lookup">🔎 Look it up: facts and words</button>
+      <div class="lookup hidden" id="lookup">
+        <div class="lu-top"><button class="lu-tab" data-lutab="facts" type="button">🌍 Facts</button><button class="lu-tab" data-lutab="words" type="button">📖 Words</button><span class="grow"></span><button class="btn" id="luClose" type="button" aria-label="Close look it up">✕</button></div>
+        <form class="lu-form" id="luForm"><input id="luQ" type="search" autocomplete="off" aria-label="What do you want to look up?"><button class="btn primary" type="submit">Search</button></form>
+        <div class="lu-level" id="luLevel"><span>Reading level:</span><button class="lu-chip" data-wiki="simple" aria-pressed="true" type="button">Easy</button><button class="lu-chip" data-wiki="en" aria-pressed="false" type="button">More detail</button></div>
+        <p class="lu-help" id="luHelp"></p>
+        <div class="lu-out" id="luOut"></div>
+      </div>
       <label class="lbl" for="body">Your writing</label>
       <textarea id="body" placeholder="Start anywhere. There is no perfect way to write." spellcheck="true"></textarea>
       <div class="meter hidden" id="meter" aria-hidden="true"><i id="meterFill"></i></div>
       <div class="stats"><span id="count">0 words</span><span id="goalNote"></span></div>
 
+      <button class="coach-btn" id="coachBtn" type="button">✍️ Check my writing</button>
+      <div id="coachOut" aria-live="polite"></div>
       <div id="checkArea" class="hidden">
         <label class="lbl">Before I finish</label>
         <div class="checks" id="checks"></div>
@@ -265,7 +322,10 @@ footer{text-align:center;font-size:13px;font-weight:600;color:var(--soft);paddin
 
 <script src="buddies.js"></script>
 <script src="answers.js"></script>
+<script src="answers_more.js"></script>
 <script src="calendar.js"></script>
+<script src="coach.js"></script>
+<script src="lookup.js" defer></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -516,6 +576,21 @@ $("new").onclick = ()=>{
   $("status").textContent = ""; render();
 };
 
+/* ---------- writing coach (coach.js) ---------- */
+function runCoach(){
+  const out = $("coachOut"), w = words(d.body);
+  if (w < 10) { out.innerHTML = '<p class="status" style="color:var(--soft)">Write at least a few sentences first, then I can give you feedback.</p>'; return; }
+  const c = cfg() || {}, b = buddy() || {name:"Coach", color:"#12B5A6", id:null};
+  const fb = window.coachFeedback(d.body, {goalWords:c.words?c.words[0]:0, goalParas:c.paragraphs||0, goalSentences:c.sentences?c.sentences[0]:0, grade:d.mode==="cal"?(state.grade ?? 1):(d.mode==="chloe"?2:1)});
+  const li = a => a.map(x=>'<li><b>'+esc(x.h)+'</b>'+x.p+'</li>').join("");
+  out.innerHTML = '<div class="coach pop" style="--bc:'+b.color+'"><div class="rh">'+(b.id?'<img src="buddies/'+b.id+'.jpg" alt="">':'')+'<div><b>'+esc(b.name)+'\'s writing tips</b><small>'+fb.words+' words checked</small></div></div>'+
+    (fb.glows.length?'<h3>⭐ What you did well</h3><ul class="glow">'+li(fb.glows)+'</ul>':'')+
+    (fb.grows.length?'<h3>🌱 Try this next</h3><ul class="grow">'+li(fb.grows)+'</ul>':'')+
+    '<p class="note">Make your changes, then tap Check my writing again to see what changed.</p></div>';
+}
+$("coachBtn").onclick = runCoach;
+$("new").addEventListener("click", ()=>{ $("coachOut").innerHTML = ""; });
+
 /* ---------- archive ---------- */
 const MODE_LABEL = {cal:["Calendar","#FF8A1F"],daily:["Prompt","#E0A800"],starter:["Sentence","#FF6B57"],free:["Free write","#12B5A6"],chloe:["6th grade","#8B3DFF"],carter:["4th grade","#1E5BFF"]};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -563,7 +638,10 @@ const GOALS = [
  {name:"Grades 7 and up", goalHtml:"<b>Today's goal:</b> 250 to 350 words in 3 paragraphs. Open strong, back up your ideas and finish with a clear conclusion.", words:[250,350], paragraphs:3, checks:["Strong opening","Clear main idea","Evidence or examples","Strong conclusion","Grammar and spelling"]}
 ];
 function cfg(){ if (CHALLENGES[d.mode]) return CHALLENGES[d.mode]; if (d.mode==="cal") return GOALS[state.grade ?? 1]; return null; }
-function refText(ref){ if (!ref) return ""; const p = ref.split(":"); if (p[0]==="daily") return (ANSWERS.daily[+p[1]]||[])[+p[2]] || ""; return (ANSWERS[p[0]]||[])[+p[1]] || ""; }
+/* Older writers (grades 5 and up) get the longer buddy entry, so the buddy writes about as much as they do. */
+function bigWriter(){ return d.mode==="chloe" || (d.mode!=="carter" && (state.grade ?? 1) >= 2); }
+function withMore(text, extra){ return (text && extra && bigWriter()) ? text+"\n\n"+extra : (text||""); }
+function refText(ref){ if (!ref) return ""; const p = ref.split(":"); if (p[0]==="daily") return withMore((ANSWERS.daily[+p[1]]||[])[+p[2]], (((window.ANSWERS_MORE||{}).daily||[])[+p[1]]||[])[+p[2]]); return withMore((ANSWERS[p[0]]||[])[+p[1]], ((window.ANSWERS_MORE||{})[p[0]]||[])[+p[1]]); }
 function ymd(dt){ return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"); }
 let calView = null;
 function renderCal(){
@@ -625,13 +703,13 @@ function cheer(force){
 function buddyAnswer(e){
   e = e || d;
   if (e.mode==="cal") return {about:"", text:refText(e.ref)};
-  if (CHALLENGES[e.mode]) return {about:"", text:ANSWERS[e.mode][e.idx]};
-  if (e.mode==="daily" && e.pidx!=null) return {about:"", text:ANSWERS.daily[e.lvl ?? 1][e.pidx]};
-  if (e.mode==="starter" && e.pidx!=null) return {about:"", text:ANSWERS.starters[e.pidx]};
+  if (CHALLENGES[e.mode]) return {about:"", text:withMore(ANSWERS[e.mode][e.idx], ((window.ANSWERS_MORE||{})[e.mode]||[])[e.idx])};
+  if (e.mode==="daily" && e.pidx!=null) return {about:"", text:withMore(ANSWERS.daily[e.lvl ?? 1][e.pidx], (((window.ANSWERS_MORE||{}).daily||[])[e.lvl ?? 1]||[])[e.pidx])};
+  if (e.mode==="starter" && e.pidx!=null) return {about:"", text:withMore(ANSWERS.starters[e.pidx], ((window.ANSWERS_MORE||{}).starters||[])[e.pidx])};
   const [y,mo,da] = today().split("-").map(Number), ce = CALENDAR[mo][da-1], t = refText(ce[2]);
   if (t) return {about:"You did a free write, so I wrote about today's prompt: \u201c"+ce[1]+"\u201d", text:t};
   const i = dayNum()%12;
-  return {about:"You did a free write, so I wrote about this: \u201c"+AGE_PROMPTS[1][i]+"\u201d", text:ANSWERS.daily[1][i]};
+  return {about:"You did a free write, so I wrote about this: \u201c"+AGE_PROMPTS[1][i]+"\u201d", text:withMore(ANSWERS.daily[1][i], (((window.ANSWERS_MORE||{}).daily||[])[1]||[])[i])};
 }
 function showReveal(animate){
   const b = BUDDIES.find(x=>x.id===(isSaved() && d.buddy ? d.buddy : state.buddy)) || buddy();
