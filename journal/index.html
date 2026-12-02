@@ -205,6 +205,7 @@ footer{text-align:center;font-size:13px;font-weight:600;color:var(--soft);paddin
 @media(max-width:700px){.smalls:not(.two){grid-template-columns:1fr}.choices{grid-template-columns:1fr}.choice img{width:64px;height:64px}}
 @media(max-width:450px){.card{padding:16px;border-radius:22px}.brand span{display:none}textarea{font-size:17px}.days button{font-size:12px}.days button small{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.applogo{margin:6px 0 8px}.applogo img{display:block;width:clamp(190px,36vw,300px);height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
 </style>
 </head>
 <body>
@@ -218,7 +219,7 @@ footer{text-align:center;font-size:13px;font-weight:600;color:var(--soft);paddin
       <a class="homepill" href="../">🏠 All apps</a>
       <button class="pill dark" id="archiveBtn" type="button">📚 My entries</button>
     </div>
-    <h1>My <b>Journal</b></h1>
+    <h1 class="applogo"><img src="../assets/logos/journal.webp" alt="Cool Kids University Journal"></h1>
     <p class="lead">My thoughts. My ideas. My story.</p>
   </div>
 </header>
