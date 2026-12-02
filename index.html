@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cool Kids University Apps</title>
-<meta name="description" content="Learning apps starring the Cool Kids from Cool Kids University. Where stories spark learning.">
+<meta name="description" content="Learning apps starring the Cool Kids from Cool Kids University. Which Cool Kid are you? Where stories spark learning.">
 <meta name="theme-color" content="#FFB020">
 <link rel="icon" type="image/png" href="assets/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,156 +14,245 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--cream)}
 a{color:inherit}
+button{font-family:inherit;color:inherit}
 .wrap{max-width:1040px;margin:0 auto;position:relative;padding:0 20px}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
 /* hero */
-.hero{background:linear-gradient(160deg,#FFD84A 0%,#FFB624 55%,#FF9A1F 100%);position:relative;overflow:hidden;padding:22px 0 0}
+.hero{position:relative;background:var(--cream)}
+.heroimg{position:relative;height:clamp(230px,50vw,540px);overflow:hidden;background:#bcdcf2}
+.bgimg{width:100%;height:100%;object-fit:cover;object-position:50% 6%;display:block}
+.heroimg .brand{position:absolute;top:14px;left:max(14px,calc((100vw - 1040px)/2 + 20px));background:#fff;border-radius:18px;padding:6px 16px 6px 6px;box-shadow:0 4px 0 rgba(0,0,0,.2);z-index:2}
+.heroimg .brand img{width:44px;height:44px}
+.heroimg .brand span{font-size:12px}
 .deco{position:absolute;pointer-events:none}
-.star{color:#fff;opacity:.75;font-size:30px;line-height:1}
+.star{color:#fff;opacity:.8;line-height:1}
 .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{width:56px;height:56px;border-radius:16px;background:#fff;object-fit:contain;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .brand span{font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-.heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;padding-bottom:30px}
-.hi{display:inline-block;background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;box-shadow:0 4px 0 rgba(0,0,0,.12);margin-top:30px}
-h1{font-size:clamp(40px,7vw,68px);font-weight:900;line-height:1;margin:16px 0 14px;letter-spacing:-.015em}
-h1 b{color:var(--purple);display:inline-block;transform:rotate(-2deg);text-shadow:0 4px 0 rgba(255,255,255,.55)}
-.lead{font-size:clamp(16px,2.4vw,20px);font-weight:700;line-height:1.45;margin:0;max-width:480px}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--purple);color:#fff;text-decoration:none;font-weight:900;font-size:18px;padding:15px 26px;border-radius:999px;box-shadow:0 6px 0 var(--purpleD);transition:transform .15s}
-.cta:hover{transform:translateY(-3px)}
-.cta:active{transform:translateY(3px);box-shadow:0 3px 0 var(--purpleD)}
-.crew{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;justify-items:center}
-.kid{display:flex;flex-direction:column;align-items:center;gap:6px;transform:rotate(var(--r));animation:bob 4s ease-in-out infinite;animation-delay:calc(var(--r) * -.2s)}
-.kid img{width:min(104px,24vw);height:min(104px,24vw);border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 7px 0 rgba(0,0,0,.14)}
-.kid b{font-size:12px;font-weight:900;background:#fff;border-radius:999px;padding:3px 11px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
-@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
-.wave{display:block;width:100%;height:56px;margin-top:-1px}
-/* featured */
-main{position:relative;margin-top:-6px;padding-bottom:50px}
-.feature{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;text-decoration:none;color:#fff;border-radius:36px;padding:26px 32px;background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.18),transparent 45%),linear-gradient(135deg,#8B3DFF,#5A1FC2 60%,#1E5BFF);box-shadow:0 10px 0 #43179B;position:relative;overflow:hidden;transition:transform .15s}
-.feature:hover{transform:translateY(-4px)}
-.feature:focus-visible,.tile:focus-visible,.cta:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
-.feature .logo{width:min(210px,34vw);filter:drop-shadow(0 12px 16px rgba(0,0,0,.4));animation:bob 5s ease-in-out infinite}
-.badge{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:900;font-size:12px;letter-spacing:.1em;padding:5px 12px;border-radius:999px}
-.feature h2{font-size:clamp(28px,5vw,42px);font-weight:900;margin:10px 0 8px;line-height:1.05}
-.feature p{margin:0;font-size:clamp(15px,2.2vw,18px);font-weight:600;line-height:1.45;max-width:440px;opacity:.95}
-.feature .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--yellow);color:var(--ink);font-weight:900;font-size:18px;padding:14px 26px;border-radius:999px;box-shadow:0 6px 0 #C79A00}
-/* sections */
+.intro{text-align:center;margin-top:8px}
+.hi{display:inline-block;border:3px solid #FFC914;background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+h1{font-size:clamp(38px,7vw,70px);font-weight:900;line-height:1.02;margin:14px 0 12px;letter-spacing:-.015em}
+h1 b{color:var(--purple);display:inline-block;transform:rotate(-2deg);text-shadow:0 4px 0 rgba(255,255,255,.6)}
+.lead{font-size:clamp(16px,2.4vw,20px);font-weight:700;line-height:1.45;margin:0 auto;max-width:560px}
+.quizbtn{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--purple);color:#fff;border:0;cursor:pointer;font-weight:900;font-size:17px;padding:13px 24px;border-radius:999px;box-shadow:0 6px 0 var(--purpleD);transition:transform .15s}
+.quizbtn:hover{transform:translateY(-3px) rotate(-1deg)}
+.quizbtn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--purpleD)}
+/* stage */
+.stage{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;margin-top:28px;position:relative;z-index:1}
+.kid{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+.figwrap{position:relative;width:100%;height:calc(var(--s) * 330px);display:flex;align-items:flex-end;justify-content:center}
+.blob{position:absolute;left:50%;bottom:0;width:min(100%,calc(var(--s) * 290px));aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 42%),var(--col);box-shadow:0 8px 0 rgba(0,0,0,.14);transition:transform .25s}
+.fig{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(0,0,0,.28));transition:transform .25s;transform-origin:50% 100%;animation:bob 4.5s ease-in-out infinite;animation-delay:calc(var(--d) * -1s)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.kid:hover .fig{transform:scale(1.06) rotate(-1.5deg)}
+.kid:hover .blob{transform:scale(1.05)}
+.label{margin-top:12px;background:#fff;border-radius:20px;padding:8px 12px 9px;box-shadow:0 5px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;min-width:82%;transition:background .2s,transform .2s}
+.label b{font-size:19px;font-weight:900;line-height:1.1}
+.label i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--col);line-height:1.3}
+.kid[aria-pressed="true"] .label{background:var(--col);transform:translateY(-3px)}
+.kid[aria-pressed="true"] .label b,.kid[aria-pressed="true"] .label i{color:#fff}
+.kid[aria-pressed="true"] .fig{transform:scale(1.1)}
+.kid[aria-pressed="true"] .blob{transform:scale(1.1)}
+.stage.has .kid[aria-pressed="false"]{opacity:.78}
+.wave{display:block;width:100%;height:50px;position:absolute;left:0;bottom:-1px}
+/* picks */
+main{position:relative;padding-bottom:50px}
+.picks{margin-top:18px;background:#fff;border-radius:34px;box-shadow:0 10px 0 rgba(31,36,64,.1);padding:22px;border:5px solid var(--col,#fff);transition:border-color .25s}
+.empty{text-align:center;padding:10px 6px}
+.empty .arrow{font-size:34px;display:block;animation:bob 1.6s ease-in-out infinite}
+.empty h2{font-size:clamp(22px,4vw,28px);font-weight:900;margin:6px 0 6px}
+.empty p{margin:0;font-size:16px;font-weight:600;color:var(--soft)}
+.who{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.avatar{display:block;width:84px;height:84px;border-radius:50%;flex:none;border:5px solid var(--col);background:#fff;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.14)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.bubble{position:relative;background:var(--tint);border-radius:22px;padding:12px 18px;flex:1}
+.bubble::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right-color:var(--tint)}
+.bubble h2{margin:0;font-size:clamp(20px,3.6vw,26px);font-weight:900;line-height:1.15}
+.bubble h2 em{font-style:normal;color:var(--col)}
+.bubble p{margin:4px 0 0;font-size:15px;font-weight:600;line-height:1.4;color:var(--soft)}
+.pickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pick{display:flex;gap:12px;align-items:center;padding:12px 14px 12px 10px;border-radius:26px;background:linear-gradient(160deg,var(--a),var(--b));text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.14);transition:transform .15s;position:relative}
+.pick:hover{transform:translateY(-4px) rotate(-.5deg)}
+.pick img{width:84px;height:auto;flex:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.pick b{display:block;font-size:17px;font-weight:900;line-height:1.15}
+.pick span.l{display:block;font-size:13px;font-weight:600;color:var(--soft);line-height:1.3;margin:3px 0 8px}
+.pick span.go{display:inline-flex;align-items:center;gap:6px;background:var(--c);color:#fff;font-weight:900;font-size:14px;padding:6px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.num{position:absolute;top:-8px;left:-6px;width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:900;font-size:14px;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+/* all apps */
 .sec{margin-top:44px}
 .sec h2{font-size:clamp(24px,4vw,30px);font-weight:900;margin:0 0 16px;display:flex;align-items:center;gap:12px}
-.pill{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:16px;font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.14)}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.tile{background:#fff;border-radius:32px;padding:12px 12px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;text-decoration:none;box-shadow:0 8px 0 rgba(31,36,64,.1);transition:transform .18s,box-shadow .18s;animation:rise .5s both;animation-delay:calc(var(--i) * 70ms)}
+.pill{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:16px;font-size:24px;background:#FFD9A0;box-shadow:0 4px 0 rgba(0,0,0,.14)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{background:#fff;border-radius:30px;padding:10px 10px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;text-decoration:none;box-shadow:0 8px 0 rgba(31,36,64,.1);transition:transform .18s,box-shadow .18s;position:relative}
 .tile:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 14px 0 rgba(31,36,64,.1)}
 .tile:active{transform:translateY(2px);box-shadow:0 4px 0 rgba(31,36,64,.1)}
-.art{width:100%;aspect-ratio:1/.85;border-radius:24px;display:grid;place-items:center;margin-bottom:8px;background:radial-gradient(circle at 50% 42%,#fff 0,rgba(255,255,255,0) 58%),radial-gradient(rgba(255,255,255,.55) 2px,transparent 2.5px) 0 0/18px 18px,linear-gradient(160deg,var(--a),var(--b))}
-.art img{width:70%;height:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25));transition:transform .25s}
+.art{width:100%;aspect-ratio:1/.85;border-radius:22px;display:grid;place-items:center;margin-bottom:6px;background:radial-gradient(circle at 50% 42%,#fff 0,rgba(255,255,255,0) 58%),radial-gradient(rgba(255,255,255,.55) 2px,transparent 2.5px) 0 0/18px 18px,linear-gradient(160deg,var(--a),var(--b))}
+.art img{width:72%;height:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25));transition:transform .25s}
 .tile:hover .art img{transform:scale(1.09) rotate(-3deg)}
-.name{font-size:20px;font-weight:900;line-height:1.15;padding:0 6px}
-.line{font-size:14px;font-weight:600;color:var(--soft);line-height:1.35;padding:0 8px;margin-bottom:10px}
-.play{margin-top:auto;width:calc(100% - 12px);min-height:50px;border-radius:25px;background:var(--c);color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 0 rgba(0,0,0,.28)}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.name{font-size:18px;font-weight:900;line-height:1.15;padding:0 4px}
+.line{font-size:13px;font-weight:600;color:var(--soft);line-height:1.35;padding:0 6px;margin-bottom:8px}
+.play{margin-top:auto;width:calc(100% - 8px);min-height:46px;border-radius:23px;background:var(--c);color:#fff;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 0 rgba(0,0,0,.28)}
+.tile .star{display:none}
+.tile.picked{outline:4px solid var(--kc);outline-offset:-2px}
+.tile.picked .star{display:grid;position:absolute;top:-10px;right:-8px;z-index:2;background:var(--kc);color:#fff;font-weight:900;font-size:12px;padding:5px 11px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.25);opacity:1}
 footer{text-align:center;padding:0 20px 44px;font-size:14px;font-weight:700;color:var(--soft);line-height:1.7}
 footer .hearts{font-size:22px;display:block;margin-bottom:4px}
+/* quiz */
+dialog{border:0;border-radius:32px;padding:0;width:calc(100% - 28px);max-width:560px;box-shadow:0 14px 0 rgba(0,0,0,.25);color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(31,36,64,.62)}
+.qin{padding:24px 22px 26px}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.dots{display:flex;gap:8px}
+.dots i{width:30px;height:10px;border-radius:6px;background:#E4E7F5}
+.dots i.on{background:var(--purple)}
+.x{border:0;background:#F0F1F9;width:40px;height:40px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer}
+.q{font-size:clamp(22px,4.5vw,28px);font-weight:900;line-height:1.15;margin:0 0 14px}
+.ans{display:flex;flex-direction:column;gap:10px}
+.ans button{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:3px solid #E4E7F5;border-radius:22px;padding:11px 14px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 0 #E4E7F5;transition:transform .12s,border-color .12s}
+.ans button:hover{border-color:var(--purple);transform:translateY(-2px)}
+.ans button span{font-size:26px;width:42px;height:42px;display:grid;place-items:center;background:#F6F0FF;border-radius:14px;flex:none}
+.res{text-align:center}
+.res .avatar{width:130px;height:130px;margin:0 auto 10px}
+.res h2{font-size:clamp(24px,5vw,32px);font-weight:900;margin:0 0 6px;line-height:1.1}
+.res h2 em{font-style:normal;color:var(--col)}
+.res p{margin:0 auto 16px;font-size:16px;font-weight:600;color:var(--soft);max-width:420px;line-height:1.45}
+.res .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;cursor:pointer;font-weight:900;font-size:16px;padding:13px 22px;border-radius:999px;box-shadow:0 5px 0 rgba(0,0,0,.25);color:#fff;background:var(--col,var(--purple))}
+.btn.alt{background:#F0F1F9;color:var(--ink);box-shadow:0 5px 0 #D8DBEE}
 @media(max-width:760px){
- .heroGrid{grid-template-columns:1fr;gap:6px;padding-bottom:22px}
- .crew{grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
- .kid img{width:min(56px,14vw);height:min(56px,14vw);border-width:3px}
- .kid b{display:none}
- .feature{grid-template-columns:1fr;text-align:center;justify-items:center;padding:22px 20px 26px;gap:8px}
- .feature .logo{width:min(190px,56vw)}
+ .stage{grid-template-columns:repeat(2,1fr);gap:18px 12px}
+ .figwrap{height:calc(var(--s) * 215px)}
+ .blob{width:min(100%,calc(var(--s) * 190px))}
+ .label b{font-size:17px}
+ .pickgrid{grid-template-columns:1fr}
+ .picks{padding:16px;border-radius:28px}
+ .avatar{width:68px;height:68px}
  .tiles{grid-template-columns:repeat(2,1fr);gap:14px}
- .tile{padding:9px 9px 12px;border-radius:26px}
- .name{font-size:16px} .line{font-size:12.5px}
- .play{min-height:44px;font-size:15px}
  .tile:last-child:nth-child(odd){grid-column:1/-1}
  .tile:last-child:nth-child(odd) .art{aspect-ratio:2.3/1}
  .tile:last-child:nth-child(odd) .art img{width:36%}
+ .name{font-size:16px}.line{font-size:12.5px}.play{min-height:42px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="hero">
-  <span class="deco star" style="top:70px;left:46%">★</span>
-  <span class="deco star" style="top:200px;left:4%;font-size:22px">★</span>
-  <span class="deco star" style="bottom:90px;left:52%;font-size:20px">★</span>
-  <span class="deco" style="top:-50px;right:-40px;width:210px;height:210px;border-radius:50%;background:#FF7A1F;opacity:.45"></span>
-  <span class="deco" style="bottom:20px;left:-50px;width:150px;height:150px;border-radius:44px;background:#FF6B57;opacity:.3;transform:rotate(18deg)"></span>
-  <div class="wrap">
+  <div class="heroimg">
+    <img class="bgimg" src="assets/hero-campus.webp" alt="The Cool Kids and their teachers outside Cool Kids University" fetchpriority="high">
     <a class="brand" href="https://coolkidsuniversity.com"><img src="assets/logo.png" alt=""><span>Cool Kids University</span></a>
-    <div class="heroGrid">
-      <div>
-        <span class="hi" id="hi">👋 Hi there!</span>
-        <h1>Let's play and <b>learn!</b></h1>
-        <p class="lead">Tap an app to start. Read, write, play math, think ahead and make music with the Cool Kids.</p>
-        <a class="cta" href="learnwithbailey/">Start with Bailey <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="crew" aria-hidden="true"><span class="kid" style="--r:-6deg"><img src="journal/buddies/chloe.jpg" alt=""><b>Chloe</b></span><span class="kid" style="--r:5deg"><img src="journal/buddies/carter.jpg" alt=""><b>Carter</b></span><span class="kid" style="--r:-3deg"><img src="journal/buddies/malik.jpg" alt=""><b>Malik</b></span><span class="kid" style="--r:6deg"><img src="journal/buddies/nyla.jpg" alt=""><b>Nyla</b></span><span class="kid" style="--r:-5deg"><img src="journal/buddies/maya.jpg" alt=""><b>Maya</b></span><span class="kid" style="--r:4deg"><img src="journal/buddies/kaito.jpg" alt=""><b>Kaito</b></span></div>
-    </div>
+    <svg class="wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C180 66 360 0 540 20s360 50 540 18 270-32 360-10V54H0Z" fill="#FFF8EC"/></svg>
   </div>
-  <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28C180 70 360 0 540 22s360 52 540 20 270-34 360-12V56H0Z" fill="#FFF8EC"/></svg>
+  <div class="wrap">
+    <div class="intro">
+      <span class="hi" id="hi">👋 Hi there!</span>
+      <h1>Which <b>Cool Kid</b> are you?</h1>
+      <p class="lead">Tap your favorite and see the apps made for you. Not sure? Take the quick quiz!</p>
+      <button class="quizbtn" id="openQuiz" type="button">🎲 Take the quiz</button>
+    </div>
+    <div class="stage" id="stage" role="group" aria-label="Pick a Cool Kid"></div>
+  </div>
 </header>
 <main>
   <div class="wrap">
-    <a class="feature" href="learnwithbailey/">
-      <img class="logo" src="assets/logos/learnwithbailey.webp" alt="">
-      <div>
-        <span class="badge">START HERE</span>
-        <h2>Learn with Bailey</h2>
-        <p>Practice letter sounds, build words and read short stories with Bailey. Earn stars as you go!</p>
-        <span class="go">Let's read! <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F2440" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-    </a>
-      <section class="sec">
-        <h2><span class="pill" style="background:#B6EFCB" aria-hidden="true">🧠</span>Learn and explore</h2>
-        <div class="tiles">
-        <a class="tile" href="dictionary/" style="--a:#BFE3FF;--b:#EAF5FF;--c:#1E5BFF;--i:1">
-          <span class="art"><img src="assets/logos/dictionary.webp" alt=""></span>
-          <span class="name">Cool Kids Dictionary</span>
-          <span class="line">Hear it, see it, learn it</span>
-          <span class="play">Play <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="tile" href="mathclub/" style="--a:#B6EFCB;--b:#E8FAF0;--c:#1FA845;--i:2">
-          <span class="art"><img src="assets/logos/mathclub.webp" alt=""></span>
-          <span class="name">Math Club</span>
-          <span class="line">Math games for grades 1 to 5</span>
-          <span class="play">Play <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="tile" href="states/" style="--a:#FFC4BA;--b:#FFEDEA;--c:#E8503B;--i:3">
-          <span class="art"><img src="assets/logos/states.webp" alt=""></span>
-          <span class="name">50 States Adventure</span>
-          <span class="line">Maps, stickers and quiz games</span>
-          <span class="play">Play <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        </div>
-      </section>
-      <section class="sec">
-        <h2><span class="pill" style="background:#FFD9A0" aria-hidden="true">🎨</span>Write, play and create</h2>
-        <div class="tiles">
-        <a class="tile" href="journal/" style="--a:#FFD9A0;--b:#FFF1DC;--c:#F57C00;--i:4">
-          <span class="art"><img src="assets/logos/journal.webp" alt=""></span>
-          <span class="name">My Journal</span>
-          <span class="line">A new writing prompt every day</span>
-          <span class="play">Play <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="tile" href="chess/" style="--a:#CBD0FF;--b:#EEF0FF;--c:#5A1FC2;--i:5">
-          <span class="art"><img src="assets/logos/chess.webp" alt=""></span>
-          <span class="name">Cool Kids Chess Club</span>
-          <span class="line">Play chess against the Cool Kids</span>
-          <span class="play">Play <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="tile" href="rapstudio/" style="--a:#A9EDE6;--b:#E5FAF8;--c:#0E9A8D;--i:6">
-          <span class="art"><img src="assets/logos/rapstudio.webp" alt=""></span>
-          <span class="name">Carter's Rap Studio</span>
-          <span class="line">Make beats and write your bars</span>
-          <span class="play">Play <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        </div>
-      </section>
+    <section class="picks" id="picks" aria-live="polite"></section>
+    <section class="sec">
+      <h2><span class="pill" aria-hidden="true">🎮</span>All the apps</h2>
+      <div class="tiles" id="tiles"></div>
+    </section>
   </div>
 </main>
 <footer><span class="hearts" aria-hidden="true">⭐ 💜 ⭐</span>© 2026 Cool Kids University, created by CiCi Caver · <a href="https://coolkidsuniversity.com">coolkidsuniversity.com</a></footer>
+
+<dialog id="quiz" aria-labelledby="qTitle"><div class="qin" id="qBody"></div></dialog>
+
 <script>
-(function(){var h=new Date().getHours(),g=h<12?'☀️ Good morning!':h<17?'🌤️ Good afternoon!':'🌙 Good evening!';var e=document.getElementById('hi');if(e)e.textContent=g;})();
+(function(){
+var ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+var APPS={
+ bailey:{href:'learnwithbailey/',logo:'learnwithbailey',name:'Learn with Bailey',line:'Letter sounds, words and short stories',a:'#E3CCFF',b:'#F4ECFF',c:'#8B3DFF'},
+ dict:{href:'dictionary/',logo:'dictionary',name:'Cool Kids Dictionary',line:'Hear it, see it, learn it',a:'#BFE3FF',b:'#EAF5FF',c:'#1E5BFF'},
+ journal:{href:'journal/',logo:'journal',name:'My Journal',line:'A new writing prompt every day',a:'#FFD9A0',b:'#FFF1DC',c:'#F57C00'},
+ math:{href:'mathclub/',logo:'mathclub',name:'Math Club',line:'Math games for grades 1 to 5',a:'#B6EFCB',b:'#E8FAF0',c:'#1FA845'},
+ states:{href:'states/',logo:'states',name:'50 States Adventure',line:'Maps, stickers and quiz games',a:'#FFC4BA',b:'#FFEDEA',c:'#E8503B'},
+ chess:{href:'chess/',logo:'chess',name:'Cool Kids Chess Club',line:'Play chess against the Cool Kids',a:'#CBD0FF',b:'#EEF0FF',c:'#5A1FC2'},
+ rap:{href:'rapstudio/',logo:'rapstudio',name:"Carter's Rap Studio",line:'Make beats and write your bars',a:'#A9EDE6',b:'#E5FAF8',c:'#0E9A8D'}
+};
+var ORDER=['bailey','dict','journal','math','states','chess','rap'];
+var KIDS={
+ chloe:{name:'Chloe',title:'The Trendsetter',col:'#F0408C',tint:'#FFE8F2',s:1,d:0,msg:"You have style, big ideas and you always know what is coming next.",picks:['journal','states','dict']},
+ carter:{name:'Carter',title:'The Beat Maker',col:'#7B2FF0',tint:'#F1E8FF',s:.97,d:1.1,msg:"You hear a rhythm in everything, and you love thinking a few moves ahead.",picks:['rap','chess','journal']},
+ bailey:{name:'Bailey',title:'The Storyteller',col:'#1E5BFF',tint:'#E6EEFF',s:.9,d:2.2,msg:"You love a great story, and you are the kind of kid who looks out for everyone.",picks:['bailey','dict','journal']},
+ albert:{name:'Albert',title:'The Brainiac',col:'#1FA845',tint:'#E4F8EA',s:.66,d:3.3,msg:"You love puzzles, numbers and figuring out how things work.",picks:['math','chess','states']}
+};
+var KEYS=['chloe','carter','bailey','albert'];
+var $=function(id){return document.getElementById(id)};
+var stage=$('stage'),picks=$('picks'),tiles=$('tiles'),dlg=$('quiz'),body=$('qBody');
+var cur=null;
+
+/* greeting */
+var h=new Date().getHours();$('hi').textContent=h<12?'☀️ Good morning!':h<17?'🌤️ Good afternoon!':'🌙 Good evening!';
+
+/* stage */
+stage.innerHTML=KEYS.map(function(k){var o=KIDS[k];return '<button class="kid" type="button" data-k="'+k+'" aria-pressed="false" style="--col:'+o.col+';--s:'+o.s+';--d:'+o.d+'"><span class="figwrap"><span class="blob"></span><img class="fig" src="assets/kids/'+k+'.webp" alt="'+o.name+'"></span><span class="label"><b>'+o.name+'</b><i>'+o.title+'</i></span></button>'}).join('');
+
+/* tiles */
+tiles.innerHTML=ORDER.map(function(id){var a=APPS[id];return '<a class="tile" data-id="'+id+'" href="'+a.href+'" style="--a:'+a.a+';--b:'+a.b+';--c:'+a.c+'"><span class="star">★ Pick</span><span class="art"><img src="assets/logos/'+a.logo+'.webp" alt=""></span><span class="name">'+a.name+'</span><span class="line">'+a.line+'</span><span class="play">Play '+ARROW+'</span></a>'}).join('');
+
+function empty(){
+ picks.style.removeProperty('--col');
+ picks.innerHTML='<div class="empty"><span class="arrow" aria-hidden="true">👆</span><h2>Tap a Cool Kid to start</h2><p>Every Cool Kid has favorite apps. Pick one and see what they would play!</p></div>';
+}
+function select(k,scroll){
+ var o=KIDS[k];if(!o)return;cur=k;
+ try{localStorage.setItem('cku_kid',k)}catch(e){}
+ stage.classList.add('has');
+ Array.prototype.forEach.call(stage.children,function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')});
+ picks.style.setProperty('--col',o.col);
+ var cards=o.picks.map(function(id,i){var a=APPS[id];return '<a class="pick" href="'+a.href+'" style="--a:'+a.a+';--b:'+a.b+';--c:'+a.c+'"><span class="num">'+(i+1)+'</span><img src="assets/logos/'+a.logo+'.webp" alt=""><span><b>'+a.name+'</b><span class="l">'+a.line+'</span><span class="go">Play '+ARROW+'</span></span></a>'}).join('');
+ picks.innerHTML='<div class="who" style="--tint:'+o.tint+'"><span class="avatar"><img src="assets/kids/'+k+'-head.webp" alt=""></span><div class="bubble"><h2>Hi, I am '+o.name+'! <em>'+o.title+'</em></h2><p>'+o.msg+' Here are my top picks for you:</p></div></div><div class="pickgrid">'+cards+'</div>';
+ Array.prototype.forEach.call(tiles.children,function(t){var on=o.picks.indexOf(t.dataset.id)>-1;t.classList.toggle('picked',on);if(on)t.style.setProperty('--kc',o.col);else t.style.removeProperty('--kc')});
+ if(scroll){picks.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}
+}
+stage.addEventListener('click',function(e){var b=e.target.closest('.kid');if(b)select(b.dataset.k,true)});
+
+/* quiz */
+var QS=[
+ {q:'What sounds like the best free afternoon?',a:[['🎧','Making beats and writing rhymes','carter'],['✨','Planning a fresh outfit and a fun new idea','chloe'],['📚','Reading a story and doing all the voices','bailey'],['🧩','Beating a super hard puzzle','albert']]},
+ {q:'Pick a superpower!',a:[['🔥','Know what is trending before anyone else','chloe'],['⚡','Solve any puzzle in one second','albert'],['🎵','Turn any sound into a hit song','carter'],['🦄','Make book characters jump off the page','bailey']]},
+ {q:'What do your friends say about you?',a:[['💛','You are kind and a great storyteller','bailey'],['🎤','You have the best ear and the best bars','carter'],['🤓','You always figure things out','albert'],['😎','You always have the best style and ideas','chloe']]}
+];
+var step=0,tally=[];
+function dots(){return '<div class="dots" aria-hidden="true">'+QS.map(function(_,i){return '<i class="'+(i<=step?'on':'')+'"></i>'}).join('')+'</div>'}
+function renderQ(){
+ var Q=QS[step];
+ body.innerHTML='<div class="qtop">'+dots()+'<button class="x" type="button" aria-label="Close quiz" data-close>✕</button></div><h2 class="q" id="qTitle">'+Q.q+'</h2><div class="ans">'+Q.a.map(function(a,i){return '<button type="button" data-i="'+i+'"><span aria-hidden="true">'+a[0]+'</span>'+a[1]+'</button>'}).join('')+'</div>';
+ var f=body.querySelector('.ans button');if(f)f.focus();
+}
+function result(){
+ var c={};KEYS.forEach(function(k){c[k]=0});tally.forEach(function(k){c[k]++});
+ var max=Math.max.apply(null,KEYS.map(function(k){return c[k]}));
+ var win=null;for(var i=tally.length-1;i>=0;i--){if(c[tally[i]]===max){win=tally[i];break}}
+ var o=KIDS[win];
+ body.innerHTML='<div class="res" style="--col:'+o.col+'"><h2 id="qTitle">You are <em>'+o.name+'</em>, '+o.title+'!</h2><span class="avatar" style="--col:'+o.col+'"><img src="assets/kids/'+win+'-head.webp" alt=""></span><p>'+o.msg+'</p><div class="row"><button class="btn" type="button" data-see="'+win+'">See my apps</button><button class="btn alt" type="button" data-again>Try again</button></div></div>';
+ body.querySelector('.res h2').after(body.querySelector('.avatar'));
+ var f=body.querySelector('[data-see]');if(f)f.focus();
+}
+function start(){step=0;tally=[];renderQ();if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}}
+$('openQuiz').addEventListener('click',start);
+body.addEventListener('click',function(e){
+ var t=e.target.closest('button');if(!t)return;
+ if(t.hasAttribute('data-close')){dlg.close();return}
+ if(t.dataset.i!==undefined){tally.push(QS[step].a[+t.dataset.i][2]);step++;if(step<QS.length)renderQ();else result();return}
+ if(t.dataset.see){dlg.close();select(t.dataset.see,true);return}
+ if(t.hasAttribute('data-again')){start()}
+});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+/* start */
+var saved=null;try{saved=localStorage.getItem('cku_kid')}catch(e){}
+if(saved&&KIDS[saved])select(saved,false);else empty();
+})();
 </script>
 </body>
 </html>
