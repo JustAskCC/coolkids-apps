@@ -89,7 +89,7 @@ function failAll(msg){
 }
 function gen(text, v, speed){
   const id = ++jobId;
-  return new Promise((ok, fail) => { jobs[id] = {ok, fail}; worker.postMessage({type:"gen", id, text, voice:v.voice, pitch:v.pitch, speed:speed||0.95}); });
+  return new Promise((ok, fail) => { jobs[id] = {ok, fail}; worker.postMessage({type:"gen", id, text, voice:v.voice, pitch:v.pitch, speed:speed||0.8}); });
 }
 
 /* speaking */

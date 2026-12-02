@@ -273,7 +273,7 @@ function say(text, audio){
   if(audio){ CKVoices.stop(); try{ new Audio(audio).play().catch(()=>{}); }catch(e){} return; }
   speak(text);
 }
-function speak(text, who){ CKVoices.speak(text, {who: who || "chloe"}); }
+function speak(text, who){ CKVoices.speak(text, {who: who || "chloe", speed: text.indexOf(" ") < 0 ? 0.7 : 0.8}); }
 
 /* ---------- looking up a word ---------- */
 function open(raw){
