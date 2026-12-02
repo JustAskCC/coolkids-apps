@@ -170,8 +170,9 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 20px 40px;li
     </div>
   </section>
 </main>
-<footer>Word meanings from the Free Dictionary API (Wiktionary), related words from Datamuse, pictures and facts from Simple English Wikipedia. Free to use, no sign in.<br>© 2026 Cool Kids University, created by CiCi Caver · <a href="https://coolkidsuniversity.com">coolkidsuniversity.com</a></footer>
+<footer>Voices by the Cool Kids. Word meanings from the Free Dictionary API (Wiktionary), related words from Datamuse, pictures and facts from Simple English Wikipedia. Free to use, no sign in.<br>© 2026 Cool Kids University, created by CiCi Caver · <a href="https://coolkidsuniversity.com">coolkidsuniversity.com</a></footer>
 
+<script src="../voices/ckvoices.js"></script>
 <script>
 (function(){
 "use strict";
@@ -201,7 +202,7 @@ function show(view){
   if(view==="practice") startPractice();
   if(view==="home") renderHome();
 }
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{ if(t.dataset.view==="home") location.hash=""; show(t.dataset.view); });
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{ CKVoices.unlock(); if(t.dataset.view==="home") location.hash=""; show(t.dataset.view); });
 
 function renderHome(){
   const day = Math.floor((Date.now() - new Date().getTimezoneOffset()*60000)/86400000);
@@ -267,20 +268,12 @@ if(SR){
   };
 }
 
-/* ---------- speaking ---------- */
+/* ---------- speaking: Cool Kids voices only ---------- */
 function say(text, audio){
-  if(audio){ try{ const a = new Audio(audio); a.play().catch(()=>speak(text)); return; }catch(e){} }
+  if(audio){ CKVoices.stop(); try{ new Audio(audio).play().catch(()=>{}); }catch(e){} return; }
   speak(text);
 }
-function speak(text){
-  try{
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = .85;
-    const v = speechSynthesis.getVoices().find(v=>/en(-|_)US/i.test(v.lang) && /Samantha|Google US|Aria|Jenny|Natural/i.test(v.name));
-    if(v) u.voice = v;
-    speechSynthesis.speak(u);
-  }catch(e){}
-}
+function speak(text, who){ CKVoices.speak(text, {who: who || "chloe"}); }
 
 /* ---------- looking up a word ---------- */
 function open(raw){
@@ -353,7 +346,8 @@ function renderWord(word, def, rel){
 
   h += '<div class="card word"><div class="word-top"><div>';
   h += '<h3>'+esc(word)+'</h3><div class="meta">'+(phon?'<span>'+esc(phon)+'</span>':'')+(rel.syl?'<span class="syl">'+rel.syl+' syllable'+(rel.syl>1?'s':'')+'</span>':'')+'</div>';
-  h += '<div class="actions"><button class="btn" type="button" data-say="'+esc(word)+'" data-audio="'+esc(audio)+'">🔊 Hear it</button>';
+  h += '<div class="actions"><button class="btn" type="button" data-say="'+esc(word)+'">🔊 Hear it</button>';
+  if(audio) h += '<button class="btn light" type="button" data-say="'+esc(word)+'" data-audio="'+esc(audio)+'">🎙️ Real person</button>';
   h += '<button class="btn light star" id="starBtn" type="button" aria-pressed="'+saved+'">'+(saved?'⭐ Saved':'☆ Save')+'</button></div>';
   h += '</div><div class="pic hidden" id="pic"></div></div>';
   Object.keys(groups).forEach(pos=>{
@@ -455,7 +449,7 @@ $("prForm").onsubmit = e=>{
   if(guess === w){
     if(pr.tries===0) pr.right++;
     $("prRes").innerHTML = '<span class="ok">Yes! '+esc(w)+' is right.</span>';
-    speak("Great job!");
+    speak("Great job!", "chloe");
     setTimeout(()=>{ pr.i++; nextWord(); }, 1400);
   } else {
     pr.tries++;
