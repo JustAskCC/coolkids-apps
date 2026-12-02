@@ -118,7 +118,7 @@ textarea{width:100%;min-height:340px;line-height:1.8;resize:vertical}
 .pad.empty{background:transparent;border:2px dashed var(--line);box-shadow:none;color:var(--soft)}
 .pad.live{background:var(--red);color:#fff;border-color:var(--red)}
 .mp{display:flex;flex-direction:column;gap:4px}
-.redo{border:0;background:none;color:var(--soft);font-size:12px;font-weight:700;min-height:28px}
+.padopts{display:flex;justify-content:center;gap:2px;flex-wrap:wrap}.padopts button{border:0;background:none;color:var(--soft);font-size:12px;font-weight:700;min-height:32px;padding:0 4px}.padopts button:hover{color:#fff}
 .layer{padding:10px 12px;border-radius:12px;background:#130d38;margin-bottom:8px;border:2px solid transparent;cursor:pointer}
 .layer.sel{border-color:var(--yellow)}
 .lrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -200,7 +200,8 @@ footer{padding:0 max(4vw,14px) 30px;color:var(--soft);font-size:13px}
     <p>Tap these anytime. Tap them while you record a layer and they get saved in your song. On a keyboard, keys 1 to 0 play them too.</p>
     <div class="pads" id="pads"></div>
     <h3 style="margin-top:16px">My adlibs</h3>
-    <p>Tap an empty pad and say something short like "Yeah!" or "Let's go!" Then it plays like a sound effect.</p>
+    <p>Fill these pads with your own sounds. Hit Record and say something short like "Yeah!" or "Let's go!", or hit Upload to use a sound or beat you saved on this device.</p>
+    <input type="file" id="padFile" accept="audio/*" hidden>
     <div class="pads" id="mypads"></div>
   </div>
   <div class="cards">
@@ -340,7 +341,7 @@ const FXS={
   down:(c,o,t)=>{const os=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain();os.type='sawtooth';os.frequency.setValueAtTime(420,t);os.frequency.exponentialRampToValueAtTime(28,t+.8);lp.type='lowpass';lp.frequency.setValueAtTime(3000,t);lp.frequency.exponentialRampToValueAtTime(200,t+.8);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.0001,t+.85);os.connect(lp);lp.connect(g);g.connect(o);os.start(t);os.stop(t+.9)},
   reverse:(c,o,t)=>{const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nb(c);f.type='highpass';f.frequency.value=3500;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.95);g.gain.setValueAtTime(.0001,t+.96);s.connect(f);f.connect(g);g.connect(o);s.start(t);s.stop(t+1)}
 };
-let myAd=[null,null,null,null];
+let myAd=Array(8).fill(null),myName=Array(8).fill('');
 function playPad(c,o,id,t){if(id.startsWith('my')){const b=myAd[+id.slice(2)];if(!b)return;const s=c.createBufferSource();s.buffer=b;const g=c.createGain();g.gain.value=1.1;s.connect(g);g.connect(o);s.start(t)}else if(FXS[id])FXS[id](c,o,t)}
 
 /* live scheduler */
@@ -461,20 +462,36 @@ $('#songPlay').onclick=()=>{if(sess){stopSession();return}const list=layers.filt
 
 /* pads */
 function renderPads(){$('#pads').innerHTML=FXP.map(([k,n,c])=>'<button class="pad" type="button" style="--c:'+c+'" data-pad="'+k+'">'+n+'</button>').join('');
-  $('#mypads').innerHTML=myAd.map((b,i)=>'<div class="mp"><button class="pad'+(b?'':' empty')+'" type="button" style="--c:'+LCOL[i]+'" data-pad="my'+i+'">'+(b?'My adlib '+(i+1):'Tap to record')+'</button>'+(b?'<button class="redo" type="button" data-redo="'+i+'">Redo</button>':'')+'</div>').join('')}
+  $('#mypads').innerHTML=myAd.map((b,i)=>'<div class="mp"><button class="pad'+(b?'':' empty')+'" type="button" style="--c:'+LCOL[i]+'" data-pad="my'+i+'">'+(b?esc(myName[i]||'My adlib '+(i+1)):'Empty pad')+'</button><div class="padopts"><button type="button" data-rec="'+i+'">'+(b?'Redo':'Record')+'</button><button type="button" data-up="'+i+'">Upload</button>'+(b?'<button type="button" data-clr="'+i+'">Clear</button>':'')+'</div></div>').join('')}
 function hitPad(id,el){audio();if(id.startsWith('my')&&!myAd[+id.slice(2)]){recordAdlib(+id.slice(2),el);return}playPad(ctx,padBus,id,ctx.currentTime);if(recInfo)recInfo.events.push({t:ctx.currentTime-recInfo.t0,id});if(el){el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),160)}}
-['#pads','#mypads'].forEach(sel=>$(sel).addEventListener('pointerdown',e=>{const r=e.target.closest('[data-redo]');if(r){recordAdlib(+r.dataset.redo,r.previousElementSibling);return}const b=e.target.closest('[data-pad]');if(b){e.preventDefault();hitPad(b.dataset.pad,b)}}));
+['#pads','#mypads'].forEach(sel=>$(sel).addEventListener('pointerdown',e=>{const b=e.target.closest('.pad[data-pad]');if(b){e.preventDefault();hitPad(b.dataset.pad,b)}}));
+let upIdx=0;
+$('#mypads').addEventListener('click',e=>{const r=e.target.closest('[data-rec]'),u=e.target.closest('[data-up]'),c=e.target.closest('[data-clr]');
+  if(r){const i=+r.dataset.rec;recordAdlib(i,document.querySelector('[data-pad="my'+i+'"]'))}
+  if(u){upIdx=+u.dataset.up;$('#padFile').value='';$('#padFile').click()}
+  if(c){const i=+c.dataset.clr;myAd[i]=null;myName[i]='';idb.del('ad'+i).catch(()=>{});store.set('ad'+i,null);renderPads()}});
+$('#padFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const i=upIdx;showMsg('#recMsg','Loading your sound...');
+  try{let b=trim(await decode(f));const max=Math.floor(b.sampleRate*12);if(b.length>max){const o=ctx.createBuffer(b.numberOfChannels,max,b.sampleRate);for(let c=0;c<b.numberOfChannels;c++){const d=o.getChannelData(c);d.set(b.getChannelData(c).subarray(0,max));for(let k=0;k<4410;k++)d[max-1-k]*=k/4410}b=o}
+    myAd[i]=b;myName[i]=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').slice(0,18)||'My sound';saveAdlib(i,toWav(b),myName[i]);renderPads();
+    showMsg('#recMsg',b.duration>=11.9?'Your sound is on the pad. Pads keep the first 12 seconds of a file.':'');carter('wink','New sound loaded. Tap it!',3000)}
+  catch(err){showMsg('#recMsg','That file could not be opened. Try an mp3, m4a or wav file.')}};
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;const i='1234567890'.indexOf(e.key);if(i>=0&&$('#p-rec').classList.contains('show')){const b=document.querySelectorAll('#pads .pad')[i];if(b)hitPad(b.dataset.pad,b)}});
 let adRec=null;
-async function recordAdlib(i,el){if(adRec){adRec.stop();return}if(!navigator.mediaDevices||!window.MediaRecorder){showMsg('#recMsg','This browser cannot record adlibs here.');return}
-  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(err){showMsg('#recMsg','The mic is not allowed here. Open the studio on the Cool Kids site to record your adlibs.');return}
+async function recordAdlib(i,el){if(adRec){adRec.stop();return}if(!navigator.mediaDevices||!window.MediaRecorder){showMsg('#recMsg','This browser cannot record adlibs here. Try Upload instead.');return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(err){showMsg('#recMsg','The mic is not allowed here. Open the studio on the Cool Kids site to record, or use Upload.');return}
   const chunks=[];adRec=new MediaRecorder(stream);el.classList.add('live');el.textContent='Say it now...';
   adRec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  adRec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());adRec=null;const blob=new Blob(chunks,{type:chunks[0]&&chunks[0].type||'audio/webm'});try{myAd[i]=trim(await decode(blob));saveAdlib(i,blob)}catch(e){showMsg('#recMsg','That adlib did not record. Try again.')}renderPads()};
+  adRec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());adRec=null;const blob=new Blob(chunks,{type:chunks[0]&&chunks[0].type||'audio/webm'});try{myAd[i]=trim(await decode(blob));myName[i]='My adlib '+(i+1);saveAdlib(i,blob,myName[i])}catch(e){showMsg('#recMsg','That adlib did not record. Try again.')}renderPads()};
   adRec.start();setTimeout(()=>{if(adRec&&adRec.state==='recording')adRec.stop()},2200)}
 function trim(b){const d=b.getChannelData(0);let s=0;while(s<d.length&&Math.abs(d[s])<.03)s++;let e=d.length-1;while(e>s&&Math.abs(d[e])<.02)e--;s=Math.max(0,s-200);e=Math.min(d.length,e+2000);if(e-s<500)return b;const o=ctx.createBuffer(b.numberOfChannels,e-s,b.sampleRate);for(let c=0;c<b.numberOfChannels;c++)o.getChannelData(c).set(b.getChannelData(c).subarray(s,e));return o}
-function saveAdlib(i,blob){const r=new FileReader();r.onload=()=>store.set('ad'+i,r.result);r.readAsDataURL(blob)}
-async function loadAdlibs(){for(let i=0;i<4;i++){const u=store.get('ad'+i,null);if(!u)continue;try{const blob=await (await fetch(u)).blob();myAd[i]=trim(await decode(blob))}catch(e){}}renderPads()}
+/* pad sounds are kept on this device in IndexedDB */
+const idb={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{try{const r=indexedDB.open('crs',1);r.onupgradeneeded=()=>r.result.createObjectStore('ad');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
+  async run(mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('ad',mode),q=fn(t.objectStore('ad'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})},
+  put(k,v){return this.run('readwrite',s=>s.put(v,k))},get(k){return this.run('readonly',s=>s.get(k))},del(k){return this.run('readwrite',s=>s.delete(k))}};
+function saveAdlib(i,blob,name){idb.put('ad'+i,{blob,name}).catch(()=>{const r=new FileReader();r.onload=()=>store.set('ad'+i,r.result);r.readAsDataURL(blob)})}
+async function loadAdlibs(){for(let i=0;i<myAd.length;i++){try{let rec=await idb.get('ad'+i).catch(()=>null),blob=rec&&rec.blob;if(rec)myName[i]=rec.name||'';
+    if(!blob){const u=store.get('ad'+i,null);if(u)blob=await (await fetch(u)).blob()}
+    if(blob){audio();myAd[i]=trim(await decode(blob))}}catch(e){}}renderPads()}
 
 /* export to wav */
 function toWav(b){const ch=b.numberOfChannels,len=b.length,sr=b.sampleRate,buf=new ArrayBuffer(44+len*ch*2),v=new DataView(buf);let o=0;const w=s=>{for(let i=0;i<s.length;i++)v.setUint8(o++,s.charCodeAt(i))},u32=x=>{v.setUint32(o,x,true);o+=4},u16=x=>{v.setUint16(o,x,true);o+=2};
