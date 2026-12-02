@@ -4,6 +4,7 @@ Learning apps starring the Cool Kids, live at **[apps.coolkidsuniversity.com](ht
 
 | App | Folder | Live |
 |---|---|---|
+| Cool Kids Dictionary | `dictionary/` | [apps.coolkidsuniversity.com/dictionary](https://apps.coolkidsuniversity.com/dictionary/) |
 | Learn with Bailey | `learnwithbailey/` | [apps.coolkidsuniversity.com/learnwithbailey](https://apps.coolkidsuniversity.com/learnwithbailey/) |
 | 50 States Adventure | `states/` | [apps.coolkidsuniversity.com/states](https://apps.coolkidsuniversity.com/states/) |
 | My Journal | `journal/` | [apps.coolkidsuniversity.com/journal](https://apps.coolkidsuniversity.com/journal/) |

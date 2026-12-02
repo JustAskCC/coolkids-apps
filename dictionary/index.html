@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cool Kids Dictionary | Cool Kids University</title>
+<meta name="description" content="A free kids dictionary from Cool Kids University. Look up any word to see what it means, hear it, see a picture, and find words that mean the same, opposites and rhymes.">
+<meta name="theme-color" content="#8B3DFF">
+<link rel="icon" type="image/png" href="../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#8B3DFF;--purpleD:#5A1FC2;--blue:#1E5BFF;--coral:#FF6B57;--orange:#FF8A1F;--teal:#12B5A6;--green:#22B84B;--yellow:#FFC914;--gold:#E0A800;--ink:#1F2440;--soft:#4A4F6A;--cream:#FFF8EC;--line:#ECE6F7}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--cream);font-weight:600}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--purpleD)}
+:focus-visible{outline:3px solid var(--purpleD);outline-offset:3px}
+.hidden{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.hero{background:var(--purple);color:#fff;position:relative;overflow:hidden;padding:18px 0 70px}
+.blob{position:absolute;pointer-events:none}
+.topbar{display:flex;align-items:center;gap:12px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand img{width:50px;height:50px;border-radius:14px;background:#fff;object-fit:contain}
+.brand span{font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.grow{flex:1}
+.pill{background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.18);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+h1{font-size:clamp(38px,8vw,66px);font-weight:900;line-height:1;margin:28px 0 8px;letter-spacing:-.02em;position:relative}
+h1 b{color:var(--yellow)}
+.lead{font-size:clamp(16px,2.4vw,19px);font-weight:700;margin:0 0 20px;position:relative;max-width:560px}
+.search{position:relative}
+.search form{display:flex;gap:10px;background:#fff;border-radius:999px;padding:7px;box-shadow:0 6px 0 var(--purpleD)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:clamp(18px,3vw,22px);font-weight:800;padding:8px 14px;color:var(--ink)}
+.search input::placeholder{color:#9A9DB3;font-weight:700}
+.go{background:var(--yellow);color:var(--ink);border-radius:999px;padding:0 22px;font-weight:900;font-size:17px;box-shadow:0 4px 0 var(--gold);min-height:50px}
+.mic{width:50px;min-height:50px;border-radius:50%;background:#F0E8FF;font-size:22px;flex:none}
+.mic.on{background:var(--coral);color:#fff}
+.sugs{position:absolute;left:14px;right:14px;top:calc(100% + 6px);background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 10px 30px rgba(31,36,64,.2);overflow:hidden;z-index:5}
+.sugs button{display:block;width:100%;text-align:left;padding:12px 18px;font-weight:800;font-size:17px;border-top:1px solid var(--line)}
+.sugs button:first-child{border-top:0}
+.sugs button:hover,.sugs button[aria-selected=true]{background:#F6F0FF}
+main.wrap{margin-top:-40px;position:relative;padding-bottom:40px}
+.card{background:#fff;border-radius:26px;padding:22px;box-shadow:0 7px 0 #EEE7DA;margin-bottom:18px}
+h2.sec{font-size:15px;font-weight:900;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em;color:var(--purpleD)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:#fff;border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;box-shadow:0 4px 0 #EEE7DA}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 4px 0 #000}
+.wod{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.wod .big{font-size:clamp(30px,6vw,44px);font-weight:900;color:var(--purple)}
+.wod p{margin:4px 0 0;color:var(--soft);font-size:16px;line-height:1.45}
+.btn{background:var(--purple);color:#fff;border-radius:999px;padding:11px 18px;font-weight:900;font-size:15px;box-shadow:0 4px 0 var(--purpleD);display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.light{background:#F0E8FF;color:var(--purpleD);box-shadow:0 4px 0 #D9C8FF}
+.btn.yellow{background:var(--yellow);color:var(--ink);box-shadow:0 4px 0 var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#F6F2FB;border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;border:2px solid transparent}
+.chip:hover{border-color:var(--purple)}
+.chip.syn{background:#E4F7EC;color:#17692E}
+.chip.ant{background:#FFE9E5;color:#B23A27}
+.chip.rhy{background:#E3ECFF;color:#1F4FB8}
+.chip.rel{background:#FFF1C2;color:#7A5200}
+.msg{color:var(--soft);font-size:17px;line-height:1.5;margin:0}
+.word-top{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+.word-top .pic{width:min(220px,36vw);aspect-ratio:1;border-radius:22px;overflow:hidden;background:#F6F2FB;display:grid;place-items:center;box-shadow:0 5px 0 #EEE7DA}
+.word-top .pic img{width:100%;height:100%;object-fit:cover}
+.word h3{font-size:clamp(38px,8vw,60px);font-weight:900;margin:0;line-height:1.05;word-break:break-word}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px;color:var(--soft);font-weight:700;font-size:17px}
+.meta .syl{background:#FFF1C2;color:#7A5200;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:900}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.star[aria-pressed=true]{background:var(--yellow);color:var(--ink);box-shadow:0 4px 0 var(--gold)}
+.pos{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;padding:4px 14px;font-weight:900;font-size:14px;margin:18px 0 6px}
+.pos.noun{background:var(--blue)}.pos.verb{background:var(--coral)}.pos.adjective{background:var(--teal)}.pos.adverb{background:var(--orange)}
+.posnote{font-size:13px;color:var(--soft);margin-left:8px;font-weight:700}
+ol.defs{margin:6px 0 0;padding-left:24px}
+ol.defs li{font-size:18px;line-height:1.5;margin:8px 0}
+ol.defs i{display:block;color:var(--soft);font-weight:600;font-size:16px;margin-top:2px}
+.fact p{font-size:17px;line-height:1.55;margin:0 0 8px}
+.src{font-size:13px;color:var(--soft);line-height:1.5}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.list{display:flex;flex-wrap:wrap;gap:8px}
+.practice{text-align:center}
+.practice input{width:100%;max-width:380px;font-size:26px;font-weight:900;text-align:center;border:3px solid var(--line);border-radius:18px;padding:12px;margin:14px 0}
+.practice .result{font-size:20px;font-weight:900;min-height:28px}
+.ok{color:var(--green)}.no{color:var(--coral)}
+.loading{display:flex;gap:8px;align-items:center;color:var(--soft);font-weight:800}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--purple);animation:b 1s infinite}
+.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+footer{text-align:center;font-size:13px;color:var(--soft);padding:0 20px 40px;line-height:1.6}
+@media (max-width:620px){
+  .word-top{grid-template-columns:1fr}
+  .word-top .pic{width:100%;max-width:320px;aspect-ratio:4/3;order:-1}
+  .grid2{grid-template-columns:1fr}
+  .go{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="blob" style="top:30px;right:-60px;width:200px;height:200px;border-radius:50%;background:var(--yellow);opacity:.35"></div>
+  <div class="blob" style="bottom:-50px;left:35%;width:150px;height:150px;border-radius:40px;background:var(--coral);opacity:.4;transform:rotate(18deg)"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="https://coolkidsuniversity.com"><img src="../assets/logo.png" alt=""><span>Cool Kids University</span></a>
+      <div class="grow"></div>
+      <a class="pill" href="../">All apps</a>
+    </div>
+    <h1>Cool Kids <b>Dictionary</b></h1>
+    <p class="lead">Look up any word. Hear it, see it, learn what it means, and find new words to use.</p>
+    <div class="search">
+      <form id="form" autocomplete="off" role="search">
+        <input id="q" type="search" placeholder="Type a word, like brave" aria-label="Type a word" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button class="mic hidden" id="mic" type="button" aria-label="Say a word">🎤</button>
+        <button class="go" type="submit">Look it up</button>
+      </form>
+      <div class="sugs hidden" id="sugs" role="listbox"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="toolbar" aria-label="Pages">
+    <button class="tab" data-view="home" aria-pressed="true">Home</button>
+    <button class="tab" data-view="mywords" aria-pressed="false">⭐ My Words</button>
+    <button class="tab" data-view="practice" aria-pressed="false">Spelling Practice</button>
+  </div>
+
+  <section id="v-home">
+    <div class="card">
+      <h2 class="sec">Word of the Day</h2>
+      <div class="wod">
+        <div style="flex:1;min-width:220px"><div class="big" id="wodWord"></div><p id="wodHint">Tap to find out what it means.</p></div>
+        <button class="btn yellow" id="wodGo" type="button">See the word</button>
+      </div>
+    </div>
+    <div class="card" id="recentCard">
+      <h2 class="sec">Words you looked up</h2>
+      <div class="list" id="recent"></div>
+    </div>
+    <div class="card">
+      <h2 class="sec">Try one of these</h2>
+      <div class="chips" id="tryList"></div>
+    </div>
+  </section>
+
+  <section id="v-word" class="hidden"></section>
+
+  <section id="v-mywords" class="hidden">
+    <div class="card">
+      <h2 class="sec">My Words</h2>
+      <p class="msg" id="myEmpty">Tap the ⭐ Save button on any word to keep it here. Then practice spelling your words.</p>
+      <div class="list" id="myList"></div>
+    </div>
+  </section>
+
+  <section id="v-practice" class="hidden">
+    <div class="card practice">
+      <h2 class="sec">Spelling Practice</h2>
+      <p class="msg" id="prMsg">Listen to the word, then type how it is spelled.</p>
+      <div id="prBox">
+        <p style="margin:16px 0 4px"><button class="btn" id="prHear" type="button">🔊 Hear the word</button></p>
+        <p class="msg" id="prClue" style="font-size:15px;margin-top:10px"></p>
+        <form id="prForm" autocomplete="off"><input id="prIn" type="text" aria-label="Type the word" autocapitalize="off" spellcheck="false" autocorrect="off"><br>
+        <button class="btn yellow" type="submit">Check</button> <button class="btn light" type="button" id="prSkip">Next word</button></form>
+        <p class="result" id="prRes" aria-live="polite"></p>
+        <p class="msg" id="prScore" style="font-size:15px"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Word meanings from the Free Dictionary API (Wiktionary), related words from Datamuse, pictures and facts from Simple English Wikipedia. Free to use, no sign in.<br>© 2026 Cool Kids University, created by CiCi Caver · <a href="https://coolkidsuniversity.com">coolkidsuniversity.com</a></footer>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const getJSON = url => fetch(url).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem("ckdict_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem("ckdict_"+k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* Words we keep out of a kids dictionary. */
+const BLOCK = new Set("sex sexy sexual porn porno pornography nude naked nudity penis vagina boob boobs breast breasts tit tits ass arse asshole butthole bitch bastard damn dammit goddamn hell shit shitty crap fuck fucking fucker motherfucker dick pussy slut whore cunt twat piss pissed fag faggot nigger nigga retard retarded rape rapist molest suicide kill killing murder cocaine heroin meth marijuana drunk vodka whiskey condom orgasm horny erotic fetish stripper prostitute hooker kinky bdsm masturbate cum semen anal dildo viagra".split(" "));
+const ADULT = ["sex","porn","nude","naked","penis","vagina","fuck","shit","bitch","orgasm","erotic","masturbat","prostitut","condom","semen","dildo"];
+const blocked = w => { w = String(w||"").toLowerCase().trim(); return BLOCK.has(w) || [...BLOCK].some(b=>b.length>4 && w.includes(b)); };
+
+const WOD = ["curious","brave","enormous","gentle","whisper","explore","sparkle","patient","giggle","imagine","journey","mighty","delicious","courage","tiny","adventure","kind","fierce","marvelous","nibble","puzzle","shimmer","thunder","wander","clever","grateful","honest","jolly","leap","meadow","ocean","planet","quiet","rescue","scurry","tremendous","unique","vivid","wobble","zigzag","astronaut","butterfly","community","dinosaur","echo","fossil","galaxy","habitat","island","jungle","kindness","library","magnet","nocturnal","observe","penguin","rainbow","volcano","waterfall","invent"];
+const TRY = ["volcano","happy","elephant","jump","bright","library","octopus","generous","rocket","enormous","giraffe","whisper"];
+
+let state = {word:"", seq:0, data:null};
+
+/* ---------- views ---------- */
+function show(view){
+  ["home","word","mywords","practice"].forEach(v=>$("v-"+v).classList.toggle("hidden", v!==view));
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed", t.dataset.view===view));
+  if(view==="mywords") renderMy();
+  if(view==="practice") startPractice();
+  if(view==="home") renderHome();
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{ if(t.dataset.view==="home") location.hash=""; show(t.dataset.view); });
+
+function renderHome(){
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset()*60000)/86400000);
+  const w = WOD[day % WOD.length];
+  $("wodWord").textContent = w;
+  $("wodGo").onclick = ()=>open(w);
+  $("wodWord").onclick = ()=>open(w);
+  const rec = store.get("recent",[]);
+  $("recentCard").classList.toggle("hidden", !rec.length);
+  $("recent").innerHTML = rec.map(w=>'<button class="chip" data-w="'+esc(w)+'">'+esc(w)+'</button>').join("");
+  $("tryList").innerHTML = TRY.map(w=>'<button class="chip" data-w="'+esc(w)+'">'+esc(w)+'</button>').join("");
+}
+document.addEventListener("click", e=>{
+  const c = e.target.closest("[data-w]"); if(c){ open(c.dataset.w); return; }
+  const a = e.target.closest("[data-say]"); if(a){ say(a.dataset.say, a.dataset.audio); }
+});
+
+/* ---------- search + suggestions ---------- */
+const q = $("q"), sugs = $("sugs");
+let sugTimer, sugSel = -1;
+q.addEventListener("input", ()=>{
+  clearTimeout(sugTimer);
+  const v = q.value.trim();
+  if(v.length < 2){ hideSugs(); return; }
+  sugTimer = setTimeout(()=>{
+    getJSON("https://api.datamuse.com/sug?max=6&s="+encodeURIComponent(v)).then(list=>{
+      if(q.value.trim() !== v) return;
+      list = (list||[]).map(x=>x.word).filter(w=>!blocked(w) && !/\s/.test(w));
+      if(!list.length){ hideSugs(); return; }
+      sugSel = -1;
+      sugs.innerHTML = list.map(w=>'<button type="button" role="option" data-w="'+esc(w)+'">'+esc(w)+'</button>').join("");
+      sugs.classList.remove("hidden");
+    }).catch(hideSugs);
+  }, 180);
+});
+q.addEventListener("keydown", e=>{
+  const items = [...sugs.querySelectorAll("button")];
+  if(sugs.classList.contains("hidden") || !items.length) return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault();
+    sugSel = (sugSel + (e.key==="ArrowDown"?1:-1) + items.length) % items.length;
+    items.forEach((b,i)=>b.setAttribute("aria-selected", i===sugSel));
+    q.value = items[sugSel].dataset.w;
+  } else if(e.key==="Escape") hideSugs();
+});
+document.addEventListener("click", e=>{ if(!e.target.closest(".search")) hideSugs(); });
+function hideSugs(){ sugs.classList.add("hidden"); sugs.innerHTML = ""; }
+$("form").onsubmit = e=>{ e.preventDefault(); open(q.value); };
+
+/* voice search */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(SR){
+  const mic = $("mic"); mic.classList.remove("hidden");
+  mic.onclick = ()=>{
+    try{
+      const r = new SR(); r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 1;
+      mic.classList.add("on");
+      r.onresult = ev=>{ const t = ev.results[0][0].transcript.trim().split(/\s+/)[0].replace(/[^A-Za-z'\-]/g,""); q.value = t; open(t); };
+      r.onend = ()=>mic.classList.remove("on");
+      r.onerror = ()=>mic.classList.remove("on");
+      r.start();
+    }catch(err){ mic.classList.remove("on"); }
+  };
+}
+
+/* ---------- speaking ---------- */
+function say(text, audio){
+  if(audio){ try{ const a = new Audio(audio); a.play().catch(()=>speak(text)); return; }catch(e){} }
+  speak(text);
+}
+function speak(text){
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = .85;
+    const v = speechSynthesis.getVoices().find(v=>/en(-|_)US/i.test(v.lang) && /Samantha|Google US|Aria|Jenny|Natural/i.test(v.name));
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- looking up a word ---------- */
+function open(raw){
+  hideSugs();
+  const word = String(raw||"").trim().toLowerCase().replace(/[^a-z'\- ]/g,"").split(/\s+/)[0];
+  if(!word) return;
+  q.value = word; q.blur();
+  if(location.hash.slice(1) !== encodeURIComponent(word)) history.pushState(null,"","#"+encodeURIComponent(word));
+  lookup(word);
+}
+window.addEventListener("popstate", route);
+function route(){
+  const w = decodeURIComponent(location.hash.slice(1));
+  if(w) { q.value = w; lookup(w); } else show("home");
+}
+
+function lookup(word){
+  const my = ++state.seq, box = $("v-word");
+  show("word");
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(blocked(word)){
+    box.innerHTML = '<div class="card"><p class="msg">That word is not in the Cool Kids Dictionary. If you have a question about it, a grown up you trust is a great person to ask. Try another word!</p></div>';
+    return;
+  }
+  box.innerHTML = '<div class="card"><div class="loading"><span class="dot"></span><span class="dot"></span><span class="dot"></span> Looking up '+esc(word)+'</div></div>';
+  const enc = encodeURIComponent(word);
+  const freq = x => { const t = (x.tags||[]).find(t=>t.indexOf("f:")===0); return t ? parseFloat(t.slice(2)) : 0; };
+  const dm = (rel, minF) => getJSON("https://api.datamuse.com/words?max=30&md=f&"+rel+"="+enc).then(l=>(l||[]).filter(x=>freq(x) >= (minF||0) && /^[a-z']+$/.test(x.word) && !blocked(x.word)).map(x=>x.word)).catch(()=>[]);
+  Promise.all([
+    getJSON("https://api.dictionaryapi.dev/api/v2/entries/en/"+enc).catch(()=>null),
+    dm("rel_syn", .3), dm("rel_ant", .3), dm("rel_rhy", 1.5), dm("ml", 1),
+    getJSON("https://api.datamuse.com/words?max=1&md=s&sp="+enc).catch(()=>[])
+  ]).then(([def, syn, ant, rhy, ml, meta])=>{
+    if(my!==state.seq) return;
+    if(!def || !def.length){ notFound(word); return; }
+    renderWord(word, def, {syn, ant, rhy, ml, syl:(meta[0]&&meta[0].word===word&&meta[0].numSyllables)||0});
+    const rec = store.get("recent",[]).filter(w=>w!==word); rec.unshift(word); store.set("recent", rec.slice(0,12));
+    const nouny = def.some(d=>(d.meanings||[]).some(m=>m.partOfSpeech==="noun"));
+    loadPicture(word, nouny, my);
+  });
+}
+
+function notFound(word){
+  const box = $("v-word");
+  box.innerHTML = '<div class="card"><p class="msg">I could not find <b>'+esc(word)+'</b>. Check the spelling and try again.</p><div class="chips" id="nfChips" style="margin-top:14px"></div></div>';
+  getJSON("https://api.datamuse.com/sug?max=6&s="+encodeURIComponent(word)).then(l=>{
+    l = (l||[]).map(x=>x.word).filter(w=>w!==word && !blocked(w) && !/\s/.test(w));
+    if(l.length) $("nfChips").innerHTML = '<span class="msg" style="width:100%;font-size:15px">Did you mean</span>'+l.map(w=>'<button class="chip" data-w="'+esc(w)+'">'+esc(w)+'</button>').join("");
+  }).catch(()=>{});
+}
+
+const POSNOTE = {noun:"a person, place, thing or idea", verb:"an action word", adjective:"describes a noun", adverb:"describes how, when or where", pronoun:"takes the place of a noun", preposition:"shows where or when", conjunction:"joins words together", interjection:"shows a feeling"};
+
+function renderWord(word, def, rel){
+  let phon = "", audio = "", syns = [...rel.syn], ants = [...rel.ant], h = "";
+  def.forEach(x=>(x.phonetics||[]).forEach(p=>{ if(!phon && p.text) phon = p.text; if(!audio && p.audio && /-us\.mp3$/.test(p.audio)) audio = p.audio; }));
+  if(!audio) def.forEach(x=>(x.phonetics||[]).forEach(p=>{ if(!audio && p.audio) audio = p.audio; }));
+  const saved = store.get("mine",[]).includes(word);
+
+  // group meanings by part of speech
+  const groups = {};
+  def.forEach(x=>(x.meanings||[]).forEach(m=>{
+    const g = groups[m.partOfSpeech] = groups[m.partOfSpeech] || [];
+    (m.definitions||[]).forEach(d=>{ if(!blocked(d.definition) && g.length < 4) g.push(d); });
+    (m.synonyms||[]).forEach(s=>syns.push(s)); (m.antonyms||[]).forEach(s=>ants.push(s));
+  }));
+  const uniq = (a, n) => a.filter((w,i)=>a.indexOf(w)===i && w!==word && !blocked(w) && !/\s/.test(w)).slice(0,n);
+  syns = uniq(syns,14); ants = uniq(ants,10);
+  const rhy = uniq(rel.rhy,14), ml = uniq(rel.ml.filter(w=>!syns.includes(w)),12);
+
+  h += '<div class="card word"><div class="word-top"><div>';
+  h += '<h3>'+esc(word)+'</h3><div class="meta">'+(phon?'<span>'+esc(phon)+'</span>':'')+(rel.syl?'<span class="syl">'+rel.syl+' syllable'+(rel.syl>1?'s':'')+'</span>':'')+'</div>';
+  h += '<div class="actions"><button class="btn" type="button" data-say="'+esc(word)+'" data-audio="'+esc(audio)+'">🔊 Hear it</button>';
+  h += '<button class="btn light star" id="starBtn" type="button" aria-pressed="'+saved+'">'+(saved?'⭐ Saved':'☆ Save')+'</button></div>';
+  h += '</div><div class="pic hidden" id="pic"></div></div>';
+  Object.keys(groups).forEach(pos=>{
+    if(!groups[pos].length) return;
+    h += '<div><span class="pos '+esc(pos)+'">'+esc(pos)+'</span>'+(POSNOTE[pos]?'<span class="posnote">'+POSNOTE[pos]+'</span>':'')+'</div>';
+    h += '<ol class="defs">'+groups[pos].map(d=>'<li>'+esc(d.definition)+(d.example && !blocked(d.example)?'<i>"'+esc(d.example)+'"</i>':'')+'</li>').join("")+'</ol>';
+  });
+  h += '</div>';
+
+  h += '<div class="card fact hidden" id="fact"></div>';
+  const chipBlock = (title, list, cls) => list.length ? '<div class="card"><h2 class="sec">'+title+'</h2><div class="chips">'+list.map(w=>'<button class="chip '+cls+'" data-w="'+esc(w)+'">'+esc(w)+'</button>').join("")+'</div></div>' : "";
+  h += '<div class="grid2">'+chipBlock("Words that mean the same", syns, "syn")+chipBlock("Opposites", ants, "ant")+'</div>';
+  h += '<div class="grid2">'+chipBlock("Words that rhyme", rhy, "rhy")+chipBlock("Words that go with it", ml, "rel")+'</div>';
+  h += '<p class="src">Meaning from <a href="https://en.wiktionary.org/wiki/'+encodeURIComponent(word)+'" target="_blank" rel="noopener">Wiktionary</a> through the Free Dictionary API.</p>';
+
+  const box = $("v-word"); box.innerHTML = h;
+  $("starBtn").onclick = ()=>{
+    let mine = store.get("mine",[]); const on = !mine.includes(word);
+    mine = on ? [word, ...mine] : mine.filter(w=>w!==word); store.set("mine", mine.slice(0,200));
+    $("starBtn").setAttribute("aria-pressed", on); $("starBtn").textContent = on ? "⭐ Saved" : "☆ Save";
+  };
+}
+
+/* picture + fact from Simple English Wikipedia (nouns only) */
+function loadPicture(word, nouny, my){
+  if(!nouny) return;
+  const title = word.charAt(0).toUpperCase()+word.slice(1);
+  const url = "https://simple.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&action=query&redirects=1&prop=pageimages|extracts|pageprops&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1&exsentences=3&ppprop=disambiguation&titles="+encodeURIComponent(title);
+  const showPic = src => {
+    const pic = $("pic"); if(!pic || !src || /\.svg/i.test(src)) return false;
+    pic.innerHTML = '<img src="'+esc(src)+'" alt="A picture of '+esc(word)+'">';
+    pic.querySelector("img").onerror = ()=>pic.classList.add("hidden");
+    pic.classList.remove("hidden"); return true;
+  };
+  const enPic = () => getJSON("https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&action=query&redirects=1&prop=pageimages|pageprops&piprop=thumbnail&pithumbsize=500&ppprop=disambiguation&titles="+encodeURIComponent(title)).then(d=>{
+    const pg = d.query && d.query.pages && d.query.pages[0];
+    if(my!==state.seq || !pg || pg.missing || blocked(pg.title) || (pg.pageprops && "disambiguation" in pg.pageprops)) return;
+    if(pg.thumbnail) showPic(pg.thumbnail.source);
+  }).catch(()=>{});
+  getJSON(url).then(d=>{
+    if(my!==state.seq) return;
+    const pg = d.query && d.query.pages && d.query.pages[0];
+    if(!pg || pg.missing) { enPic(); return; }
+    if( (pg.pageprops && "disambiguation" in pg.pageprops)) return;
+    const text = String(pg.extract||"").trim();
+    if(blocked(pg.title) || ADULT.some(b=>text.toLowerCase().includes(b))) return;
+    if(!(pg.thumbnail && showPic(pg.thumbnail.source))) enPic();
+    if(text){
+      const link = "https://simple.wikipedia.org/wiki/"+encodeURIComponent(pg.title.replace(/ /g,"_"));
+      $("fact").innerHTML = '<h2 class="sec">Fun facts</h2>'+text.split(/\n+/).slice(0,2).map(p=>'<p>'+esc(p)+'</p>').join("")+'<p class="src">From <a href="'+esc(link)+'" target="_blank" rel="noopener">Simple English Wikipedia, '+esc(pg.title)+'</a></p>';
+      $("fact").classList.remove("hidden");
+    }
+  }).catch(enPic);
+}
+
+/* ---------- My Words ---------- */
+function renderMy(){
+  const mine = store.get("mine",[]);
+  $("myEmpty").classList.toggle("hidden", mine.length>0);
+  $("myList").innerHTML = mine.map(w=>'<button class="chip" data-w="'+esc(w)+'">⭐ '+esc(w)+'</button>').join("") +
+    (mine.length ? '<div style="width:100%;margin-top:14px"><button class="btn yellow" type="button" id="toPractice">Practice spelling my words</button></div>' : "");
+  const tp = $("toPractice"); if(tp) tp.onclick = ()=>show("practice");
+}
+
+/* ---------- Spelling Practice ---------- */
+let pr = {list:[], i:0, right:0, tries:0, clue:""};
+function startPractice(){
+  const mine = store.get("mine",[]);
+  const base = mine.length >= 3 ? mine : mine.concat(WOD.filter(w=>!mine.includes(w)).slice(0, 10));
+  pr.list = base.slice().sort(()=>Math.random()-.5).slice(0,10); pr.i = 0; pr.right = 0; pr.tries = 0;
+  $("prMsg").textContent = mine.length >= 3 ? "Listen to one of your words, then type how it is spelled." : "Listen to the word, then type how it is spelled. Save words with ⭐ to practice your own.";
+  $("prBox").classList.remove("hidden");
+  nextWord();
+}
+function nextWord(){
+  if(pr.i >= pr.list.length){
+    $("prRes").innerHTML = '<span class="ok">All done! You got '+pr.right+' out of '+pr.list.length+'.</span>';
+    $("prClue").textContent = ""; $("prIn").value = "";
+    $("prSkip").textContent = "Play again"; $("prSkip").onclick = startPractice;
+    return;
+  }
+  $("prSkip").textContent = "Next word"; $("prSkip").onclick = ()=>{ pr.i++; nextWord(); };
+  const w = pr.list[pr.i]; pr.tries = 0;
+  $("prIn").value = ""; $("prRes").textContent = ""; $("prClue").textContent = "Word "+(pr.i+1)+" of "+pr.list.length;
+  $("prScore").textContent = pr.right ? "Right so far: "+pr.right : "";
+  setTimeout(()=>speak(w), 250);
+  getJSON("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(w)).then(d=>{
+    if(pr.list[pr.i]!==w) return;
+    const m = d && d[0] && d[0].meanings && d[0].meanings[0], dd = m && m.definitions && m.definitions[0];
+    if(dd) $("prClue").textContent = "Word "+(pr.i+1)+" of "+pr.list.length+". Clue: "+dd.definition.replace(new RegExp(w,"ig"),"___");
+  }).catch(()=>{});
+}
+$("prHear").onclick = ()=>speak(pr.list[pr.i]||"");
+$("prForm").onsubmit = e=>{
+  e.preventDefault();
+  const w = pr.list[pr.i]; if(!w) return;
+  const guess = $("prIn").value.trim().toLowerCase();
+  if(!guess) return;
+  if(guess === w){
+    if(pr.tries===0) pr.right++;
+    $("prRes").innerHTML = '<span class="ok">Yes! '+esc(w)+' is right.</span>';
+    speak("Great job!");
+    setTimeout(()=>{ pr.i++; nextWord(); }, 1400);
+  } else {
+    pr.tries++;
+    if(pr.tries >= 2){ $("prRes").innerHTML = '<span class="no">Nice try. It is spelled '+esc(w.split("").join(" "))+'.</span>'; speak(w); }
+    else { $("prRes").innerHTML = '<span class="no">Not quite. Listen again and try one more time.</span>'; speak(w); }
+  }
+};
+
+renderHome();
+route();
+})();
+</script>
+</body>
+</html>
