@@ -102,6 +102,7 @@ var APPS=[
  ['mathclub/','mathclub','Math Club','Math games for grades 1 to 5','#B6EFCB','#E8FAF0','#1FA845'],
  ['states/','states','50 States Adventure','Maps, stickers and quiz games','#FFC4BA','#FFEDEA','#E8503B'],
  ['chess/','chess','Cool Kids Chess Club','Play chess against the Cool Kids','#CBD0FF','#EEF0FF','#5A1FC2'],
+ ['dollarsandcents/','dollarsandcents','Dollars and Cents','Learn your coins and your dollars','#FFE9A8','#FFF6DC','#C77700'],
  ['rapstudio/','rapstudio','Carter\'s Rap Studio','Make beats and write your bars','#A9EDE6','#E5FAF8','#0E9A8D']
 ];
 document.getElementById('tiles').innerHTML=APPS.map(function(a){return '<a class="tile" href="'+a[0]+'" style="--a:'+a[4]+';--b:'+a[5]+';--c:'+a[6]+'"><span class="art"><img src="assets/logos/'+a[1]+'.webp" alt=""></span><span class="name">'+a[2]+'</span><span class="line">'+a[3]+'</span><span class="play">Play '+ARROW+'</span></a>'}).join('');
