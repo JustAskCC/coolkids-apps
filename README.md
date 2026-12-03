@@ -9,6 +9,7 @@ Learning apps starring the Cool Kids, live at **[apps.coolkidsuniversity.com](ht
 | 50 States Adventure | `states/` | [apps.coolkidsuniversity.com/states](https://apps.coolkidsuniversity.com/states/) |
 | My Journal | `journal/` | [apps.coolkidsuniversity.com/journal](https://apps.coolkidsuniversity.com/journal/) |
 | Math Club (grades 1 to 5) | `mathclub/` | [apps.coolkidsuniversity.com/mathclub](https://apps.coolkidsuniversity.com/mathclub/) |
+| Dollars and Sense (money for kids) | `dollarsandsense/` | [apps.coolkidsuniversity.com/dollarsandsense](https://apps.coolkidsuniversity.com/dollarsandsense/) |
 | Carter's Rap Studio | `rapstudio/` | [apps.coolkidsuniversity.com/rapstudio](https://apps.coolkidsuniversity.com/rapstudio/) |
 
 Cool Kids University and its characters are owned by CiCi Caver. See `LICENSE`.

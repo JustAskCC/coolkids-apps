@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFB020">
+<title>Cool Kids University Dollars and Sense</title>
+<link rel="icon" type="image/png" href="../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#1F2440;--soft:#4A4F6A;--cream:#FFF8EC}
+body{margin:0;min-height:100vh;font-family:Montserrat,system-ui,sans-serif;font-weight:700;color:var(--ink);background:var(--cream);-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:860px;margin:0 auto}
+.homepill{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#1F2440;border-radius:999px;padding:10px 14px;font:800 14px Montserrat,system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.18);white-space:nowrap;line-height:1;border:0}
+.top .sp{flex:1}
+.stars{font-weight:900;font-size:18px}
+/* home */
+.title{text-align:center;padding:6px 0 4px}
+.title h1{margin:0;font-size:clamp(34px,8vw,56px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+.title h1 b{color:#8B3DFF}
+.title p{margin:10px auto 0;max-width:520px;font-size:clamp(16px,3.4vw,19px);line-height:1.45}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 40px}
+.lv{position:relative;text-align:left;border:0;padding:16px 16px 18px;min-height:230px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.lv .face{width:84px;height:84px;object-fit:contain;align-self:flex-start;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.lv .num{position:absolute;top:12px;right:14px;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.lv h2{margin:4px 0 0;font-size:21px;font-weight:900;line-height:1.1}
+.lv .who{font-size:13px;font-weight:800;opacity:.85}
+.lv p{margin:0;font-size:14px;line-height:1.4;font-weight:700}
+.lv .best{margin-top:auto;font-size:15px;font-weight:900}
+@media(max-width:560px){.levels{grid-template-columns:1fr}.lv{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center}.lv .face{width:72px;height:72px}.lv .txt{flex:1;min-width:150px}}
+/* level skins on cards */
+.lv.k1{background:#FFD23F;border-radius:44px;box-shadow:0 10px 0 #E0A800;color:#3B2A00}
+.lv.k1 h2{font-size:25px}
+.lv.k2{background:linear-gradient(170deg,#12B5A6,#0B7F8F);border-radius:22px;border:5px solid #F5C451;box-shadow:0 8px 0 #07525C;color:#fff}
+.lv.k3{background:#fff;border-radius:6px;border-top:16px solid;border-image:repeating-linear-gradient(90deg,#22B84B 0 26px,#fff 26px 52px) 16;box-shadow:0 8px 0 rgba(31,36,64,.14);color:#1b3a24}
+.lv.k4{background:linear-gradient(160deg,#1a1240,#2c1a6b);border-radius:16px;border:2px solid #A56BFF;box-shadow:0 0 22px rgba(165,107,255,.55),0 8px 0 #0d0825;color:#fff}
+.lv:hover{transform:translateY(-4px)}
+.lv:active{transform:translateY(3px)}
+.lv{transition:transform .15s}
+/* game screens */
+body.g1{--bg:#FFF3B8;--card:#fff;--acc:#FF8A1F;--accD:#C25E00;--ink:#3B2A00;--rad:40px;--choice:#fff;--choiceB:#FFC914;--btn:84px;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.7) 0 60px,transparent 61px),radial-gradient(circle at 85% 30%,rgba(255,255,255,.6) 0 40px,transparent 41px),#FFE680}
+body.g2{--bg:#0B7F8F;--card:#E9FBFA;--acc:#F5C451;--accD:#B8860B;--ink:#06353d;--rad:20px;--choice:#fff;--choiceB:#F5C451;--btn:70px;background:linear-gradient(180deg,#9DE6E0 0,#12B5A6 40%,#0B7F8F 100%)}
+body.g3{--bg:#F4FBF3;--card:#fff;--acc:#22B84B;--accD:#14803A;--ink:#1b3a24;--rad:8px;--choice:#fff;--choiceB:#22B84B;--btn:64px;background:repeating-linear-gradient(90deg,#EAF8E6 0 40px,#F7FCF5 40px 80px)}
+body.g4{--bg:#140d33;--card:#241552;--acc:#B986FF;--accD:#6B3FD0;--ink:#fff;--rad:14px;--choice:#2f1d6b;--choiceB:#A56BFF;--btn:60px;color:#fff;background:radial-gradient(circle at 80% 0,#3b1f8f 0,transparent 55%),#140d33}
+body.g4 .homepill{background:#2f1d6b;color:#fff}
+.bar{display:flex;align-items:center;gap:10px;max-width:860px;margin:0 auto;padding:6px 16px}
+.pill{border:0;border-radius:999px;padding:10px 14px;font:800 14px Montserrat,system-ui,sans-serif;background:#fff;color:#1F2440;box-shadow:0 3px 0 rgba(0,0,0,.18);line-height:1}
+body.g4 .pill{background:#2f1d6b;color:#fff}
+.dots{display:flex;gap:6px;flex:1;justify-content:center}
+.dot{width:14px;height:14px;border-radius:50%;background:rgba(0,0,0,.18);border:2px solid rgba(255,255,255,.7)}
+.dot.now{background:var(--acc);transform:scale(1.25)}
+.dot.ok{background:#22B84B}.dot.miss{background:#FF6B57}
+.panel{background:var(--card);border-radius:var(--rad);padding:18px;margin:10px auto;max-width:860px;box-shadow:0 8px 0 rgba(0,0,0,.14);color:var(--ink)}
+body.g2 .panel{border:5px solid #F5C451}
+body.g3 .panel{border-top:14px solid #22B84B}
+body.g4 .panel{border:2px solid #A56BFF;box-shadow:0 0 24px rgba(165,107,255,.4)}
+.guide{display:flex;gap:12px;align-items:center}
+.guide img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(0,0,0,.25));flex:none}
+.bubble{position:relative;background:#fff;color:#1F2440;border-radius:20px;padding:12px 16px;font-size:clamp(18px,4.4vw,24px);font-weight:900;line-height:1.25;flex:1}
+body.g1 .bubble{font-size:clamp(22px,5.6vw,30px);border-radius:30px}
+body.g3 .bubble{border-radius:6px;background:#FFF9D6;border:2px dashed #14803A}
+body.g4 .bubble{background:#3a2388;color:#fff;border:2px solid #A56BFF;border-radius:10px}
+.bubble small{display:block;font-size:13px;font-weight:700;opacity:.7;margin-bottom:2px}
+.visual{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:16px 0 6px;min-height:80px}
+.visual svg.coin{width:64px;height:64px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.visual svg.bill{width:130px;height:65px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.visual.big svg.coin{width:150px;height:150px}
+body.g1 .visual svg.coin{width:84px;height:84px}
+body.g1 .visual.big svg.coin,body.g2 .visual.big svg.coin,body.g3 .visual.big svg.coin,body.g4 .visual.big svg.coin{width:150px;height:150px}
+.pile{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;background:rgba(0,0,0,.06);border-radius:14px;padding:8px;flex:1;min-width:140px}
+.pile svg.coin{width:50px;height:50px}
+.pile h3{width:100%;text-align:center;margin:0;font-size:15px}
+.tag{background:#fff;color:#1F2440;border-radius:8px 18px 18px 8px;padding:10px 20px 10px 26px;font-size:30px;font-weight:900;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.2);border:3px dashed #E8503B}
+.tag:before{content:"";position:absolute;left:8px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#E8503B}
+.paywith{font-size:18px;font-weight:900;width:100%;text-align:center}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.ch{min-height:var(--btn);border:0;border-radius:var(--rad);background:var(--choice);color:var(--ink);font-size:clamp(22px,5.5vw,30px);font-weight:900;padding:10px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:transform .12s}
+body.g1 .ch{min-height:96px;font-size:clamp(26px,7vw,36px);border:5px solid var(--choiceB)}
+body.g2 .ch{border:4px solid var(--choiceB);color:#06353d}
+body.g3 .ch{border:3px solid #22B84B;color:#1b3a24}
+body.g4 .ch{border:2px solid #A56BFF;color:#fff}
+.ch:hover{transform:translateY(-3px)}
+.ch:active{transform:translateY(3px)}
+.ch svg.coin{width:74px;height:74px}
+body.g1 .ch svg.coin{width:92px;height:92px}
+.ch.right{background:#22B84B!important;color:#fff!important;border-color:#14803A!important}
+.ch.wrong{background:#FF8A7A!important;color:#fff!important;animation:shake .35s}
+.ch[disabled]{cursor:default;transform:none}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.btn{border:0;border-radius:999px;background:var(--acc);color:#fff;font-size:20px;font-weight:900;padding:14px 28px;min-height:56px;box-shadow:0 6px 0 var(--accD)}
+body.g2 .btn{color:#06353d}
+body.g1 .btn{font-size:26px;padding:16px 34px}
+.btn.alt{background:#fff;color:#1F2440;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+body.g4 .btn.alt{background:#2f1d6b;color:#fff}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--accD)}
+.fb{min-height:54px;margin-top:12px;font-size:clamp(17px,4.2vw,21px);font-weight:900;text-align:center;line-height:1.35}
+.fb.good{color:#14803A}
+body.g4 .fb.good{color:#7CF0A4}
+.fb.try{color:#C2410C}
+body.g4 .fb.try{color:#FFB07A}
+.hintbox{margin-top:10px;background:rgba(255,201,20,.28);border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.4;text-align:center}
+/* build */
+.total{text-align:center;font-size:44px;font-weight:900;margin:6px 0 2px}
+.total small{display:block;font-size:14px;font-weight:800;opacity:.75}
+.mine{min-height:96px;border:3px dashed rgba(0,0,0,.28);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+body.g4 .mine{border-color:rgba(255,255,255,.4)}
+.mine .empty{opacity:.6;font-size:15px}
+.mine button,.tray button{border:0;background:none;padding:0;position:relative}
+.mine svg.coin{width:50px;height:50px}.mine svg.bill{width:92px;height:46px}
+.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.tray button{background:rgba(255,255,255,.75);border-radius:16px;padding:8px 10px;box-shadow:0 4px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:900;color:#1F2440}
+.tray svg.coin{width:60px;height:60px}.tray svg.bill{width:100px;height:50px}
+.tray button:active{transform:translateY(3px)}
+/* done */
+.done{text-align:center}
+.done .bigstars{font-size:54px;letter-spacing:6px;margin:6px 0}
+.done h2{margin:6px 0;font-size:clamp(28px,7vw,40px);font-weight:900}
+.done p{margin:6px 0 0;font-size:18px;line-height:1.4}
+.done img{width:120px;height:120px;object-fit:contain}
+footer{text-align:center;padding:20px 20px 40px;font-size:13px;font-weight:700;color:#4A4F6A}
+body.g2 footer,body.g4 footer{color:rgba(255,255,255,.8)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="home">
+  <div class="top"><a class="homepill" href="../">🏠 All apps</a></div>
+  <div class="wrap">
+    <div class="title">
+      <h1>Dollars and <b>Sense</b></h1>
+      <p>Pick a level to start. Learn your coins, then count your dollars.</p>
+    </div>
+    <div class="levels" id="levels"></div>
+  </div>
+</div>
+
+<div id="game" hidden>
+  <div class="bar">
+    <a class="homepill" href="../">🏠 All apps</a>
+    <button class="pill" id="backBtn" type="button">← Levels</button>
+    <div class="dots" id="dots" aria-label="Progress"></div>
+    <span class="stars" id="starsNow" aria-live="polite"></span>
+  </div>
+  <div class="panel" id="panel">
+    <div class="guide"><img id="gimg" alt=""><div class="bubble" id="bubble"></div></div>
+    <div class="visual" id="visual"></div>
+    <div id="area"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <div id="hintbox"></div>
+    <div class="row" id="actions"></div>
+  </div>
+</div>
+
+<div id="end" hidden>
+  <div class="bar"><a class="homepill" href="../">🏠 All apps</a><span class="dots"></span></div>
+  <div class="panel done" id="endpanel"></div>
+</div>
+
+<footer>© 2026 Cool Kids University, a brand of Just Ask CC LLC · <a href="https://coolkidsuniversity.com" style="color:inherit">coolkidsuniversity.com</a></footer>
+
+<script>
+(function(){
+"use strict";
+function $(s){return document.querySelector(s)}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[rnd(0,a.length-1)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(c){return c<100?c+'¢':'$'+(c/100).toFixed(2)}
+
+var COINS={
+ penny:{n:'penny',N:'Penny',v:1,r:.76,f:'#D98B5F',s:'#A85F36',t:'#7A3F1C'},
+ nickel:{n:'nickel',N:'Nickel',v:5,r:.86,f:'#D9DEE4',s:'#98A2AE',t:'#4B5563'},
+ dime:{n:'dime',N:'Dime',v:10,r:.70,f:'#E8ECF0',s:'#A3ADB9',t:'#4B5563'},
+ quarter:{n:'quarter',N:'Quarter',v:25,r:1,f:'#CFD5DC',s:'#8A94A1',t:'#374151'}
+};
+var KEYS=['penny','nickel','dime','quarter'];
+var ORDER=['quarter','dime','nickel','penny'];
+var HINT={
+ penny:'The penny is brown. It is worth 1 cent.',
+ nickel:'The nickel is silver and a little bigger than the dime. It is worth 5 cents.',
+ dime:'The dime is silver and the smallest coin. It is worth 10 cents.',
+ quarter:'The quarter is silver and the biggest coin. It is worth 25 cents.'
+};
+function coin(k){
+ var c=COINS[k],R=46*c.r;
+ return '<svg class="coin" viewBox="0 0 100 100" role="img" aria-label="'+c.n+'"><circle cx="50" cy="50" r="'+R+'" fill="'+c.f+'" stroke="'+c.s+'" stroke-width="4"/><circle cx="50" cy="50" r="'+(R-6)+'" fill="none" stroke="'+c.s+'" stroke-width="1.5" stroke-dasharray="2 3"/><text x="50" y="'+(c.v>=10?58:60)+'" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="'+(c.v>=10?26:30)+'" fill="'+c.t+'">'+c.v+'¢</text></svg>';
+}
+function bill(v){
+ var col=v===5?['#D6C8F0','#6C4FA3']:['#C4E6B9','#4E8B3E'];
+ return '<svg class="bill" viewBox="0 0 160 80" role="img" aria-label="'+v+' dollar bill"><rect x="2" y="2" width="156" height="76" rx="8" fill="'+col[0]+'" stroke="'+col[1]+'" stroke-width="3"/><rect x="9" y="9" width="142" height="62" rx="5" fill="none" stroke="'+col[1]+'" stroke-width="1.5"/><circle cx="80" cy="40" r="23" fill="'+col[1]+'" fill-opacity=".16" stroke="'+col[1]+'" stroke-width="2"/><text x="80" y="50" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="28" fill="'+col[1]+'">$'+v+'</text><text x="18" y="27" font-family="Montserrat,sans-serif" font-weight="900" font-size="15" fill="'+col[1]+'">'+v+'</text><text x="142" y="27" text-anchor="end" font-family="Montserrat,sans-serif" font-weight="900" font-size="15" fill="'+col[1]+'">'+v+'</text><text x="18" y="68" font-family="Montserrat,sans-serif" font-weight="900" font-size="15" fill="'+col[1]+'">'+v+'</text><text x="142" y="68" text-anchor="end" font-family="Montserrat,sans-serif" font-weight="900" font-size="15" fill="'+col[1]+'">'+v+'</text></svg>';
+}
+function nearby(ans,deltas,min){
+ var s={};s[ans]=1;var tries=0;
+ while(Object.keys(s).length<4&&tries++<200){var d=pick(deltas)*(Math.random()<.5?-1:1);var v=ans+d;if(v>=(min||1))s[v]=1}
+ var out=Object.keys(s).map(Number);
+ var f=1;while(out.length<4){if(!s[ans+f*deltas[0]]){out.push(ans+f*deltas[0]);s[ans+f*deltas[0]]=1}f++}
+ return shuffle(out);
+}
+function numChoices(ans,deltas,min){return nearby(ans,deltas,min).map(function(v){return {label:fmt(v),ok:v===ans}})}
+function runTotal(list){var t=0,out=[];list.forEach(function(k){t+=COINS[k].v;out.push(fmt(t))});return out.join(', ')}
+function mixed(maxC){
+ var c,t,n;
+ do{c={quarter:rnd(0,2),dime:rnd(0,3),nickel:rnd(0,3),penny:rnd(0,4)};t=c.quarter*25+c.dime*10+c.nickel*5+c.penny;n=c.quarter+c.dime+c.nickel+c.penny}while(n<3||t>maxC||t<10);
+ return c;
+}
+function tot(c){return c.quarter*25+c.dime*10+c.nickel*5+c.penny}
+function listOf(c){var l=[];ORDER.forEach(function(k){for(var i=0;i<c[k];i++)l.push(k)});return l}
+function coinsHtml(l){return l.map(coin).join('')}
+
+/* ---------- levels ---------- */
+var LEVELS=[
+ {id:1,name:'Meet the Coins',who:'Albert',img:'albert-head.webp',age:'Ages 3 to 5',desc:'Learn the penny, nickel, dime and quarter.',cls:'k1',g:'g1',cheers:['Yay!','You did it!','Super!','Great job!'],seq:['name','tap','size','name','tap']},
+ {id:2,name:'Coin Values',who:'Bailey',img:'bailey-head.webp',age:'Kindergarten',desc:'How much is each coin worth? Count the same coins.',cls:'k2',g:'g2',cheers:['Treasure found!','Nice find!','Shiny work!','You got it!'],seq:['value','same','which','same','value']},
+ {id:3,name:'Count It Up',who:'Chloe',img:'chloe-head.webp',age:'1st and 2nd grade',desc:'Count mixed coins and make amounts at the Cool Kids Market.',cls:'k3',g:'g3',cheers:['Sold!','Right on the money!','Nice counting!','Good deal!'],seq:['count','more','build','count','build']},
+ {id:4,name:'Dollars and Change',who:'Carter',img:'carter-head.webp',age:'2nd and 3rd grade',desc:'Count dollars and coins, then make change.',cls:'k4',g:'g4',cheers:['Boom!','Cha ching!','Nailed it!','Smooth!'],seq:['count','change','build','count','change']}
+];
+
+var GEN={};
+/* Level 1 */
+GEN[1]=function(type,used){
+ var k=pick(KEYS.filter(function(x){return x!==used.last}));used.last=k;
+ if(type==='name') return {prompt:'What is this coin called?',visual:'<div class="big">'+coin(k)+'</div>',visualBig:true,choices:shuffle(KEYS).map(function(n){return {label:COINS[n].N,ok:n===k}}),hint:HINT[k]};
+ if(type==='tap') return {prompt:'Tap the '+COINS[k].n+'.',choices:shuffle(KEYS).map(function(n){return {html:coin(n),label:COINS[n].n,ok:n===k}}),hint:HINT[k]};
+ var which=pick([['biggest','quarter'],['smallest','dime'],['brown','penny']]);
+ return {prompt:'Tap the '+which[0]+' coin.',choices:shuffle(KEYS).map(function(n){return {html:coin(n),label:COINS[n].n,ok:n===which[1]}}),hint:which[1]==='penny'?HINT.penny:which[1]==='dime'?HINT.dime:HINT.quarter};
+};
+/* Level 2 */
+GEN[2]=function(type,used){
+ if(type==='value'){
+  var k=pick(KEYS.filter(function(x){return x!==used.last}));used.last=k;
+  return {prompt:'How many cents is the '+COINS[k].n+' worth?',visual:coin(k),visualBig:true,choices:shuffle([1,5,10,25]).map(function(v){return {label:v+'¢',ok:v===COINS[k].v}}),hint:HINT[k]};
+ }
+ if(type==='same'){
+  var k2=pick(['penny','nickel','dime'].filter(function(x){return x!==used.last}));used.last=k2;
+  var n=k2==='penny'?rnd(2,9):rnd(2,6),v=COINS[k2].v,l=[];for(var i=0;i<n;i++)l.push(k2);
+  var d=k2==='penny'?[1,2,3]:[v,v*2];
+  return {prompt:'How much money is this?',visual:coinsHtml(l),choices:numChoices(n*v,d),hint:k2==='penny'?'Count them one at a time: '+runTotal(l)+'.':'Each '+COINS[k2].n+' is '+v+'¢. Count up: '+runTotal(l)+'.'};
+ }
+ var kk=pick(KEYS.filter(function(x){return x!==used.last}));used.last=kk;
+ return {prompt:'Tap the coin that is worth '+COINS[kk].v+'¢.',choices:shuffle(KEYS).map(function(n){return {html:coin(n),label:COINS[n].n,ok:n===kk}}),hint:HINT[kk]};
+};
+/* Level 3 */
+GEN[3]=function(type){
+ if(type==='count'){
+  var c=mixed(90),l=listOf(c),t=tot(c);
+  return {prompt:'How much money is here?',visual:coinsHtml(l),choices:numChoices(t,[1,5,10]),hint:'Start with the biggest coins and count on: '+runTotal(l)+'.'};
+ }
+ if(type==='more'){
+  var a,b;do{a=mixed(85);b=mixed(85)}while(Math.abs(tot(a)-tot(b))<5);
+  var ta=tot(a),tb=tot(b);
+  return {prompt:'Which pile has more money?',visual:'<div class="pile"><h3>Pile A</h3>'+coinsHtml(listOf(a))+'</div><div class="pile"><h3>Pile B</h3>'+coinsHtml(listOf(b))+'</div>',choices:[{label:'Pile A',ok:ta>tb},{label:'Pile B',ok:tb>ta}],hint:'Count each pile. Pile A: '+runTotal(listOf(a)).split(', ').pop()+'. Pile B: '+runTotal(listOf(b)).split(', ').pop()+'.'};
+ }
+ var target=pick([15,20,25,30,35,40,45,50,55,60,65,70,75,80,41,32,57,66]);
+ return {build:true,items:KEYS.map(function(k){return {k:k,v:COINS[k].v}}),target:target,prompt:'Pay exactly '+fmt(target)+'. Tap coins to add them.',hint:'Try using the biggest coin you can first. Then fill in with smaller coins.'};
+};
+/* Level 4 */
+GEN[4]=function(type){
+ if(type==='count'){
+  var five=Math.random()<.3?1:0,ones=rnd(1,3),c={quarter:rnd(0,3),dime:rnd(0,2),nickel:rnd(0,1),penny:rnd(0,2)};
+  var t=five*500+ones*100+tot(c);
+  var vis='';if(five)vis+=bill(5);for(var i=0;i<ones;i++)vis+=bill(1);vis+=coinsHtml(listOf(c));
+  var dollars=five*5+ones;
+  return {prompt:'How much money is here?',visual:vis,choices:numChoices(t,[5,10,25,100]),hint:'Count the dollars first: $'+dollars+'.00. Then add the coins: '+(listOf(c).length?runTotal(listOf(c))+'.':'no coins.')};
+ }
+ if(type==='change'){
+  var pay,price;
+  if(Math.random()<.5){pay=100;price=pick([15,20,25,30,35,40,45,55,60,65,70,75,85,90,95])}
+  else{pay=500;price=100+5*rnd(2,75)}
+  var ans=pay-price;
+  return {prompt:'You pay '+fmt(pay).replace('¢','¢')+' for this. How much change do you get back?',visual:'<div class="tag">'+fmt(price)+'</div><div class="paywith">You pay</div>'+(pay===500?bill(5):bill(1)),choices:numChoices(ans,[5,10,25,pay===500?100:5],5),hint:'Count up from the price to what you paid. From '+fmt(price)+' to '+fmt(pay)+' is '+fmt(ans)+'.'};
+ }
+ var target=rnd(1,4)*100+pick([0,5,10,15,25,30,35,40,50,60,75,85,95]);
+ return {build:true,items:[{k:'bill',v:100},{k:'quarter',v:25},{k:'dime',v:10},{k:'nickel',v:5},{k:'penny',v:1}],target:target,prompt:'Pay exactly '+fmt(target)+'. Tap to add money.',hint:'Start with the dollar bills. Then use quarters, dimes, nickels and pennies for the rest.'};
+};
+
+/* ---------- state ---------- */
+var S={lv:null,qs:[],i:0,stars:0,res:[],mine:[],tried:0,done:false,used:{}};
+var KEY='cku-dollars-and-sense-v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+
+function home(){
+ document.body.className='';
+ var best=load();
+ $('#levels').innerHTML=LEVELS.map(function(L,i){
+  var b=best['l'+L.id];
+  return '<button type="button" class="lv '+L.cls+'" data-i="'+i+'"><span class="num">Level '+L.id+'</span><img class="face" src="../assets/kids/'+L.img+'" alt=""><span class="txt"><h2>'+L.name+'</h2><span class="who">'+L.age+' · with '+L.who+'</span><p>'+L.desc+'</p><span class="best">'+(b!=null?'Best: '+'⭐'.repeat(b)+'☆'.repeat(5-b):'Tap to play')+'</span></span></button>';
+ }).join('');
+ $('#home').hidden=false;$('#game').hidden=true;$('#end').hidden=true;
+ window.scrollTo(0,0);
+}
+function start(i){
+ var L=LEVELS[i];S.lv=L;S.i=0;S.stars=0;S.res=[];S.used={};
+ S.qs=L.seq.map(function(t){return {type:t}});
+ document.body.className=L.g;
+ $('#gimg').src='../assets/kids/'+L.img;
+ $('#home').hidden=true;$('#end').hidden=true;$('#game').hidden=false;
+ show();
+}
+function dots(){
+ $('#dots').innerHTML=S.qs.map(function(q,i){var c=i<S.res.length?(S.res[i]?'ok':'miss'):(i===S.i?'now':'');return '<span class="dot '+c+'"></span>'}).join('');
+ $('#starsNow').textContent='⭐ '+S.stars;
+}
+function show(){
+ var L=S.lv,q=S.qs[S.i];
+ var g=GEN[L.id](q.type,S.used);
+ S.cur=g;S.tried=0;S.done=false;S.mine=[];
+ dots();
+ $('#bubble').innerHTML='<small>'+L.who+' says</small>'+g.prompt;
+ $('#visual').className='visual'+(g.visualBig?' big':'');
+ $('#visual').innerHTML=g.visual||'';
+ $('#fb').textContent='';$('#fb').className='fb';
+ $('#hintbox').innerHTML='';
+ var area=$('#area');
+ if(g.build){renderBuild(area)}
+ else{
+  var ch=g.choices;
+  area.innerHTML='<div class="choices">'+ch.map(function(c,i){return '<button type="button" class="ch" data-i="'+i+'"'+(c.label&&c.html?' aria-label="'+c.label+'"':'')+'>'+(c.html||c.label)+'</button>'}).join('')+'</div>';
+ }
+ actions();
+ var p=$('#panel');p.scrollIntoView&&p.scrollIntoView({block:'start',behavior:'auto'});
+}
+function actions(){
+ var a=$('#actions');
+ a.innerHTML=S.done?'<button type="button" class="btn" id="nextBtn">'+(S.i===S.qs.length-1?'See my stars':'Next')+' →</button>':'<button type="button" class="btn alt" id="hintBtn">💡 Hint</button>'+(S.cur.build?'<button type="button" class="btn" id="checkBtn">Check</button>':'');
+}
+function hint(){$('#hintbox').innerHTML='<div class="hintbox">'+S.cur.hint+'</div>'}
+function finish(ok){
+ S.done=true;
+ var first=S.tried===0&&ok;
+ S.res.push(first);if(first)S.stars++;
+ var L=S.lv;
+ $('#fb').className='fb good';
+ $('#fb').textContent=(first?pick(L.cheers):'Good work! You got it.')+(first?' ⭐':'');
+ dots();actions();
+}
+function answer(i){
+ if(S.done)return;
+ var c=S.cur.choices[i],btns=document.querySelectorAll('.ch');
+ if(c.ok){
+  btns[i].classList.add('right');
+  for(var j=0;j<btns.length;j++)btns[j].disabled=true;
+  finish(true);
+ }else{
+  S.tried++;
+  btns[i].classList.add('wrong');btns[i].disabled=true;
+  $('#fb').className='fb try';$('#fb').textContent='Not quite. Try again.';
+  hint();
+ }
+}
+/* build */
+function renderBuild(area){
+ var g=S.cur;
+ area.innerHTML='<div class="total" id="tot"><small>Your money</small>'+fmt(0)+'</div><div class="mine" id="mine" aria-label="Your money"><span class="empty">Tap money below to add it</span></div><div class="tray" id="tray">'+g.items.map(function(it,i){return '<button type="button" data-add="'+i+'" aria-label="Add '+(it.k==='bill'?'one dollar':COINS[it.k].n)+'">'+(it.k==='bill'?bill(1):coin(it.k))+'<span>'+(it.k==='bill'?'$1':it.v+'¢')+'</span></button>'}).join('')+'</div>';
+}
+function mineTotal(){return S.mine.reduce(function(t,i){return t+S.cur.items[i].v},0)}
+function drawMine(){
+ var m=$('#mine');
+ m.innerHTML=S.mine.length?S.mine.map(function(it,n){var x=S.cur.items[it];return '<button type="button" data-rm="'+n+'" aria-label="Remove">'+(x.k==='bill'?bill(1):coin(x.k))+'</button>'}).join(''):'<span class="empty">Tap money below to add it</span>';
+ $('#tot').innerHTML='<small>Your money</small>'+fmt(mineTotal());
+}
+function check(){
+ if(S.done)return;
+ var t=mineTotal(),want=S.cur.target;
+ if(t===want){
+  document.querySelectorAll('#tray button,#mine button').forEach(function(b){b.disabled=true});
+  finish(true);
+ }else{
+  S.tried++;
+  $('#fb').className='fb try';
+  $('#fb').textContent=t<want?'You have '+fmt(t)+'. You need '+fmt(want-t)+' more.':'You have '+fmt(t)+'. That is '+fmt(t-want)+' too much. Tap a coin to take it back.';
+  hint();
+ }
+}
+function end(){
+ var L=S.lv,b=load();
+ if(b['l'+L.id]==null||S.stars>b['l'+L.id]){b['l'+L.id]=S.stars;save(b)}
+ var msg=S.stars===5?'Perfect! You really know your money.':S.stars>=3?'Nice work! Keep going.':'Good try! Play again to get more stars.';
+ var next=LEVELS[L.id];
+ $('#endpanel').innerHTML='<img src="../assets/kids/'+L.img+'" alt=""><div class="bigstars" aria-label="'+S.stars+' out of 5 stars">'+'⭐'.repeat(S.stars)+'☆'.repeat(5-S.stars)+'</div><h2>'+S.stars+' out of 5 stars</h2><p>'+msg+'</p><div class="row"><button class="btn" type="button" id="again">Play again</button>'+(next?'<button class="btn alt" type="button" id="nextLv">Next level: '+next.name+'</button>':'')+'<button class="btn alt" type="button" id="toLevels">All levels</button></div>';
+ $('#game').hidden=true;$('#end').hidden=false;window.scrollTo(0,0);
+}
+
+/* events */
+document.addEventListener('click',function(e){
+ var t=e.target.closest('button');if(!t)return;
+ if(t.classList.contains('lv')){start(+t.dataset.i);return}
+ if(t.id==='backBtn'||t.id==='toLevels'){home();return}
+ if(t.id==='again'){start(S.lv.id-1);return}
+ if(t.id==='nextLv'){start(S.lv.id);return}
+ if(t.classList.contains('ch')){answer(+t.dataset.i);return}
+ if(t.id==='hintBtn'){hint();return}
+ if(t.id==='checkBtn'){check();return}
+ if(t.id==='nextBtn'){if(S.i===S.qs.length-1)end();else{S.i++;show()}return}
+ if(t.dataset.add!=null&&!S.done){if(S.mine.length<14){S.mine.push(+t.dataset.add);drawMine();$('#fb').textContent=''}return}
+ if(t.dataset.rm!=null&&!S.done){S.mine.splice(+t.dataset.rm,1);drawMine();return}
+});
+window.__dns={GEN:GEN,LEVELS:LEVELS};
+home();
+})();
+</script>
+</body>
+</html>
