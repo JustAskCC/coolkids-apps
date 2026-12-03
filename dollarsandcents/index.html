@@ -126,7 +126,7 @@ body.g4 .mine{border-color:rgba(255,255,255,.4)}
 .done h2{margin:6px 0;font-size:clamp(28px,7vw,40px);font-weight:900}
 .done p{margin:6px 0 0;font-size:18px;line-height:1.4}
 .done img{width:120px;height:120px;object-fit:contain}
-.done img.scene{width:min(100%,380px);height:auto}
+.done img.scene{width:auto;height:auto;max-width:min(100%,380px);max-height:440px}
 footer{text-align:center;padding:20px 20px 40px;font-size:13px;font-weight:700;color:#4A4F6A}
 body.g2 footer,body.g4 footer{color:rgba(255,255,255,.8)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -223,7 +223,7 @@ function coinsHtml(l){return l.map(coin).join('')}
 var LEVELS=[
  {id:1,name:'Meet the Coins',who:'Albert',img:'albert-hd.webp',endImgs:['albert-jar.webp','albert-chalkboard.webp'],age:'Ages 3 to 5',desc:'Learn the penny, nickel, dime and quarter.',cls:'k1',g:'g1',cheers:['Yay!','You did it!','Super!','Great job!'],seq:['name','tap','size','name','tap']},
  {id:2,name:'Coin Values',who:'Bailey',img:'bailey-hd.webp',age:'Kindergarten',desc:'How much is each coin worth? Count the same coins.',cls:'k2',g:'g2',cheers:['Treasure found!','Nice find!','Shiny work!','You got it!'],seq:['value','same','which','same','value']},
- {id:3,name:'Count It Up',who:'Chloe',img:'chloe-hd.webp',age:'1st and 2nd grade',desc:'Count mixed coins and make amounts at the Cool Kids Market.',cls:'k3',g:'g3',cheers:['Sold!','Right on the money!','Nice counting!','Good deal!'],seq:['count','more','build','count','build']},
+ {id:3,name:'Count It Up',who:'Chloe',img:'chloe-hd.webp',endImgs:['chloe-snacks.webp','chloe-receipt.webp','chloe-budget.webp'],age:'1st and 2nd grade',desc:'Count mixed coins and make amounts at the Cool Kids Market.',cls:'k3',g:'g3',cheers:['Sold!','Right on the money!','Nice counting!','Good deal!'],seq:['count','more','build','count','build']},
  {id:4,name:'Dollars and Change',who:'Carter',img:'carter-hd.webp',age:'2nd and 3rd grade',desc:'Count dollars and coins, then make change.',cls:'k4',g:'g4',cheers:['Boom!','Cha ching!','Nailed it!','Smooth!'],seq:['count','change','build','count','change']}
 ];
 
