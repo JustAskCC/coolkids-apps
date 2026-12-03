@@ -19,8 +19,9 @@ button{font-family:inherit;color:inherit}
 :focus-visible{outline:4px solid var(--ink);outline-offset:4px}
 /* hero */
 .hero{position:relative;background:var(--cream)}
-.heroimg{position:relative;height:clamp(230px,50vw,540px);overflow:hidden;background:#bcdcf2}
-.bgimg{width:100%;height:100%;object-fit:cover;object-position:50% 6%;display:block}
+.heroimg{position:relative;overflow:hidden;background:var(--cream)}
+.bgimg{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:20px;display:block}
 .heroimg .brand{position:absolute;top:14px;left:max(14px,calc((100vw - 1040px)/2 + 20px));background:#fff;border-radius:18px;padding:6px 16px 6px 6px;box-shadow:0 4px 0 rgba(0,0,0,.2);z-index:2}
 .heroimg .brand img{width:44px;height:44px}
 .heroimg .brand span{font-size:12px}
@@ -54,9 +55,7 @@ h1 b{color:var(--purple);display:inline-block;transform:rotate(-2deg);text-shado
 footer{text-align:center;padding:14px 20px 44px;font-size:14px;font-weight:700;color:var(--soft);line-height:1.7}
 footer .hearts{font-size:22px;display:block;margin-bottom:4px}
 @media(max-width:760px){
- .heroimg{height:auto;background:var(--cream)}
- .wave{height:16px}
- .bgimg{height:auto}
+ .wave{height:14px}
  .heroimg .brand{padding:5px;border-radius:16px;top:10px;left:10px}
  .heroimg .brand span{display:none}
  .tiles{grid-template-columns:repeat(2,1fr);gap:14px}
