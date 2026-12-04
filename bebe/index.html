@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8B3DFF">
+<title>Cool Kids University Cool and Calm with Bebe</title>
+<link rel="icon" type="image/png" href="../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#1F2440;--soft:#4A4F6A;--cream:#FFF8EC;--purple:#8B3DFF;--teal:#12B5A6;--orange:#FFB020;--coral:#FF6B57;--green:#22B84B;--gold:#FFC914}
+body{margin:0;min-height:100vh;font-family:Montserrat,system-ui,sans-serif;font-weight:700;color:var(--ink);background:var(--cream);-webkit-tap-highlight-color:transparent;line-height:1.4}
+button{font-family:inherit;font-weight:800;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* top bar */
+.top{display:flex;align-items:center;gap:6px;max-width:760px;margin:0 auto;padding:12px 16px 4px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border-radius:999px;padding:10px 12px;font:800 14px Montserrat,system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 0 rgba(31,36,64,.18);line-height:1;min-height:44px}
+.top .sp{flex:1}
+.brand{width:100%;text-align:center;font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--soft);order:5;margin-top:2px}
+.starpill{background:var(--gold);font-weight:900}
+/* buddy */
+.buddy{display:flex;align-items:flex-end;gap:12px;margin:12px 0}
+.buddy img{width:104px;height:104px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.2))}
+.bubble{position:relative;background:#fff;border-radius:24px;padding:14px 16px;box-shadow:0 6px 0 rgba(31,36,64,.12);flex:1;font-size:17px}
+.bubble:before{content:"";position:absolute;left:-10px;bottom:22px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.hear{margin-top:8px;background:var(--cream);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;box-shadow:0 2px 0 rgba(31,36,64,.15)}
+.buddy.small img{width:72px;height:72px}
+/* titles and cards */
+h1{margin:6px 0 4px;font-size:clamp(28px,7vw,42px);font-weight:900;line-height:1.1}
+h2{margin:0 0 6px;font-size:22px;font-weight:900}
+.lead{font-size:17px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.tile{border-radius:28px;padding:16px;min-height:150px;text-align:left;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .15s;color:#fff}
+.tile:active{transform:translateY(4px)}
+.tile .ic{font-size:44px;line-height:1}
+.tile b{font-size:20px;font-weight:900;line-height:1.1}
+.tile span{font-size:14px;font-weight:700;opacity:.95}
+.t1{background:linear-gradient(160deg,#18C9B8,#0B8F8F)}
+.t2{background:linear-gradient(160deg,#FFB020,#F08A00);color:#3B2A00}
+.t3{background:linear-gradient(160deg,#A56BFF,#7A2FE0)}
+.t4{background:linear-gradient(160deg,#FFD84A,#F2B400);color:#3B2A00}
+.big{display:block;width:100%;border-radius:28px;padding:18px;font-size:22px;font-weight:900;color:#fff;background:linear-gradient(160deg,#FF7A66,#E8452F);box-shadow:0 8px 0 #A82E1D;margin:12px 0;min-height:72px}
+.big:active{transform:translateY(4px)}
+.card{background:#fff;border-radius:26px;padding:18px;margin:14px 0;box-shadow:0 7px 0 rgba(31,36,64,.12)}
+.choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:22px;padding:16px;margin:10px 0;font-size:18px;min-height:68px;box-shadow:0 6px 0 rgba(31,36,64,.14);border:3px solid transparent}
+.choice:active{transform:translateY(3px)}
+.choice .e{font-size:34px;line-height:1}
+.choice.good{border-color:var(--green);background:#EAFBEF}
+.choice.hurt{border-color:var(--coral);background:#FFF0ED}
+.choice.dim{opacity:.45}
+.go{display:block;width:100%;background:var(--purple);color:#fff;border-radius:999px;padding:16px;font-size:20px;font-weight:900;box-shadow:0 6px 0 #5B1FB5;margin:14px 0;min-height:60px}
+.go.alt{background:#fff;color:var(--ink);box-shadow:0 5px 0 rgba(31,36,64,.2)}
+.go:active{transform:translateY(3px)}
+.steps{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.steps i{width:12px;height:12px;border-radius:50%;background:rgba(31,36,64,.2)}
+.steps i.on{background:var(--purple);transform:scale(1.3)}
+.steps i.done{background:var(--green)}
+/* stop sign */
+.stop{display:flex;gap:8px;justify-content:center;margin:6px 0 10px;flex-wrap:wrap}
+.stop span{background:#fff;border-radius:999px;padding:8px 14px;font-weight:900;font-size:15px;box-shadow:0 3px 0 rgba(31,36,64,.15)}
+.stop span:nth-child(1){background:#FF6B57;color:#fff}
+.stop span:nth-child(2){background:#FFC914}
+.stop span:nth-child(3){background:#22B84B;color:#fff}
+/* breathing */
+.air{display:grid;place-items:center;height:260px;margin:6px 0}
+.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bff7f0,#18C9B8 60%,#0B8F8F);box-shadow:0 0 40px rgba(24,201,184,.6);display:grid;place-items:center;font-size:40px;font-weight:900;color:#fff;transition:transform 4s ease-in-out}
+.cue{text-align:center;font-size:24px;font-weight:900;min-height:64px}
+.count{text-align:center;font-size:18px;color:var(--soft)}
+/* feelings */
+.feels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feel{border-radius:24px;padding:16px 8px;text-align:center;font-size:18px;min-height:110px;box-shadow:0 6px 0 rgba(0,0,0,.16);color:var(--ink)}
+.feel .e{font-size:44px;display:block}
+.feel:active{transform:translateY(3px)}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:var(--cream);border:3px solid var(--purple);border-radius:18px;padding:10px 14px;font-size:16px;text-align:left}
+/* stars and garden */
+.garden{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;font-size:34px;text-align:center}
+.garden span{opacity:.18;filter:grayscale(1)}
+.garden span.on{opacity:1;filter:none;animation:pop .5s}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px}
+.bar i{display:block;width:100%;background:var(--purple);border-radius:10px 10px 4px 4px;min-height:4px}
+.bar.today i{background:var(--gold)}
+.stick{display:flex;flex-wrap:wrap;gap:10px}
+.stick div{background:var(--cream);border-radius:18px;padding:10px 12px;font-size:15px;text-align:center;min-width:92px}
+.stick div.off{opacity:.35;filter:grayscale(1)}
+.stick b{display:block;font-size:34px}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:900;font-size:22px;border-radius:999px;padding:12px 22px;box-shadow:0 8px 0 rgba(0,0,0,.2);z-index:50;animation:pop .5s}
+@keyframes pop{0%{transform:translateX(-50%) scale(.4);opacity:0}70%{transform:translateX(-50%) scale(1.15)}100%{transform:translateX(-50%) scale(1);opacity:1}}
+.garden span.on{animation:pop2 .5s}
+@keyframes pop2{0%{transform:scale(.3)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.aff{font-size:clamp(26px,7vw,36px);font-weight:900;text-align:center;line-height:1.2;padding:10px 0;color:var(--purple)}
+.done{opacity:.55}
+.small{font-size:14px;color:var(--soft)}
+input[type=text]{font:800 18px Montserrat,system-ui,sans-serif;border:3px solid var(--ink);border-radius:14px;padding:12px;width:100%;margin:6px 0 12px}
+label{font-size:15px;font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.pick{background:#fff;border-radius:22px;padding:10px;text-align:center;flex:1;min-width:120px;box-shadow:0 6px 0 rgba(31,36,64,.14);border:4px solid transparent;font-size:17px}
+.pick img{width:84px;height:84px;object-fit:contain;display:block;margin:0 auto 4px}
+.pick.sel{border-color:var(--purple);background:#F3EAFF}
+.mirror{display:block;margin:8px auto;max-height:210px;width:auto;max-width:70%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+.fi{display:block;height:92px;width:auto;margin:0 auto 4px;object-fit:contain}
+.ei{width:58px;height:58px;object-fit:contain;flex:none}
+footer{text-align:center;font-size:12px;color:var(--soft);padding:20px 16px 30px}
+@media (prefers-reduced-motion:reduce){.orb{transition-duration:.01s!important}*{animation:none!important}}
+@media(max-width:420px){.buddy img{width:84px;height:84px}.tile{min-height:136px}}
+</style>
+</head>
+<body>
+<div class="top" id="top"></div>
+<main class="wrap" id="app" aria-live="polite"></main>
+<footer>&copy; 2026 Cool Kids University, a brand of Just Ask CC LLC. Everything stays on this device.</footer>
+<script src="../voices/ckvoices.js"></script>
+<script>
+"use strict";
+/* ---------- tiny helpers ---------- */
+const $ = (s, e) => (e || document).querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const todayKey = (d) => (d || new Date()).toLocaleDateString("en-CA");
+
+/* ---------- saved data (this device only) ---------- */
+const KEY = "ck_bebex_v1";
+const blank = () => ({ name: "Bebe", say: "Bee Bee", buddy: "chloe", voice: true, total: 0, days: {}, wins: {}, scenes: {}, calm: 0, aff: {} });
+let S;
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
+if (S.name === "BebeX") S.name = "Bebe";
+if (S.say === "Bee Bee X") S.say = "Bee Bee";
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function addStars(n, why) {
+  S.total += n; const k = todayKey(); S.days[k] = (S.days[k] || 0) + n; save();
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = "+" + n + " star" + (n > 1 ? "s" : "") + "  " + (why || "");
+  document.body.appendChild(t); setTimeout(() => t.remove(), 1800); renderTop();
+}
+
+/* ---------- buddies ---------- */
+const BUDDIES = {
+  chloe:  { name: "Chloe",  img: "chloe",  who: "chloe" },
+  bailey: { name: "Bailey", img: "bailey", who: null, voice: "af_sarah", pitch: 1.12 },
+  carter: { name: "Carter", img: "carter", who: "carter" },
+  albert: { name: "Albert", img: "albert", who: "albert" },
+  bebe:   { name: "BeBe",   img: "bebe",   who: null, voice: "af_bella", pitch: 1.3, full: "../assets/bebe/happy.webp", head: "../assets/bebe/happy.webp" }
+};
+const B = () => BUDDIES[S.buddy] || BUDDIES.chloe;
+const me = () => esc(S.name);
+const meSay = () => S.say || S.name;
+function speak(text, onEnd) {
+  if (!S.voice || !window.CKVoices) { onEnd && onEnd(); return; }
+  const b = B(), o = b.who ? { who: b.who } : { voice: b.voice, pitch: b.pitch };
+  if (onEnd) o.onEnd = onEnd;
+  CKVoices.speak(String(text).replace(/\{name\}/g, meSay()), o);
+}
+const fill = t => String(t).replace(/\{name\}/g, S.name);
+function buddyBox(text, small, face) {
+  const b = B();
+  const src = b.full ? (face ? `../assets/bebe/${face}.webp` : b.full) : `../assets/kids/${b.img}-hd.webp`;
+  return `<div class="buddy ${small ? "small" : ""}"><img src="${src}" alt="${b.name}"><div class="bubble"><div>${esc(fill(text))}</div><button class="hear" data-say="${esc(text)}" aria-label="Hear ${b.name}">🔊 Hear ${b.name}</button></div></div>`;
+}
+
+/* ---------- content ---------- */
+const AFF = ["I am brave.", "I am kind.", "I can calm my body.", "My hands are for helping.", "I can use my words.", "I am loved just as I am.", "Mistakes help my brain grow.", "I can do hard things.", "I am a good friend.", "I can take a deep breath.", "I am proud of me.", "I can wait my turn.", "It is okay to feel mad. I choose what I do next.", "I am strong and gentle.", "I am smart.", "My feelings matter.", "I can try again.", "I make good choices.", "I can say stop.", "I can ask for help.", "I am growing every day.", "I like who I am.", "I can be calm and strong.", "I am important.", "I can do it. Maybe not yet, but soon.", "Today I will try my best.", "I can fix mistakes.", "I am the boss of my body.", "I am brave even when I feel scared.", "I am a great kid."];
+const WINS = [
+  ["breath", "🌬️", "I took a deep breath when I was mad"],
+  ["words", "💬", "I used my words"],
+  ["away", "🚶", "I walked away from a fight"],
+  ["kind", "💛", "I was kind to my family"],
+  ["brave", "🦁", "I tried something hard"],
+  ["help", "🙋", "I asked for help"],
+  ["wait", "⏳", "I waited my turn or shared"],
+  ["me", "🌟", "I said something good about me"]
+];
+const STICKERS = [[10, "🌈", "Rainbow"], [25, "🚀", "Rocket"], [50, "🦁", "Lion"], [80, "🦄", "Unicorn"], [120, "👑", "Crown"], [180, "🏆", "Trophy"]];
+const FLOWERS = ["🌸", "🌼", "🌷", "🌻", "🌺", "💐"];
+const FEELINGS = [
+  ["mad", "mad", "Mad", "#FFB3A8", "It is okay to feel mad. Feelings are never bad. Hitting is not okay, so let us help your body calm down."],
+  ["sad", "hurt", "Sad", "#BFD9FF", "It is okay to feel sad. I am right here with you. Let us help your body feel calm."],
+  ["worried", "worried", "Worried", "#FFE29A", "Worried feelings are big. You are safe. Let us help your body feel calm."],
+  ["mixed", "mixed", "Mixed up", "#D9C2FF", "Sometimes feelings get all mixed up. That is okay. Let us slow down together."]
+];
+const RESETS = [
+  ["squeeze", "Lemon squeeze", "Make two fists. Squeeze them like you are squeezing lemons. Hold it tight. Now let go and shake them out.", 8],
+  ["determined", "Push the wall", "Put your hands on a wall. Push as hard as you can. Hold it. Now let go. Your muscles can rest.", 8],
+  ["hug", "Big self hug", "Wrap your arms around yourself. Squeeze gently. Say, I am safe. I can calm down.", 10]
+];
+const SAY = ["Stop. I do not like that.", "That is mine. Please give it back.", "I feel mad. I need a minute.", "Can we take turns?", "Please knock first.", "I need help, please."];
+const SCENES = [
+  { id: "toy", icon: "🧸", title: "Someone takes my toy",
+    text: "You are playing with your favorite toy. Your brother grabs it and runs away. Your face feels hot and your hands feel tight. What do you do?",
+    ch: [["Hit him so he gives it back", "hurt", "Ouch. Hitting hurts your brother. He cries and the fight gets bigger. Your hands are made for hugs, high fives and helping. Let us try again."],
+         ["Stop. Breathe. Then say, That is mine. Please give it back.", "good", "Great choice! You used your words and stayed in charge of your body. That is self control, and you did it."],
+         ["Go tell a grown up", "good", "Smart! Asking for help is a great choice when you are really mad. You kept everyone safe."]] },
+  { id: "tower", icon: "🧱", title: "My tower falls down",
+    text: "You build a tall block tower. Your sister bumps it by accident and it falls down. You feel so mad.",
+    ch: [["Push her", "hurt", "Oh no. Pushing hurts and it was an accident. Now two people are upset. You can try a different choice."],
+         ["Take three big breaths. Then say, I feel sad my tower fell. Can you help me build it again?", "good", "Wow! You told her how you feel and asked for help. That is strong and kind."],
+         ["Say, I need a minute, and go to the calm corner", "good", "Great plan! Taking a break helps your body calm down. You can build again when you feel ready."]] },
+  { id: "tablet", icon: "📱", title: "It is my turn",
+    text: "It is your turn on the tablet. Your brother will not give it up. You feel like you could burst.",
+    ch: [["Grab it and hit him", "hurt", "Ouch. Now you might lose your turn and someone is hurt. Let us try again."],
+         ["Say, It is my turn. I will wait two minutes, and then it is mine.", "good", "Nice! You said it clear and calm. A timer can help everybody take turns."],
+         ["Ask a grown up to help you take turns with a timer", "good", "Smart! A timer is fair for everyone. Asking for help is a strong choice."]] },
+  { id: "no", icon: "🛑", title: "A grown up says no",
+    text: "A grown up says no more TV today. You feel angry. You want to yell and stomp.",
+    ch: [["Yell and slam the door", "hurt", "Yelling and slamming makes everyone feel scared, and the answer is still no. Let us try another way."],
+         ["Take a breath and say, I feel mad. Can I pick something else to do?", "good", "Great job! You told your feelings with calm words. That is how big kids handle a no."],
+         ["Go to the calm corner and squeeze a pillow", "good", "Good choice! Squeezing a pillow lets your body let go of mad safely."]] },
+  { id: "lose", icon: "🎲", title: "I lose a game",
+    text: "You lose a game. Your sister is cheering. You feel embarrassed and mad.",
+    ch: [["Throw the game pieces", "hurt", "Oh no. The pieces are all over and nobody wants to play now. You can try a different choice."],
+         ["Take a breath. Say, Good game. Can we play again?", "good", "Awesome! Being a good sport is hard, and you did it."],
+         ["Tell yourself, Losing does not mean I am not good. I can try again.", "good", "Yes! Your brain just got stronger. Losing a game does not change how great you are."]] },
+  { id: "mean", icon: "💬", title: "Someone says something mean",
+    text: "Someone says, You are bad at drawing. Your cheeks feel hot and your eyes feel wet.",
+    ch: [["Hit them", "hurt", "Ouch. Hitting would hurt them and get you in trouble. The mean words are not true. Let us try again."],
+         ["Say, Please stop. That is not kind.", "good", "Strong! You stood up for yourself with your words."],
+         ["Tell yourself, I am learning. Then walk away and tell a grown up", "good", "Smart! You know the truth about you. Walking away and telling a grown up is brave."]] },
+  { id: "room", icon: "🚪", title: "Someone comes in my room",
+    text: "Your brother walks into your room without asking and touches your things.",
+    ch: [["Hit him", "hurt", "Ouch. Hitting makes it a bigger problem. You can still be firm without hurting. Try again."],
+         ["Say, Please knock first. This is my space.", "good", "Great! You set a strong limit with calm words."],
+         ["Ask a grown up to help make a knock rule", "good", "Smart! A family rule helps everyone remember."]] },
+  { id: "read", icon: "📖", title: "Read out loud at school",
+    text: "The teacher asks who wants to read out loud. Your tummy feels like flip flops. You think you might make a mistake.",
+    ch: [["Look down and hide", "stuck", "Feeling shy is normal. Brave does not mean not scared. Brave means trying even when you are scared. Want to try again?"],
+         ["Take a breath. Raise your hand and try. Mistakes help brains grow.", "good", "Wow! That was brave. Even if it was bumpy, you did something hard. I am proud of you."],
+         ["Say, Can I read the second part?", "good", "Nice! Starting small is still brave. You can build up to more."]] },
+  { id: "shoe", icon: "👟", title: "It is too hard",
+    text: "You try to tie your shoe and it keeps coming undone. You say, I can not do it.",
+    ch: [["Throw your shoe", "hurt", "Oh no. The shoe is still untied and now you feel even more upset. Let us try another way."],
+         ["Say, I can not do it yet. Then try one more time.", "good", "Yes! The word yet is magic. Your brain grows each time you try."],
+         ["Ask for a hint", "good", "Smart! Asking for a hint is how smart people learn."]] }
+];
+
+/* ---------- screen control ---------- */
+let sess = 0, view = "home", hist = [];
+const app = $("#app");
+function go(v, arg, noPush) {
+  if (!noPush && view !== v) hist.push(view);
+  view = v; sess++; if (window.CKVoices) CKVoices.stop();
+  window.scrollTo(0, 0); renderTop();
+  ({ home, calm, paths, play, proud, stars, grown, pickBuddy })[v](arg);
+}
+function back() { go(hist.pop() || "home", undefined, true); }
+function renderTop() {
+  const t = todayKey();
+  $("#top").innerHTML = `<a class="pill" href="../" aria-label="Back to all Cool Kids apps">🏠 Apps</a>` +
+    (view !== "home" ? `<button class="pill" id="bk">◀ Back</button>` : "") +
+    `<span class="sp"></span><button class="pill" id="chg" aria-label="Change buddy">🔁 ${B().name}</button>` +
+    `<span class="pill starpill" aria-label="Stars today">⭐ ${S.days[t] || 0}</span>` +
+    `<div class="brand">COOL KIDS UNIVERSITY</div>`;
+  const bk = $("#bk"); if (bk) bk.onclick = back;
+  $("#chg").onclick = () => go("pickBuddy");
+}
+document.addEventListener("click", e => {
+  const h = e.target.closest("[data-say]"); if (h) speak(h.getAttribute("data-say"));
+  const g = e.target.closest("[data-go]"); if (g) go(g.getAttribute("data-go"));
+});
+
+/* ---------- home ---------- */
+function home() {
+  const hr = new Date().getHours();
+  const hi = hr < 12 ? "Good morning" : hr < 18 ? "Hi" : "Good evening";
+  const line = `${hi}, {name}! I am ${B().name}. You are a great kid. Let us practice staying calm and feeling proud together.`;
+  app.innerHTML = `<h1>Cool and Calm with Bebe</h1>${buddyBox(line)}
+  <button class="big" data-go="calm">😤 I have BIG feelings. Help!</button>
+  <div class="grid">
+    <button class="tile t2" data-go="paths"><div class="ic">🧭</div><b>What do I do?</b><span>Pick your path stories</span></button>
+    <button class="tile t3" data-go="proud"><div class="ic">💪</div><b>I am proud</b><span>Boost my confidence</span></button>
+    <button class="tile t1" data-go="calm"><div class="ic">🫧</div><b>Calm corner</b><span>Breathe and reset</span></button>
+    <button class="tile t4" data-go="stars"><div class="ic">⭐</div><b>My stars</b><span>${S.total} stars. See my garden</span></button>
+  </div>
+  <div class="card"><div class="stop"><span>1 STOP</span><span>2 BREATHE</span><span>3 CHOOSE</span></div>
+  <p class="small" style="text-align:center;margin:0">When I feel mad, I stop, I breathe, then I choose.</p></div>
+  <button class="go alt" data-go="grown">For grown ups</button>`;
+  if (!home.once) { home.once = 1; }
+}
+
+/* ---------- buddy picker ---------- */
+function pickBuddy() {
+  app.innerHTML = `<h1>Pick your buddy</h1><p class="lead">Who do you want to help you today?</p>
+  <div class="row">${Object.keys(BUDDIES).map(k => `<button class="pick ${k === S.buddy ? "sel" : ""}" data-b="${k}"><img src="${BUDDIES[k].head || `../assets/kids/${BUDDIES[k].img}-head.webp`}" alt="">${BUDDIES[k].name}</button>`).join("")}</div>
+  <button class="go" id="ok">Done</button>`;
+  app.querySelectorAll("[data-b]").forEach(b => b.onclick = () => {
+    S.buddy = b.dataset.b; save(); renderTop();
+    app.querySelectorAll("[data-b]").forEach(x => x.classList.toggle("sel", x === b));
+    speak("Hi {name}! I am " + B().name + ". Let us be a team.");
+  });
+  $("#ok").onclick = () => { hist = []; go("home", undefined, true); };
+}
+
+/* ---------- calm corner ---------- */
+function calm() {
+  const my = sess; let feel = null;
+  const dots = n => `<div class="steps">${[0, 1, 2, 3].map(i => `<i class="${i < n ? "done" : i === n ? "on" : ""}"></i>`).join("")}</div>`;
+  const alive = () => my === sess;
+
+  function step0() {
+    app.innerHTML = `<h1>Calm corner</h1>${dots(0)}${buddyBox("How does your body feel right now?", true)}
+    <div class="feels">${FEELINGS.map(f => `<button class="feel" style="background:${f[3]}" data-f="${f[0]}"><img class="fi" src="../assets/bebe/${f[1]}.webp" alt="">${f[2]}</button>`).join("")}</div>`;
+    speak("How does your body feel right now?");
+    app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { feel = FEELINGS.find(f => f[0] === b.dataset.f); step1(); });
+  }
+  async function step1() {
+    app.innerHTML = `<h1>Breathe</h1>${dots(1)}${buddyBox(feel[4], true)}
+    <div class="air"><div class="orb" id="orb">🌸</div></div>
+    <div class="cue" id="cue">Get ready</div><div class="count" id="cnt"></div><img class="mirror" src="../assets/bebe/belly.webp" alt="">
+    <button class="go alt" id="skip" hidden>Next</button>`;
+    speak(feel[4]);
+    await sleep(feel[4].length * 75 + 800); if (!alive()) return;
+    const orb = $("#orb"), cue = $("#cue"), cnt = $("#cnt");
+    for (let r = 1; r <= 3; r++) {
+      cue.textContent = "Smell the flower. Breathe in."; speak("Smell the flower.");
+      orb.style.transitionDuration = "4s"; orb.style.transform = "scale(1.9)"; orb.textContent = "🌸";
+      for (let i = 1; i <= 4; i++) { cnt.textContent = "Round " + r + " of 3     " + i; await sleep(1000); if (!alive()) return; }
+      cue.textContent = "Blow out the candle. Breathe out slowly."; speak("Now blow out the candle.");
+      orb.style.transitionDuration = "6s"; orb.style.transform = "scale(1)"; orb.textContent = "🕯️";
+      for (let i = 1; i <= 6; i++) { cnt.textContent = "Round " + r + " of 3     " + i; await sleep(1000); if (!alive()) return; }
+    }
+    cue.textContent = "Great breathing!"; cnt.textContent = ""; speak("Great breathing, {name}!"); await sleep(1800);
+    if (alive()) step2();
+  }
+  function step2() {
+    app.innerHTML = `<h1>Reset your body</h1>${dots(2)}${buddyBox("Pick one body reset. Your muscles will let go of the mad.", true)}
+    ${RESETS.map((r, i) => `<button class="choice" data-r="${i}"><img class="ei" src="../assets/bebe/${r[0]}.webp" alt="">${r[1]}</button>`).join("")}`;
+    speak("Pick one body reset. Your muscles will let go of the mad.");
+    app.querySelectorAll("[data-r]").forEach(b => b.onclick = async () => {
+      const r = RESETS[+b.dataset.r];
+      app.innerHTML = `<h1>${r[1]}</h1>${dots(2)}${buddyBox(r[2], true)}<img class="mirror" src="../assets/bebe/${r[0]}.webp" alt=""><div class="aff" id="tm">${r[3]}</div>`;
+      speak(r[2]); await sleep(r[2].length * 70 + 600); if (!alive()) return;
+      for (let i = r[3]; i >= 1; i--) { $("#tm").textContent = i; await sleep(1000); if (!alive()) return; }
+      $("#tm").textContent = "Let go!"; speak("Let go. Shake it out."); await sleep(1800); if (alive()) step3();
+    });
+  }
+  function step3() {
+    app.innerHTML = `<h1>How do you feel now?</h1>${dots(3)}
+    <button class="choice" data-n="same"><span class="e">😠</span>Still big feelings</button>
+    <button class="choice" data-n="better"><span class="e">🙂</span>A little better</button>
+    <button class="choice" data-n="calm"><span class="e">😌</span>Calm</button>`;
+    speak("How do you feel now?");
+    app.querySelectorAll("[data-n]").forEach(b => b.onclick = () => {
+      if (b.dataset.n === "same") { speak("That is okay. Big feelings take time. Let us breathe again."); step1(); } else step4();
+    });
+  }
+  function step4() {
+    S.calm++; save(); addStars(3, "Calm champion!");
+    app.innerHTML = `<h1>You did it! 🎉</h1><img class="mirror" src="../assets/bebe/proud.webp" alt="">${buddyBox("You stayed in charge of your body. That is real self control. Now, what is your next step?", true)}
+    <h2>My next step</h2>
+    <div class="card"><b>1. Use my words</b><div class="chips">${SAY.map(s => `<button class="chip" data-say="${esc(s)}">🔊 ${esc(s)}</button>`).join("")}</div></div>
+    <div class="card"><b>2. Tell a grown up</b><p class="small" style="margin:6px 0 0">Asking for help is never tattling when you need help.</p></div>
+    <div class="card"><b>3. Take a break and come back</b><p class="small" style="margin:6px 0 0">Do something calm, like drawing or reading, and try again when ready.</p></div>
+    <button class="go" data-go="home">All done</button>`;
+    speak("You stayed in charge of your body. That is real self control. Now, what is your next step?");
+  }
+  step0();
+}
+
+/* ---------- what do I do? stories ---------- */
+function paths() {
+  const done = S.scenes;
+  app.innerHTML = `<h1>What do I do?</h1>${buddyBox("Pick a story. Then pick what you would do. There are no wrong tries here, only practice.", true)}
+  ${SCENES.map(s => `<button class="choice ${done[s.id] ? "good" : ""}" data-s="${s.id}"><span class="e">${s.icon}</span><span>${s.title}${done[s.id] ? " ✔️" : ""}</span></button>`).join("")}`;
+  speak("Pick a story. Then pick what you would do. There are no wrong tries here, only practice.");
+  app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => go("play", b.dataset.s));
+}
+function play(id) {
+  const sc = SCENES.find(s => s.id === id); let tries = 0; const my = sess;
+  function ask() {
+    const opts = shuffle(sc.ch);
+    app.innerHTML = `<h1>${sc.icon} ${esc(sc.title)}</h1><div class="stop"><span>STOP</span><span>BREATHE</span><span>CHOOSE</span></div>${buddyBox(sc.text)}
+    <div id="opts">${opts.map((o, i) => `<button class="choice" data-i="${i}">${esc(o[0])}</button>`).join("")}</div><div id="res"></div>`;
+    speak(sc.text);
+    app.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
+      const o = opts[+b.dataset.i]; if (my !== sess) return;
+      app.querySelectorAll("[data-i]").forEach(x => { x.disabled = true; if (x !== b) x.classList.add("dim"); });
+      b.classList.add(o[1] === "good" ? "good" : "hurt");
+      if (o[1] === "good") {
+        const n = tries === 0 ? 2 : 1; S.scenes[sc.id] = Math.min(S.scenes[sc.id] || 9, tries); save(); addStars(n, tries ? "Great try again!" : "Great choice!");
+        $("#res").innerHTML = `<img class="mirror" src="../assets/bebe/proud.webp" alt="">` + buddyBox(o[2], true) + `<button class="go" id="nx">Another story</button><button class="go alt" data-go="home">Home</button>`;
+        speak(o[2]); $("#nx").onclick = () => go("paths", undefined, true);
+      } else {
+        tries++;
+        $("#res").innerHTML = `<img class="mirror" src="../assets/bebe/determined.webp" alt="">` + buddyBox(o[2], true) + `<button class="go" id="again">Try again</button>`;
+        speak(o[2]); $("#again").onclick = ask;
+      }
+      $("#res").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+  ask();
+}
+
+/* ---------- I am proud ---------- */
+function proud() {
+  const t = todayKey(), done = S.wins[t] || [], idx = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % AFF.length;
+  const line = AFF[idx], said = (S.aff[t]);
+  app.innerHTML = `<h1>I am proud</h1>${buddyBox("Here is a strong thought for today. Say it out loud with me!", true)}
+  <div class="card"><div class="aff">${esc(line)}</div>
+    <button class="go alt" data-say="${esc(line)}">🔊 Hear it</button>
+    <button class="go" id="said" ${said ? "disabled" : ""}>${said ? "⭐ I said it today!" : "I said it out loud!"}</button></div>
+  <div class="card"><img class="mirror" src="../assets/bebe/brave.webp" alt=""><h2>Power pose</h2><p class="lead" style="margin:0">Stand tall. Hands on your hips. Chin up. Take a big breath and say, I am brave. Hold it for ten seconds.</p></div>
+  <h2 style="margin-top:20px">Today I...</h2><p class="small">Tap what you did today. Each one is a star, one time a day.</p>
+  ${WINS.map(w => `<button class="choice ${done.includes(w[0]) ? "good done" : ""}" data-w="${w[0]}"><span class="e">${w[1]}</span>${w[2]}${done.includes(w[0]) ? " ✔️" : ""}</button>`).join("")}`;
+  speak("Here is a strong thought for today. " + line);
+  $("#said").onclick = () => { if (S.aff[t]) return; S.aff[t] = 1; save(); addStars(1, "Strong words!"); proud(); };
+  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
+    const id = b.dataset.w; S.wins[t] = S.wins[t] || [];
+    if (S.wins[t].includes(id)) { speak("You already got a star for that today. Great job!"); return; }
+    S.wins[t].push(id); save(); addStars(1, "I am proud!"); speak("I am proud of you, {name}!");
+    b.classList.add("good", "done"); b.innerHTML = b.innerHTML + " ✔️";
+  });
+}
+
+/* ---------- my stars ---------- */
+function stars() {
+  const flowers = Math.floor(S.total / 5), next = 5 - (S.total % 5);
+  const days = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push([d, S.days[todayKey(d)] || 0]); }
+  const mx = Math.max(5, ...days.map(d => d[1])); const L = "SMTWTFS";
+  app.innerHTML = `<h1>My stars</h1><img class="mirror" src="../assets/bebe/excited.webp" alt="">${buddyBox(S.total ? `Look at you, {name}! You have ${S.total} stars. Your garden is growing.` : "Your garden is ready! Make good choices and your flowers will grow.", true)}
+  <div class="card"><h2>⭐ ${S.total} stars</h2><p class="small" style="margin:0 0 8px">${next} more star${next > 1 ? "s" : ""} for your next flower.</p>
+  <div class="garden">${Array.from({ length: 30 }, (_, i) => `<span class="${i < flowers ? "on" : ""}">${i < flowers ? FLOWERS[i % FLOWERS.length] : "🌱"}</span>`).join("")}</div></div>
+  <div class="card"><h2>This week</h2><div class="bars">${days.map(d => `<div class="bar ${d[0].toDateString() === new Date().toDateString() ? "today" : ""}"><span>${d[1]}</span><i style="height:${Math.round(d[1] / mx * 100)}%"></i><span>${L[d[0].getDay()]}</span></div>`).join("")}</div></div>
+  <div class="card"><h2>My stickers</h2><div class="stick">${STICKERS.map(s => `<div class="${S.total >= s[0] ? "" : "off"}"><b>${S.total >= s[0] ? s[1] : "🔒"}</b>${s[2]}<br><span class="small">${s[0]} stars</span></div>`).join("")}</div></div>`;
+  speak(S.total ? `Look at you, {name}! You have ${S.total} stars. Your garden is growing.` : "Your garden is ready! Make good choices and your flowers will grow.");
+}
+
+/* ---------- for grown ups ---------- */
+function grown() {
+  const wk = Object.entries(S.days).filter(([k]) => (Date.now() - new Date(k + "T12:00:00")) < 7 * 864e5).reduce((a, [, v]) => a + v, 0);
+  app.innerHTML = `<h1>For grown ups</h1>
+  <div class="card"><h2>This week</h2><p class="lead" style="margin:0">${wk} stars earned. ${S.calm} times in the calm corner in total. ${Object.keys(S.scenes).length} of ${SCENES.length} stories finished.</p></div>
+  <div class="card"><h2>What helps most</h2><ul style="padding-left:20px;margin:0;font-size:16px;line-height:1.5">
+   <li>Practice when she is calm, not in the middle of a big feeling. Do one story together each day.</li>
+   <li>Name the feeling and set the limit: <i>You can be mad. You cannot hit.</i></li>
+   <li>Praise the exact thing: <i>You stopped and breathed. That was self control.</i></li>
+   <li>Give her a way out: a calm corner, a pillow to squeeze, a break card she can hold up.</li>
+   <li>Plan ahead for trigger moments like favorite toys. A special box for her things, a turn timer, and a knock rule can prevent fights.</li>
+   <li>Notice if she is tired or hungry. Big feelings come faster then.</li>
+   <li>Celebrate effort and trying again, not only perfect days.</li></ul>
+   <p class="small" style="margin-top:12px">This app is a practice tool for home, not a treatment. If the hitting is frequent, getting worse, or comes with worries about sleep, school or mood, it is a good idea to talk with her pediatrician or school counselor.</p></div>
+  <div class="card"><h2>Settings</h2>
+   <label for="nm">Her name on screen</label><input type="text" id="nm" value="${esc(S.name)}" maxlength="24">
+   <label for="sy">How the buddy says her name</label><input type="text" id="sy" value="${esc(S.say)}" maxlength="24">
+   <label><input type="checkbox" id="vo" ${S.voice ? "checked" : ""}> Buddy talks out loud (free Cool Kids voices)</label>
+   <button class="go" id="sv">Save</button>
+   <button class="go alt" id="rs">Start stars over</button></div>`;
+  $("#sv").onclick = () => { S.name = $("#nm").value.trim() || "Bebe"; S.say = $("#sy").value.trim() || S.name; S.voice = $("#vo").checked; save(); speak("Saved. Hi {name}!"); go("home", undefined, true); };
+  $("#rs").onclick = () => { if (confirm("Start all the stars, stickers and stories over?")) { const k = { name: S.name, say: S.say, buddy: S.buddy, voice: S.voice }; S = Object.assign(blank(), k); save(); go("home", undefined, true); } };
+}
+
+go("home", undefined, true);
+</script>
+</body>
+</html>
