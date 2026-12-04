@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12B5A6">
+<title>Cool Kids University Calm Time</title>
+<link rel="icon" type="image/png" href="../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#1F2440;--soft:#4A4F6A;--cream:#F2FBF9;--purple:#8B3DFF;--teal:#12B5A6;--tealD:#0B7F8F;--gold:#FFC914;--coral:#FF6B57;--green:#22B84B}
+body{margin:0;min-height:100vh;font-family:Montserrat,system-ui,sans-serif;font-weight:700;color:var(--ink);background:linear-gradient(180deg,#E6F8F5,#F6F1FF);-webkit-tap-highlight-color:transparent;line-height:1.4}
+button{font-family:inherit;font-weight:800;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.top{display:flex;align-items:center;gap:6px;max-width:760px;margin:0 auto;padding:12px 16px 4px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border-radius:999px;padding:10px 12px;font:800 14px Montserrat,system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 0 rgba(31,36,64,.16);line-height:1;min-height:44px}
+.top .sp{flex:1}
+.brand{width:100%;text-align:center;font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--soft);order:5;margin-top:2px}
+.buddy{display:flex;align-items:flex-end;gap:12px;margin:12px 0}
+.buddy img{width:96px;height:96px;object-fit:contain;flex:none;border-radius:20px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.bubble{position:relative;background:#fff;border-radius:24px;padding:14px 16px;box-shadow:0 6px 0 rgba(31,36,64,.1);flex:1;font-size:17px}
+.bubble:before{content:"";position:absolute;left:-10px;bottom:22px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.hear{margin-top:8px;background:var(--cream);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;box-shadow:0 2px 0 rgba(31,36,64,.15)}
+h1{margin:6px 0 4px;font-size:clamp(28px,7vw,42px);font-weight:900;line-height:1.1}
+h2{margin:18px 0 6px;font-size:21px;font-weight:900}
+.lead{font-size:17px;margin:0 0 10px}
+.small{font-size:14px;color:var(--soft)}
+.now{display:block;width:100%;border-radius:30px;padding:20px;font-size:24px;font-weight:900;color:#fff;background:linear-gradient(160deg,#18C9B8,#0B8F8F);box-shadow:0 9px 0 #07525C;margin:12px 0;min-height:88px}
+.now:active{transform:translateY(4px)}
+.now span{display:block;font-size:14px;font-weight:700;opacity:.95}
+.band{display:flex;gap:8px;margin:10px 0}
+.band button{flex:1;background:#fff;border-radius:18px;padding:12px 6px;font-size:16px;box-shadow:0 4px 0 rgba(31,36,64,.14);border:3px solid transparent;min-height:52px}
+.band button.sel{border-color:var(--purple);background:#F3EAFF}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.cat{border-radius:26px;padding:16px;min-height:132px;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:0 8px 0 rgba(0,0,0,.16);color:#fff;transition:transform .15s}
+.cat:active{transform:translateY(4px)}
+.cat .ic{font-size:42px;line-height:1}.cat b{font-size:20px;font-weight:900}.cat span{font-size:14px;opacity:.95}
+.c1{background:linear-gradient(160deg,#4FA8FF,#2569D8)}.c2{background:linear-gradient(160deg,#A56BFF,#7A2FE0)}.c3{background:linear-gradient(160deg,#18C9B8,#0B8F8F)}.c4{background:linear-gradient(160deg,#FF8FB1,#E0457A)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:22px;padding:14px 16px;margin:10px 0;font-size:18px;min-height:70px;box-shadow:0 6px 0 rgba(31,36,64,.12)}
+.item:active{transform:translateY(3px)}
+.item .e{font-size:36px;line-height:1}.item small{display:block;font-size:13px;color:var(--soft);font-weight:700}
+.item .go2{margin-left:auto;font-size:13px;color:var(--soft);white-space:nowrap}
+.card{background:#fff;border-radius:26px;padding:18px;margin:14px 0;box-shadow:0 7px 0 rgba(31,36,64,.1)}
+.go{display:block;width:100%;background:var(--purple);color:#fff;border-radius:999px;padding:16px;font-size:20px;font-weight:900;box-shadow:0 6px 0 #5B1FB5;margin:14px 0;min-height:60px}
+.go.alt{background:#fff;color:var(--ink);box-shadow:0 5px 0 rgba(31,36,64,.2)}
+.go:active{transform:translateY(3px)}
+.len button{flex:1;background:#fff;border-radius:18px;padding:12px 6px;font-size:16px;box-shadow:0 4px 0 rgba(31,36,64,.14);border:3px solid transparent;min-height:52px}
+.len button.sel{border-color:var(--teal);background:#E2FAF6}
+/* session screen */
+.stage{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:10px 0 30px}
+.air{display:grid;place-items:center;height:250px;width:100%}
+.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8fff9,#18C9B8 60%,#0B8F8F);box-shadow:0 0 44px rgba(24,201,184,.6);display:grid;place-items:center;font-size:44px;transition:transform 4s ease-in-out}
+.cue{font-size:clamp(22px,5.5vw,30px);font-weight:900;line-height:1.3;max-width:620px;min-height:110px}
+.prog{width:100%;max-width:520px;height:10px;background:rgba(31,36,64,.12);border-radius:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--purple);border-radius:10px;transition:width .6s linear}
+.ctl{display:flex;gap:10px;justify-content:center}
+.ctl button{background:#fff;border-radius:999px;padding:12px 20px;font-size:16px;box-shadow:0 4px 0 rgba(31,36,64,.16);min-height:48px}
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.face{background:#fff;border-radius:20px;padding:12px 4px;font-size:13px;box-shadow:0 5px 0 rgba(31,36,64,.14);min-height:92px;border:3px solid transparent}
+.face .e{display:block;font-size:38px}
+.face.sel{border-color:var(--purple);background:#F3EAFF}
+.big .cue{font-size:clamp(34px,8vw,56px)}
+.big .orb{width:180px;height:180px;font-size:70px}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:900;font-size:20px;border-radius:999px;padding:12px 22px;box-shadow:0 8px 0 rgba(0,0,0,.2);z-index:50}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat div{background:var(--cream);border-radius:18px;padding:12px;text-align:center;font-size:14px}
+.stat b{display:block;font-size:30px;font-weight:900}
+.stick{display:flex;flex-wrap:wrap;gap:10px}
+.stick div{background:var(--cream);border-radius:18px;padding:10px 12px;font-size:14px;text-align:center;min-width:96px}
+.stick div.off{opacity:.35;filter:grayscale(1)}
+.stick b{display:block;font-size:34px}
+.pick{background:#fff;border-radius:22px;padding:10px;text-align:center;flex:1;min-width:30%;box-shadow:0 6px 0 rgba(31,36,64,.14);border:4px solid transparent;font-size:16px}
+.pick img{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 4px;border-radius:16px}
+.pick.sel{border-color:var(--purple);background:#F3EAFF}
+input[type=text]{font:800 18px Montserrat,system-ui,sans-serif;border:3px solid var(--ink);border-radius:14px;padding:12px;width:100%;margin:6px 0 12px}
+label{font-size:15px;font-weight:800;display:block;margin:6px 0}
+footer{text-align:center;font-size:12px;color:var(--soft);padding:20px 16px 30px}
+@media (prefers-reduced-motion:reduce){.orb{transition-duration:.01s!important}}
+@media(max-width:420px){.buddy img{width:80px;height:80px}.cat{min-height:122px}}
+</style>
+</head>
+<body>
+<div class="top" id="top"></div>
+<main class="wrap" id="app" aria-live="polite"></main>
+<footer>&copy; 2026 Cool Kids University, a brand of Just Ask CC LLC. Everything stays on this device.</footer>
+<script src="../voices/ckvoices.js"></script>
+<script>
+"use strict";
+const $ = (s, e) => (e || document).querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T = /[?&]fast/.test(location.search) ? 0.02 : 1;
+const sleep = ms => new Promise(r => setTimeout(r, ms * T));
+const todayKey = d => (d || new Date()).toLocaleDateString("en-CA");
+
+/* ---------- saved data (this device only) ---------- */
+const KEY = "ck_calmtime_v1";
+const blank = () => ({ name: "", buddy: "chloe", band: "k1", voice: true, big: false, len: 2, fav: [], log: [] });
+let S;
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const nm = () => S.name || "friend";
+
+/* ---------- buddies ---------- */
+const BUDDIES = {
+  chloe:  { name: "Chloe",  img: "../assets/kids/chloe-hd.webp",  who: "chloe" },
+  bailey: { name: "Bailey", img: "../assets/kids/bailey-hd.webp", voice: "af_sarah", pitch: 1.12 },
+  carter: { name: "Carter", img: "../assets/kids/carter-hd.webp", who: "carter" },
+  albert: { name: "Albert", img: "../assets/kids/albert-hd.webp", who: "albert" },
+  malik:  { name: "Malik",  img: "../journal/buddies/malik.jpg",  who: "malik" },
+  nyla:   { name: "Nyla",   img: "../journal/buddies/nyla.jpg",   who: "nyla" }
+};
+const B = () => BUDDIES[S.buddy] || BUDDIES.chloe;
+const fill = t => String(t).replace(/\{name\}/g, nm());
+function opts(extra) { const b = B(), o = b.who ? { who: b.who } : { voice: b.voice, pitch: b.pitch }; return Object.assign(o, extra || {}); }
+function speak(text) { if (S.voice && window.CKVoices) CKVoices.speak(fill(text), opts()); }
+function sayWait(text) {
+  if (!S.voice || !window.CKVoices) return Promise.resolve();
+  return CKVoices.speak(fill(text), opts({ speed: 0.78 })).then(() => {}, () => {});
+}
+function buddyBox(text) {
+  const b = B();
+  return `<div class="buddy"><img src="${b.img}" alt="${b.name}"><div class="bubble"><div>${esc(fill(text))}</div><button class="hear" data-say="${esc(text)}">🔊 Hear ${b.name}</button></div></div>`;
+}
+
+/* ---------- the calm sessions ----------
+   step = [words, seconds, orb, emoji]. orb: "in" grows, "out" shrinks, "hold" stays, null none. */
+const rep = (n, a) => { let r = []; for (let i = 0; i < n; i++) r = r.concat(a); return r; };
+const INTRO = ["Let us get comfortable. Sit tall or lie down. You can close your eyes, or look softly at the floor.", 7];
+const OUTRO = ["Nice work. Notice how your body feels now.", 5];
+const SESS = [
+  { id: "flower", cat: 1, e: "🌸", name: "Flower and candle", bands: "k1 g23 g45", len: true, why: "Slow breathing calms a busy body.",
+    make: n => [INTRO, ...rep(n, [["Smell the flower. Breathe in slowly.", 4, "in", "🌸"], ["Blow out the candle. Breathe out slowly.", 6, "out", "🕯️"]]), OUTRO] },
+  { id: "balloon", cat: 1, e: "🎈", name: "Balloon belly", bands: "k1 g23", len: true, why: "Belly breathing helps your body settle.",
+    make: n => [INTRO, ["Put one hand on your tummy.", 4], ...rep(n, [["Fill your balloon. Breathe in and your tummy gets big.", 4, "in", "🎈"], ["Let the air out slowly. Your tummy gets small.", 5, "out", "🎈"]]), OUTRO] },
+  { id: "bunny", cat: 1, e: "🐰", name: "Bunny sniffs", bands: "k1 g23", len: true, why: "Quick sniffs, then a long slow breath out.",
+    make: n => [INTRO, ...rep(n, [["Sniff, sniff, sniff, like a bunny.", 3, "in", "🐰"], ["Now blow it all out slowly.", 6, "out", "💨"]]), OUTRO] },
+  { id: "square", cat: 1, e: "🟦", name: "Square breathing", bands: "g23 g45", len: true, why: "Even breaths help you feel steady.",
+    make: n => [INTRO, ...rep(n, [["Breathe in for four.", 4, "in", "🟦"], ["Hold.", 4, "hold", "🟦"], ["Breathe out for four.", 4, "out", "🟦"], ["Hold.", 4, "hold", "🟦"]]), OUTRO] },
+  { id: "countdown", cat: 1, e: "🔟", name: "Countdown breaths", bands: "k1 g23 g45", len: false, why: "One number for each slow breath.",
+    make: () => [INTRO, ["We will count down from ten. Breathe in, then say the number as you breathe out.", 6],
+      ...[10, 9, 8, 7, 6, 5, 4, 3, 2, 1].flatMap(n => [["Breathe in.", 3, "in", "🔟"], [n + ".", 4, "out", String(n)]]), ["Zero. You did it.", 4]] },
+  { id: "squeeze", cat: 2, e: "🍋", name: "Squeeze and melt", bands: "k1 g23 g45", len: false, why: "Tight, then loose, tells your muscles to relax.",
+    make: () => [INTRO,
+      ["Make two fists. Squeeze like you are squeezing lemons.", 5, "hold", "🍋"], ["Now let go. Let your hands melt.", 6, "out", "💧"],
+      ["Lift your shoulders up to your ears. Squeeze.", 5, "hold", "🤷"], ["Drop them down. Let them melt.", 6, "out", "💧"],
+      ["Scrunch up your face like you ate something sour.", 5, "hold", "😖"], ["Let your face go soft.", 6, "out", "😌"],
+      ["Squeeze your legs and toes tight.", 5, "hold", "🦶"], ["Let your legs melt like warm butter.", 6, "out", "💧"],
+      ["Take one big breath in, and a long breath out.", 8, "in", "🌬️"], OUTRO] },
+  { id: "scan", cat: 2, e: "🧘", name: "Body check in", bands: "g23 g45", len: false, why: "Notice each part of your body, from toes to head.",
+    make: () => [INTRO, ["Notice your toes. Wiggle them, then let them rest.", 8], ["Notice your legs. Let them feel heavy and calm.", 8], ["Notice your tummy. Feel it move as you breathe.", 8, "in", "🌊"],
+      ["Notice your hands. Let your fingers be loose.", 8], ["Notice your shoulders. Let them drop.", 8], ["Notice your face. Let your jaw relax.", 8], ["Notice your whole body, calm and still.", 8, "out", "🌟"], OUTRO] },
+  { id: "mountain", cat: 2, e: "⛰️", name: "Strong mountain", bands: "k1 g23 g45", len: false, why: "Stand or sit still and strong, whatever the weather.",
+    make: () => [INTRO, ["Sit tall like a mountain. Feet down, back straight.", 7, "hold", "⛰️"], ["Storms come and go. Wind, rain, thunder. The mountain stays strong.", 8],
+      ["Your feelings are like weather. They come, and they go. You are the mountain.", 9], ["Breathe in, strong and tall.", 4, "in", "⛰️"], ["Breathe out, calm and steady.", 6, "out", "⛰️"],
+      ["Breathe in, strong and tall.", 4, "in", "⛰️"], ["Breathe out, calm and steady.", 6, "out", "⛰️"], OUTRO] },
+  { id: "senses", cat: 3, e: "👀", name: "Five senses", bands: "g23 g45", len: false, why: "Using your senses brings your mind back to right now.",
+    make: () => [INTRO, ["Look around. Find five things you can see. Name them in your mind.", 14], ["Now listen. Find four things you can hear.", 12], ["Find three things you can feel, like your feet on the floor or your clothes on your skin.", 12],
+      ["Find two things you can smell. If you can not smell anything, think of your two favorite smells.", 12], ["Now think of one good thing about you.", 10], ["Breathe in slowly.", 4, "in", "👀"], ["Breathe out slowly.", 6, "out", "👀"], OUTRO] },
+  { id: "cloud", cat: 3, e: "⛈️", name: "Mad cloud", bands: "k1 g23", len: false, why: "Feelings pass, like clouds do.",
+    make: () => [INTRO, ["Think of the mad feeling. Imagine it is a big gray cloud in the sky.", 9, "hold", "☁️"], ["You can not hold a cloud. You can watch it.", 7], ["Breathe in. Breathe out. Watch the cloud get lighter.", 10, "out", "🌤️"],
+      ["Breathe in. Breathe out. The cloud floats farther away.", 10, "out", "🌥️"], ["Now the sky is blue and the sun is out.", 8, "in", "☀️"], OUTRO] },
+  { id: "place", cat: 3, e: "🏝️", name: "Happy place", bands: "k1 g23 g45", len: false, why: "Picture a place where you feel safe and happy.",
+    make: () => [INTRO, ["Think of a place where you feel safe and happy. It can be real, or made up.", 10], ["What do you see there? Look all around.", 10], ["What do you hear? Listen closely.", 10], ["What do you feel? Warm, cozy, safe.", 10],
+      ["Breathe in your happy place.", 4, "in", "🏝️"], ["Breathe out, and keep it with you.", 6, "out", "🏝️"], ["You can come back here any time you need to.", 7], OUTRO] },
+  { id: "kind", cat: 4, e: "💗", name: "Kind wishes", bands: "g23 g45", len: false, why: "Send good wishes to yourself and others.",
+    make: () => [INTRO, ["Put a hand on your heart. Breathe in and out.", 8, "in", "💗"], ["Say in your mind: May I be safe. May I be calm. May I be kind to myself.", 12], ["Now think of someone you love. Say: May you be safe. May you be happy.", 12],
+      ["Now think of someone who is hard for you. Say: May you be calm too.", 12], ["Now send kind wishes to everyone. May everyone be safe and happy.", 10, "out", "🌍"], OUTRO] },
+  { id: "thanks", cat: 4, e: "🌻", name: "Three good things", bands: "k1 g23 g45", len: false, why: "Thinking of good things helps your mood.",
+    make: () => [INTRO, ["Think of one thing that made you smile today.", 10], ["Think of one person you are glad to have.", 10], ["Think of one thing you are good at.", 10], ["Breathe in the good feelings.", 4, "in", "🌻"], ["Breathe out and smile.", 6, "out", "😊"], OUTRO] }
+];
+const CATS = [[1, "c1", "🌬️", "Breathe", "Slow breaths"], [2, "c2", "🍋", "Relax my body", "Squeeze and melt"], [3, "c3", "🧠", "Calm my mind", "Quiet thoughts"], [4, "c4", "💗", "Feel kind", "Kind and thankful"]];
+const BANDS = [["k1", "K to 1"], ["g23", "2 to 3"], ["g45", "4 to 5"]];
+const PLAY = [
+  ["morning", "🌅", "Morning start", { k1: ["mountain", "flower"], g23: ["mountain", "square"], g45: ["mountain", "square"] }],
+  ["recess", "🏃", "After recess", { k1: ["squeeze", "bunny"], g23: ["squeeze", "balloon"], g45: ["squeeze", "square"] }],
+  ["test", "📝", "Before a test", { k1: ["balloon", "thanks"], g23: ["flower", "mountain"], g45: ["square", "senses"] }],
+  ["angry", "🌩️", "When I feel mad", { k1: ["cloud", "flower"], g23: ["squeeze", "cloud"], g45: ["square", "scan"] }],
+  ["bed", "🌙", "Bedtime", { k1: ["balloon", "place"], g23: ["scan", "place"], g45: ["scan", "kind"] }]
+];
+const FACES = [["😖", "Stormy"], ["😕", "Bumpy"], ["🙂", "Okay"], ["😌", "Calm"]];
+const BADGES = [[1, "🌱", "First calm"], [5, "🌼", "Calm cub"], [15, "🦁", "Calm lion"], [30, "🐢", "Calm turtle"], [60, "🦉", "Calm owl"], [100, "👑", "Calm champion"]];
+
+const sess1 = id => SESS.find(s => s.id === id);
+const rounds = () => [3, 5, 8][S.len] || 5;
+const script = sc => sc.make(sc.len ? rounds() : 0);
+const secs = sc => script(sc).reduce((a, s) => a + s[1], 0);
+const minTxt = sc => { const m = Math.max(1, Math.round(secs(sc) / 60)); return m + " min"; };
+
+/* ---------- screens ---------- */
+let sessN = 0, view = "home", hist = [];
+const app = $("#app");
+function go(v, arg, noPush) {
+  if (!noPush && view !== v) hist.push(view);
+  view = v; sessN++; if (window.CKVoices) CKVoices.stop();
+  document.body.classList.toggle("big", !!S.big && v === "run");
+  window.scrollTo(0, 0); renderTop();
+  ({ home, list, run, lists, progress, grown, pickBuddy })[v](arg);
+}
+const back = () => go(hist.pop() || "home", undefined, true);
+function renderTop() {
+  $("#top").innerHTML = `<a class="pill" href="../" aria-label="Back to all Cool Kids apps">🏠 Apps</a>` +
+    (view !== "home" ? `<button class="pill" id="bk">◀ Back</button>` : "") + `<span class="sp"></span>` +
+    `<button class="pill" id="chg" aria-label="Change buddy">🔁 ${B().name}</button><div class="brand">COOL KIDS UNIVERSITY</div>`;
+  const bk = $("#bk"); if (bk) bk.onclick = back;
+  $("#chg").onclick = () => go("pickBuddy");
+}
+document.addEventListener("click", e => {
+  const h = e.target.closest("[data-say]"); if (h) speak(h.getAttribute("data-say"));
+  const g = e.target.closest("[data-go]"); if (g) go(g.getAttribute("data-go"), g.dataset.arg);
+});
+const forBand = sc => sc.bands.split(" ").includes(S.band);
+
+function home(q) {
+  const hr = new Date().getHours(), hi = hr < 12 ? "Good morning" : hr < 18 ? "Hi" : "Good evening";
+  app.innerHTML = `<h1>Calm Time</h1>${buddyBox(`${hi}, {name}! I am ${B().name}. It is okay to need calm time. Let us breathe together.`)}
+  <button class="now" id="nowbtn">🌬️ I need calm NOW<span>One minute of slow breathing</span></button>
+  <h2>What grade are you in?</h2>
+  <div class="band">${BANDS.map(b => `<button data-b="${b[0]}" class="${b[0] === S.band ? "sel" : ""}">${b[1]}</button>`).join("")}</div>
+  <h2>Pick a calm</h2>
+  <div class="cats">${CATS.map(c => `<button class="cat ${c[1]}" data-go="list" data-arg="${c[0]}"><div class="ic">${c[2]}</div><b>${c[3]}</b><span>${c[4]}</span></button>`).join("")}</div>
+  ${S.fav.length ? `<h2>My favorites</h2>${S.fav.map(id => sess1(id)).filter(Boolean).map(itemHtml).join("")}` : ""}
+  <button class="item" data-go="lists"><span class="e">🗓️</span><span>Calm times<small>Morning, recess, tests, bedtime</small></span></button>
+  <button class="item" data-go="progress"><span class="e">🏅</span><span>My calm<small>Streak, minutes and badges</small></span></button>
+  <button class="go alt" data-go="grown">For grown ups and teachers</button>`;
+  if (!q) speak(`${hi}, {name}! I am ${B().name}. It is okay to need calm time. Let us breathe together.`);
+  $("#nowbtn").onclick = () => go("run", JSON.stringify({ ids: ["flower"], len: 1, quick: 1 }));
+  app.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { S.band = b.dataset.b; save(); home("q"); });
+  wireItems();
+}
+function itemHtml(sc) {
+  return `<button class="item" data-s="${sc.id}"><span class="e">${sc.e}</span><span>${sc.name}<small>${sc.why}</small></span><span class="go2">${minTxt(sc)} ▶</span></button>`;
+}
+function wireItems() { app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => go("run", JSON.stringify({ ids: [b.dataset.s] }))); }
+
+function list(cat) {
+  cat = +cat; const c = CATS.find(x => x[0] === cat);
+  const items = SESS.filter(s => s.cat === cat && forBand(s));
+  app.innerHTML = `<h1>${c[2]} ${c[3]}</h1><p class="small">Showing calms for grades ${BANDS.find(b => b[0] === S.band)[1]}. Change this on the home screen.</p>
+  <div class="len row" style="margin:6px 0 4px">${["Short", "Medium", "Long"].map((t, i) => `<button data-l="${i}" class="${i + 1 === S.len + 1 ? "sel" : ""}">${t}</button>`).join("")}</div>
+  <p class="small" style="margin-top:0">Short, medium and long change the breathing sessions.</p>
+  ${items.map(itemHtml).join("")}`;
+  app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { S.len = +b.dataset.l; save(); list(cat); });
+  wireItems();
+}
+
+/* ---------- running a calm ---------- */
+function run(argJson) {
+  const a = JSON.parse(argJson), my = sessN; let paused = false, i = 0;
+  const ids = a.ids.slice(), startLen = a.len;
+  let before = null, startedAt = Date.now(), done = 0;
+  function pre() {
+    if (a.quick) return playNext();
+    app.innerHTML = `<h1>How do you feel?</h1><div class="faces">${FACES.map((f, k) => `<button class="face" data-f="${k + 1}"><span class="e">${f[0]}</span>${f[1]}</button>`).join("")}</div>
+    <button class="go alt" id="skipf">Skip</button>`;
+    speak("How does your body feel right now?");
+    app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { before = +b.dataset.f; playNext(); });
+    $("#skipf").onclick = () => playNext();
+  }
+  async function playNext() {
+    if (my !== sessN) return;
+    if (i >= ids.length) return post();
+    const sc = sess1(ids[i++]);
+    const saved = S.len; if (startLen != null) S.len = startLen;
+    const steps = script(sc); S.len = saved;
+    const total = steps.reduce((x, s) => x + s[1], 0);
+    app.innerHTML = `<div class="stage"><div class="air"><div class="orb" id="orb">${sc.e}</div></div><div class="cue" id="cue"></div>
+      <div class="prog"><i id="pg"></i></div><div class="ctl"><button id="pz">⏸ Pause</button><button id="stp">Stop</button></div></div>`;
+    $("#pz").onclick = () => { paused = !paused; $("#pz").textContent = paused ? "▶ Keep going" : "⏸ Pause"; if (paused && window.CKVoices) CKVoices.stop(); };
+    $("#stp").onclick = () => { if (window.CKVoices) CKVoices.stop(); sessN++; hist = []; go("home", undefined, true); };
+    const orb = $("#orb"), cue = $("#cue"), pg = $("#pg"); let elapsed = 0;
+    for (const st of steps) {
+      while (paused && my === sessN) await sleep(200);
+      if (my !== sessN) return;
+      cue.textContent = fill(st[0]);
+      if (st[3]) orb.textContent = st[3];
+      if (st[2]) { orb.style.transitionDuration = st[1] + "s"; orb.style.transform = st[2] === "in" ? "scale(1.9)" : st[2] === "out" ? "scale(1)" : orb.style.transform; }
+      await Promise.all([sayWait(st[0]), sleep(st[1] * 1000)]);
+      elapsed += st[1]; pg.style.width = Math.min(100, elapsed / total * 100) + "%";
+    }
+    if (my !== sessN) return;
+    done += total; playNext();
+  }
+  function post() {
+    if (my !== sessN) return;
+    const mins = Math.max(1, Math.round(done / 60));
+    app.innerHTML = `<h1>You did it! 🎉</h1><p class="lead">How do you feel now?</p><div class="faces">${FACES.map((f, k) => `<button class="face" data-f="${k + 1}"><span class="e">${f[0]}</span>${f[1]}</button>`).join("")}</div>
+    <button class="go alt" id="skipf">Skip</button>`;
+    speak("You did it, {name}! How do you feel now?");
+    const finish = after => {
+      S.log.push({ d: todayKey(), id: ids.join("+"), m: mins, b: before, a: after }); if (S.log.length > 400) S.log.shift(); save();
+      const msg = after && before && after > before ? "You feel calmer than before. Your calm skills are working!" : "Every calm time makes your calm muscles stronger.";
+      app.innerHTML = `<h1>Great job, ${esc(nm())}!</h1>${buddyBox(msg)}
+        <div class="card"><div class="stat"><div><b>${streak()}</b>day streak</div><div><b>${S.log.length}</b>calm times</div></div></div>
+        <button class="go" id="again">Calm again</button><button class="go alt" data-go="home">Home</button>`;
+      speak(msg);
+      $("#again").onclick = () => go("run", JSON.stringify({ ids: a.ids, len: a.len, quick: 1 }), true);
+    };
+    app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => finish(+b.dataset.f));
+    $("#skipf").onclick = () => finish(null);
+  }
+  pre();
+}
+
+/* ---------- calm times (playlists) ---------- */
+function lists() {
+  app.innerHTML = `<h1>Calm times</h1><p class="lead">Two calms in a row for the moments that matter. Grades ${BANDS.find(b => b[0] === S.band)[1]}.</p>
+  ${PLAY.map(p => `<button class="item" data-p="${p[0]}"><span class="e">${p[1]}</span><span>${p[2]}<small>${p[3][S.band].map(id => sess1(id).name).join(", then ")}</small></span><span class="go2">▶</span></button>`).join("")}`;
+  app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const p = PLAY.find(x => x[0] === b.dataset.p); go("run", JSON.stringify({ ids: p[3][S.band], len: 0 })); });
+}
+
+/* ---------- progress ---------- */
+function streak() {
+  const days = new Set(S.log.map(l => l.d)); let n = 0; const d = new Date();
+  if (!days.has(todayKey(d))) d.setDate(d.getDate() - 1);
+  while (days.has(todayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function progress() {
+  const mins = S.log.reduce((a, l) => a + l.m, 0), calmer = S.log.filter(l => l.a && l.b && l.a > l.b).length, n = S.log.length;
+  app.innerHTML = `<h1>My calm</h1>${buddyBox(n ? `Look at you, {name}! You have had ${n} calm times. Your calm muscles are growing.` : "Your calm journey starts with one breath. Try your first calm time!")}
+  <div class="card"><div class="stat"><div><b>${streak()}</b>day streak</div><div><b>${n}</b>calm times</div><div><b>${mins}</b>calm minutes</div><div><b>${calmer}</b>times I felt calmer</div></div></div>
+  <div class="card"><h2 style="margin-top:0">My badges</h2><div class="stick">${BADGES.map(b => `<div class="${n >= b[0] ? "" : "off"}"><b>${n >= b[0] ? b[1] : "🔒"}</b>${b[2]}<br><span class="small">${b[0]} calm times</span></div>`).join("")}</div></div>`;
+  speak(n ? `Look at you, {name}! You have had ${n} calm times. Your calm muscles are growing.` : "Your calm journey starts with one breath. Try your first calm time!");
+}
+
+/* ---------- buddy picker ---------- */
+function pickBuddy() {
+  app.innerHTML = `<h1>Pick your buddy</h1><div class="row">${Object.keys(BUDDIES).map(k => `<button class="pick ${k === S.buddy ? "sel" : ""}" data-b="${k}"><img src="${BUDDIES[k].img}" alt="">${BUDDIES[k].name}</button>`).join("")}</div><button class="go" id="ok">Done</button>`;
+  app.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { S.buddy = b.dataset.b; save(); renderTop(); app.querySelectorAll("[data-b]").forEach(x => x.classList.toggle("sel", x === b)); speak("Hi {name}! I am " + B().name + ". Let us be calm together."); });
+  $("#ok").onclick = () => { hist = []; go("home", undefined, true); };
+}
+
+/* ---------- grown ups and teachers ---------- */
+function grown() {
+  app.innerHTML = `<h1>For grown ups and teachers</h1>
+  <div class="card"><h2 style="margin-top:0">How to use it</h2><ul style="padding-left:20px;margin:0;font-size:16px;line-height:1.55">
+   <li>Calm time is not a punishment. Offer it early, when a child starts to feel wound up, not after a blow up.</li>
+   <li>Practice when everyone is calm so the skills are ready when big feelings show up.</li>
+   <li>Build it into the day: arrival, after recess, before tests, transitions and bedtime. See Calm times.</li>
+   <li>Do it together. Children copy the adult's breathing and body language.</li>
+   <li>Keep it short. One minute that happens often beats ten minutes that never happens.</li>
+   <li>Big screen mode shows large text for a whole class on a projector. Turn the voice off if you want to lead it yourself.</li></ul>
+   <p class="small" style="margin-top:12px">This is a calm skills practice tool, not a treatment. If a child has frequent or intense meltdowns, aggression, or worry that gets in the way of school or home, please involve the child's doctor, school counselor or another qualified professional.</p></div>
+  <div class="card"><h2 style="margin-top:0">Settings</h2>
+   <label for="nm">Child or class name (optional)</label><input type="text" id="nm" value="${esc(S.name)}" maxlength="24" placeholder="friend">
+   <label><input type="checkbox" id="vo" ${S.voice ? "checked" : ""}> Buddy talks out loud (free Cool Kids voices)</label>
+   <label><input type="checkbox" id="bg" ${S.big ? "checked" : ""}> Big screen mode for the classroom</label>
+   <button class="go" id="sv">Save</button><button class="go alt" id="rs">Erase calm history</button></div>`;
+  $("#sv").onclick = () => { S.name = $("#nm").value.trim(); S.voice = $("#vo").checked; S.big = $("#bg").checked; save(); go("home", undefined, true); };
+  $("#rs").onclick = () => { if (confirm("Erase all calm history on this device?")) { S.log = []; save(); go("home", undefined, true); } };
+}
+
+go("home", undefined, true);
+</script>
+</body>
+</html>
