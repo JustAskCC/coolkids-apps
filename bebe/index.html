@@ -134,6 +134,12 @@ body{background:linear-gradient(180deg,#FFD6EC 0,#E7D4FF 340px,#FFF1FA 100%);bac
 .stop span{border:3px solid var(--ink)}
 .chip{border-color:var(--ink);background:#fff}
 h1{text-shadow:0 3px 0 rgba(255,255,255,.8);font-weight:900}
+.big.mood{background:linear-gradient(160deg,#2FD3C0,#2A8BE8)}
+.feel.sel{outline:5px solid var(--ink);transform:translateY(-2px)}
+.moodcard{margin-top:12px}
+.bust{-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+.feel{font-size:20px;font-weight:900;padding-bottom:12px}
+.feel .fi{height:118px}
 .hero{display:flex;align-items:flex-end;gap:6px;border:4px solid var(--ink);border-radius:30px;box-shadow:0 9px 0 var(--ink);margin:12px 0 16px;padding:14px 14px 0;overflow:hidden;position:relative;color:#fff}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.35) 0 14px,transparent 15px),radial-gradient(circle at 85% 30%,rgba(255,255,255,.3) 0 22px,transparent 23px),radial-gradient(circle at 70% 85%,rgba(255,255,255,.25) 0 12px,transparent 13px)}
 .hero .hb{position:relative;height:230px;width:auto;max-width:48%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
@@ -295,7 +301,7 @@ function go(v, arg, noPush) {
   if (!noPush && view !== v) hist.push(view);
   view = v; sess++; if (window.CKVoices) CKVoices.stop();
   window.scrollTo(0, 0); renderTop();
-  ({ home, calm, paths, play, proud, stars, grown, pickBuddy })[v](arg);
+  ({ home, calm, paths, play, proud, stars, grown, pickBuddy, feelings })[v](arg);
 }
 function back() { go(hist.pop() || "home", undefined, true); }
 function renderTop() {
@@ -318,6 +324,7 @@ function home() {
   const hi = hr < 12 ? "Good morning" : hr < 18 ? "Hi" : "Good evening";
   const line = `${hi}, {name}! You are a great kid. Let us practice staying calm and feeling proud together.`;
   app.innerHTML = hero("wave", ["#B26BFF","#FF5FA8"], "", "Cool and Calm with Bebe", `<p>${esc(fill(line))}</p><button class="hear" data-say="${esc(line)}">🔊 Hear Bebe</button>`, "home") + `
+  <button class="big mood" data-go="feelings">🌈 How am I feeling today?</button>
   <button class="big" data-go="calm">😤 I have BIG feelings. Help!</button>
   <div class="grid">
     <button class="tile t2" data-go="paths"><div class="ic">🧭</div><b>What do I do?</b><span>Pick your path stories</span></button>
@@ -329,6 +336,46 @@ function home() {
   <p class="small" style="text-align:center;margin:0">When I feel mad, I stop, I breathe, then I choose.</p></div>
   <button class="go alt" data-go="grown">For grown ups</button>`;
   if (!home.once) { home.once = 1; }
+}
+
+
+/* ---------- how am I feeling ---------- */
+const FULLBODY = ["excited", "heart"];
+const MOODS = [
+  ["happy", "happy", "Happy", "#FFE066", "I feel happy! Happy feels warm and bubbly inside. It is great to feel happy, {name}. Smile big and share it with someone you love."],
+  ["excited", "excited", "Excited", "#FFB36B", "I feel excited! My body feels wiggly and ready to go. Excited is fun. If it gets too big, take a deep breath, and enjoy it!"],
+  ["proud", "proud", "Proud", "#C9A8FF", "I feel proud! I did something good and I know it. Proud feels tall inside. Tell someone what you did, {name}."],
+  ["calm", "calm", "Calm", "#9BE8DC", "I feel calm. My body is slow and quiet. Calm is a superpower. You can come back to the calm corner any time you want to feel it again."],
+  ["silly", "laugh", "Silly", "#FFB3D9", "I feel silly! Silly is giggly and fun. Laughing is good for your body. Just make sure everyone is laughing with you."],
+  ["thankful", "thankful", "Thankful", "#FFD0A8", "I feel thankful. Thankful means I am glad for something or someone. Think of one thing you are thankful for today."],
+  ["loved", "heart", "Loved", "#FFA6C9", "I feel loved. You are loved just as you are, {name}. Put your hand on your heart and feel it. You matter."],
+  ["okay", "okay", "Okay", "#CFE8FF", "I feel okay. Not big, not small, just okay. That is a good feeling too. You do not have to feel amazing every minute."],
+  ["sleepy", "sleepy", "Sleepy", "#C8C4FF", "I feel sleepy. My body needs rest. Sleepy is your body saying, please slow down. Rest, drink some water, and get to bed on time."],
+  ["surprised", "surprised", "Surprised", "#FFF0A0", "I feel surprised! Something happened that I did not expect. Surprises can be fun or a little scary. Take a breath and think about how you feel."],
+  ["worried", "worried", "Worried", "#BFE3FF", "I feel worried. My tummy feels fluttery and my thoughts go round and round. Worried is okay. Take a big breath, and tell a grown up what you are worried about."],
+  ["nervous", "nervous", "Nervous", "#E3D0FF", "I feel nervous. Nervous feels like butterflies in my tummy. It happens before something new or hard. You can do hard things. Breathe in, breathe out, and try."],
+  ["mad", "mad", "Mad", "#FF9A8A", "I feel mad. My face feels hot and my hands feel tight. It is okay to feel mad. It is never okay to hurt someone. Stop, breathe, then choose.", 1],
+  ["sad", "hurt", "Sad", "#A8C8FF", "I feel sad. My heart feels heavy and my eyes may feel wet. It is okay to cry. Ask for a hug, or tell someone how you feel."],
+  ["disappointed", "disappointed", "Disappointed", "#D5C2F5", "I feel disappointed. I wanted something to go a different way. That is hard. Take a breath. You can feel sad and still try again."],
+  ["embarrassed", "embarrassed", "Embarrassed", "#FFC2B8", "I feel embarrassed. My cheeks feel hot and I want to hide. Everybody makes mistakes. Mistakes help your brain grow."],
+  ["mixed", "mixed", "Mixed up", "#E0E0E0", "I feel mixed up. I have more than one feeling at the same time, and that is normal. Name each feeling, one at a time."]
+];
+function feelings() {
+  S.mood = S.mood || {};
+  const intro = "How are you feeling today, {name}? Tap the face that matches. Every feeling is okay.";
+  app.innerHTML = hero("wave", ["#2FD3C0", "#2A8BE8"], "", "How am I feeling today?") + sayBox(intro) + `<div id="mres"></div>
+  <div class="feels">${MOODS.map(m => `<button class="feel" style="background:${m[3]}" data-m="${m[0]}"><img class="fi ${FULLBODY.includes(m[1]) ? "" : "bust"}" src="../assets/bebe/${m[1]}.webp" alt="Bebe feeling ${m[2]}">${m[2]}</button>`).join("")}</div>`;
+  speak(intro);
+  app.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
+    const m = MOODS.find(x => x[0] === b.dataset.m), t = todayKey();
+    app.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("sel", x === b));
+    $("#mres").innerHTML = `<div class="card moodcard" style="background:${m[3]}"><img class="mirror ${FULLBODY.includes(m[1]) ? "" : "bust"}" src="../assets/bebe/${m[1]}.webp" alt="Bebe feeling ${m[2]}"><h2 style="text-align:center">I feel ${m[2].toLowerCase()}</h2>${sayBox(m[4])}${m[5] ? `<button class="go" data-go="calm">Go to the calm corner</button>` : ""}</div>`;
+    if (window.CKVoices) CKVoices.stop();
+    speak(m[4]);
+    if (!S.mood[t]) { addStars(1, "Thanks for sharing!"); }
+    S.mood[t] = m[0]; save();
+    $("#mres").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 /* ---------- buddy picker ---------- */
