@@ -442,9 +442,7 @@ document.addEventListener("click", e => {
 
 /* ---------- home ---------- */
 function home() {
-  const hr = new Date().getHours();
-  const hi = hr < 12 ? "Good morning" : hr < 18 ? "Hi" : "Good evening";
-  const line = `${hi}, {name}! You are a great kid. Let us practice staying calm and feeling proud together.`;
+  const line = "Hi! It's so good to see you! Let's practice staying calm and feeling proud together.";
   app.innerHTML = hero("wave", ["#B26BFF","#FF5FA8"], "", "Cool and Calm with Bebe", `<p>${esc(fill(line))}</p><button class="hear" data-say="${esc(line)}">🔊 Hear Bebe</button>`, "home") + `
   <button class="big mood" data-go="feelings">🌈 How am I feeling today?</button>
   <button class="big" data-go="calm">😤 I have BIG feelings. Help!</button>
