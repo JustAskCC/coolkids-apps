@@ -209,6 +209,10 @@ footer{padding:0 max(4vw,14px) 30px;color:var(--soft);font-size:13px}
     <h3 style="margin-top:18px">Drums</h3>
     <label class="knob">Drum kit <select id="kit2"><option value="classic">Classic</option><option value="trap">Trap</option><option value="lofi">Dusty Lofi</option><option value="future">Future</option></select></label>
     <div class="pads" id="drumpads"></div>
+    <h3 style="margin-top:18px">Free melodies</h3>
+    <p>Famous classical pieces whose music is in the public domain, so you can use them in your songs. Pick one, pick an instrument above, and play it along with your beat. Start it after you hit Record to save it in your layer.</p>
+    <div class="bar" id="melList"></div>
+    <div class="bar"><button class="btn hot" id="melPlay" type="button">Play melody</button><label class="knob" for="melBpm">Speed <input type="range" id="melBpm" min="50" max="180" value="100"><b id="melBpmv"></b></label><label class="knob sw" style="margin:0"><input type="checkbox" id="melLoop" checked> Repeat</label></div>
   </div>
   <div hidden>
     <input type="checkbox" id="useInstr">
@@ -679,6 +683,29 @@ $('#piano').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-n
 $('#drumpads').innerHTML=DPADS.map(([k,n,c])=>'<button class="pad" type="button" style="--c:'+c+'" data-d="'+k+'">'+n+'</button>').join('');
 $('#drumpads').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-d]');if(b){e.preventDefault();hitDrum(b.dataset.d,b)}});
 $('#kit2').value=S.kit;$('#kit2').onchange=e=>{S.kit=e.target.value;setKitLP();save()};
+
+/* ---------- free melodies (public domain compositions, played by the app) ---------- */
+const MEL=[
+ ['Ode to Joy','Beethoven',112,'E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 E4:1.5 D4:.5 D4:2 E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 D4:1.5 C4:.5 C4:2'],
+ ['Fur Elise','Beethoven',120,'E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1.5 R:.5 C4:.5 E4:.5 A4:.5 B4:1.5 R:.5 E4:.5 G#4:.5 B4:.5 C5:1.5 R:.5 E4:.5 E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1.5 R:.5 C4:.5 E4:.5 A4:.5 B4:1.5 R:.5 E4:.5 C5:.5 B4:.5 A4:2'],
+ ['Fifth Symphony','Beethoven',108,'G4:.5 G4:.5 G4:.5 D#4:3 R:.5 F4:.5 F4:.5 F4:.5 D4:3 R:1 G4:.5 G4:.5 G4:.5 D#4:2 G4:.5 G4:.5 G4:.5 D#4:2'],
+ ['Twinkle Twinkle','Mozart',110,'C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2 F4:1 F4:1 E4:1 E4:1 D4:1 D4:1 C4:2 G4:1 G4:1 F4:1 F4:1 E4:1 E4:1 D4:2 G4:1 G4:1 F4:1 F4:1 E4:1 E4:1 D4:2 C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2 F4:1 F4:1 E4:1 E4:1 D4:1 D4:1 C4:2'],
+ ['Mountain King','Grieg',110,'B3:.5 C#4:.5 D4:.5 E4:.5 F#4:.5 D4:.5 F#4:1 F4:.5 C4:.5 F4:1 B3:.5 C#4:.5 D4:.5 E4:.5 F#4:.5 D4:.5 F#4:.5 B4:.5 A4:.5 F#4:.5 D4:.5 F#4:.5 A4:1.5 R:.5 B3:.5 C#4:.5 D4:.5 E4:.5 F#4:.5 D4:.5 F#4:1 F4:.5 C4:.5 F4:1'],
+ ['Canon in D','Pachelbel',84,'F#5:2 E5:2 D5:2 C#5:2 B4:2 A4:2 B4:2 C#5:2 F#5:1 F#5:1 E5:1 E5:1 D5:1 D5:1 C#5:1 C#5:1 B4:1 B4:1 A4:1 A4:1 B4:1 B4:1 C#5:1 C#5:1'],
+ ['Greensleeves','Traditional',96,'A4:1 C5:2 D5:1 E5:1.5 F5:.5 E5:1 D5:2 B4:1 G4:1.5 A4:.5 B4:1 C5:2 A4:1 A4:1.5 G#4:.5 A4:1 B4:2 G#4:1 E4:2'],
+ ['Jingle Bells','Pierpont',130,'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2'],
+ ['Little Night Music','Mozart',132,'G4:1 D4:.5 G4:1 D4:.5 G4:.5 D4:.5 G4:.5 B4:.5 D5:2 R:1 C5:1 A4:.5 C5:1 A4:.5 C5:.5 A4:.5 F#4:.5 A4:.5 D5:2']
+];
+const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const parseMel=str=>{let t=0;const out=[];str.split(' ').forEach(tok=>{const [n,d]=tok.split(':'),len=+d;if(n!=='R'){const m=n.match(/^([A-G])([#b]?)(\d)$/);const midi=12*(+m[3]+1)+SEMI[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);out.push([midi,t,len])}t+=len});return{notes:out,total:t}};
+let melSel=store.get('mel',0),melBus=null,melTimer=null,melOn=false;
+function renderMel(){$('#melList').innerHTML=MEL.map((m,i)=>'<button class="chip" type="button" data-m="'+i+'" aria-pressed="'+(melSel===i)+'">'+m[0]+'</button>').join('');$('#melBpm').value=MEL[melSel][2];$('#melBpmv').textContent=MEL[melSel][2]+' BPM'}
+function melStop(){melOn=false;clearTimeout(melTimer);if(melBus){try{melBus.gain.setValueAtTime(0,ctx.currentTime);melBus.disconnect()}catch(e){}melBus=null}if(recInfo){const now=ctx.currentTime-recInfo.t0;recInfo.events=recInfo.events.filter(e=>!e.mel||e.t<=now)}$('#melPlay').textContent='Play melody'}
+function melRun(){const sp=parseMel(MEL[melSel][4]||MEL[melSel][3]);const spb=60/(+$('#melBpm').value),t0=ctx.currentTime+.1;melBus=ctx.createGain();melBus.connect(padBus);sp.notes.forEach(([m,b,len])=>{const mm=curInst==='bass'?m+12:m,id='n:'+curInst+':'+mm,when=t0+b*spb;playPad(ctx,melBus,id,when);if(recInfo&&when>=recInfo.t0)recInfo.events.push({t:when-recInfo.t0,id,mel:1})});melTimer=setTimeout(()=>{if(melOn&&$('#melLoop').checked){melBus=null;melRun()}else melStop()},sp.total*spb*1000+250)}
+$('#melList').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const was=melOn;if(was)melStop();melSel=+b.dataset.m;store.set('mel',melSel);renderMel();if(was){melOn=true;melRun();$('#melPlay').textContent='Stop melody'}});
+$('#melBpm').oninput=()=>{$('#melBpmv').textContent=$('#melBpm').value+' BPM'};
+$('#melPlay').onclick=()=>{audio();if(melOn){melStop();return}melOn=true;melRun();$('#melPlay').textContent='Stop melody'};
+renderMel();
 
 /* ---------- tabs and nav ---------- */
 function showTab(t){if(t==='rec')t='beats';if(t==='rhymes')t='write';S.tab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.id==='p-'+t));save();const c=TABSAY[t];if(c)carter(c[0],c[1])}
