@@ -98,6 +98,8 @@ audio{width:100%;margin:8px 0}
 .take small{color:var(--soft)}
 .x{border:0;background:none;color:var(--coral);font-weight:800;min-height:40px;padding:0 8px}
 .upload input{display:block;margin-top:6px;font-size:14px;max-width:100%}
+.filebtn{min-height:48px;padding:10px 18px;border-radius:14px;border:2px solid var(--yellow);background:transparent;color:#fff;font-weight:800;font-size:16px;font-family:inherit}
+.filehid{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 .search{display:flex;gap:8px;flex-wrap:wrap}.search input{flex:1 1 200px}
 .groups{display:grid;gap:14px;margin-top:16px}
 .words{display:flex;flex-wrap:wrap;gap:8px}
@@ -179,7 +181,7 @@ footer{padding:0 max(4vw,14px) 30px;color:var(--soft);font-size:13px}
     <div class="card">
       <h3>Rap over an instrumental</h3>
       <p>Load a beat you downloaded. Slow it down to practice your flow and the pitch stays the same.</p>
-      <label class="upload knob">Choose a beat file <input type="file" id="instFile" accept="audio/*"></label>
+      <button type="button" class="filebtn" id="instBtn">Choose a beat file</button><input type="file" id="instFile" accept="audio/*,.mp3,.m4a,.wav,.aac,.mp4,.caf" class="filehid"><div class="msg" id="instMsg" hidden></div>
       <audio id="inst" controls loop></audio>
       <label class="knob" for="speed">Speed <input type="range" id="speed" min="50" max="150" value="100"><b id="speedv">1.0x</b></label>
     </div>
@@ -385,7 +387,8 @@ $('#saved').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if
 /* instrumental with pitch kept */
 const inst=$('#inst');let instUrl=null;
 ['preservesPitch','mozPreservesPitch','webkitPreservesPitch'].forEach(k=>{try{inst[k]=true}catch(e){}});
-$('#instFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(instUrl)URL.revokeObjectURL(instUrl);instUrl=URL.createObjectURL(f);inst.src=instUrl;inst.playbackRate=+$('#speed').value/100;instBuf=null;decode(f).then(b=>instBuf=b).catch(()=>{})};
+$('#instBtn').onclick=()=>{$('#instFile').value='';$('#instFile').click()};
+$('#instFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(instUrl)URL.revokeObjectURL(instUrl);instUrl=URL.createObjectURL(f);inst.src=instUrl;inst.load();inst.playbackRate=+$('#speed').value/100;instBuf=null;showMsg('#instMsg','Loading '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'...');inst.onerror=()=>showMsg('#instMsg','That file could not be played. Try an mp3, m4a or wav file saved on this device.');inst.onloadedmetadata=()=>showMsg('#instMsg','Beat loaded: '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'. Press play below.');decode(f).then(b=>instBuf=b).catch(()=>{})};
 $('#speed').oninput=e=>{const r=+e.target.value/100;inst.playbackRate=r;$('#speedv').textContent=r.toFixed(2).replace(/0$/,'')+'x'};
 
 /* ---------- recording layers ---------- */
