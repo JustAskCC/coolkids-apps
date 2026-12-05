@@ -372,7 +372,7 @@ const fill = t => String(t).replace(/\{name\}/g, S.name);
 function buddyBox(text, small, face) {
   const b = B();
   const src = b.full ? (face ? `../assets/bebe/${face}.webp` : b.full) : `../assets/kids/${b.img}-hd.webp`;
-  return `<div class="buddy ${small ? "small" : ""}"><img src="${src}" alt="${b.name}"><div class="bubble"><div>${esc(fill(text))}</div><button class="hear" data-say="${esc(text)}" aria-label="Hear ${b.name}">🔊 Hear ${b.name}</button></div></div>`;
+  return `<div class="buddy ${small ? "small" : ""}"><img src="${src}" alt="${b.name}"><div class="bubble" data-say="${esc(text)}" style="cursor:pointer"><div>${esc(fill(text))}</div></div></div>`;
 }
 
 /* ---------- content ---------- */
@@ -459,7 +459,7 @@ const SCENE_ART = {
 const SCENE_IMG = { toy: ["toy_hurt"], tower: ["tower_hurt"], tablet: ["tablet_hurt"], no: [0, "no_help"], lose: ["lose_hurt"], mean: [0, "mean_help"], room: ["room_hurt"], read: [0, "read_help"], shoe: [0, "shoe_help"] };
 const sceneImg = f => `<div class="scene"><img src="../assets/scenes/${f}.webp" alt="Bebe's story picture"></div>`;
 const WIN_POSES = ["jump", "laugh", "proud", "grin"];
-const sayBox = t => `<div class="bubble"><div>${esc(fill(t))}</div><button class="hear" data-say="${esc(t)}">🔊 Hear Bebe</button></div>`;
+const sayBox = t => `<div class="bubble" data-say="${esc(t)}" style="cursor:pointer"><div>${esc(fill(t))}</div></div>`;
 const hero = (img, bg, prop, title, extra, cls) => `<div class="hero ${cls || ""}" style="background:linear-gradient(160deg,${bg[0]},${bg[1]})"><img class="hb" src="../assets/bebe/${img}.webp" alt="Bebe"><div class="hp">${prop ? `<div class="hprop">${prop}</div>` : ""}<h1>${title}</h1>${extra || ""}</div></div>`;
 
 /* ---------- screen control ---------- */
