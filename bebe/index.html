@@ -512,6 +512,7 @@ function home() {
   </div>
   <button class="go alt" data-go="grown">For grown ups</button>`;
   if (!home.once) { home.once = 1; }
+  if (!window.__welcomed) { window.__welcomed = true; playRec("home_welcome"); }
 }
 
 
