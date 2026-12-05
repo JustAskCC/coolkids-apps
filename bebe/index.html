@@ -158,6 +158,7 @@ h1{text-shadow:0 3px 0 rgba(255,255,255,.8);font-weight:900}
 .pcard .cap{display:flex;align-items:center;gap:12px;padding:14px 16px;font-size:21px;font-weight:900;border-top:4px solid var(--ink)}
 .pcard .cap .e{font-size:34px;line-height:1}
 .pcard.good .cap{background:#B8F5C8}
+.affrow{font-weight:900;color:var(--purple)}
 .stephd{display:flex;align-items:center;gap:10px;margin:0 0 8px}
 .stephd .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--purple);color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;border:3px solid var(--ink)}
 .stephd h2{margin:0}
@@ -643,16 +644,14 @@ function proud() {
 
 /* ---------- I am amazing ---------- */
 function amazing() {
-  const t = todayKey(), idx = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % AFF.length;
-  const line = AFF[idx], said = S.aff[t];
-  app.innerHTML = `${hero("grin", ["#FF5FA8","#FFB020"], "✨", "I am amazing")}
-  <div class="card"><h2>My strong thought</h2>
-    <div class="aff">${esc(line)}</div>
-    <div class="pbtns"><button class="go alt" data-say="${esc(line)}">🔊 Hear it</button>
-    ${said ? `<div class="donepill" style="flex:1;align-self:center">⭐ I said it today!</div>` : `<button class="go" id="said">I said it!</button>`}</div></div>
-  <div class="card"><h2>Power pose</h2><img class="mirror" src="../assets/bebe/brave.webp" alt=""><p class="lead" style="margin:0">Stand tall. Hands on your hips. Chin up. Take a big breath and say, I am brave. Hold it for ten seconds.</p></div>`;
-  speak(line);
-  if ($("#said")) $("#said").onclick = () => { if (S.aff[t]) return; S.aff[t] = 1; save(); addStars(1, "Strong words!"); amazing(); };
+  const t = todayKey();
+  app.innerHTML = `${hero("grin", ["#FF5FA8","#FFB020"], "✨", "I am amazing", `<p style="margin:6px 0 0;font-size:16px;font-weight:800">Tap one to hear it. Say it out loud!</p>`)}
+  ${AFF.map(l => `<button class="choice affrow" data-a data-say="${esc(l)}"><span class="e">🔊</span><span>${esc(l)}</span></button>`).join("")}
+  <div class="card" style="margin-top:22px"><h2>Power pose</h2><img class="mirror" src="../assets/bebe/brave.webp" alt=""><p class="lead" style="margin:0">Stand tall. Hands on your hips. Chin up. Take a big breath and say, I am brave. Hold it for ten seconds.</p></div>`;
+  app.querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => {
+    b.classList.add("good");
+    if (!S.aff[t]) { S.aff[t] = 1; save(); addStars(1, "Strong words!"); }
+  }));
 }
 
 /* ---------- my stars ---------- */
