@@ -151,6 +151,12 @@ h1{text-shadow:0 3px 0 rgba(255,255,255,.8);font-weight:900}
 .hero.home .hp h1{font-size:clamp(26px,7vw,40px)}
 .hero.home .hp p{margin:6px 0 0;font-size:16px;font-weight:800}
 .mirror{max-height:240px;filter:drop-shadow(0 6px 0 rgba(31,36,64,.25))}
+.stephd{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.stephd .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--purple);color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;border:3px solid var(--ink)}
+.stephd h2{margin:0}
+.pbtns{display:flex;gap:10px}
+.pbtns .go{margin:10px 0 6px;font-size:18px;padding:14px 8px}
+.donepill{display:block;text-align:center;font-weight:900;color:var(--purple);margin:10px 0 2px;font-size:18px}
 .scene{border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink);overflow:hidden;margin:12px 0 16px;background:#fff}
 .scene img{display:block;width:100%;height:auto}
 .res{display:flex;align-items:flex-end;gap:10px;margin:14px 0}
@@ -618,15 +624,17 @@ function play(id) {
 function proud() {
   const t = todayKey(), done = S.wins[t] || [], idx = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % AFF.length;
   const line = AFF[idx], said = (S.aff[t]);
-  app.innerHTML = `${hero("grin", ["#A56BFF","#FF5FA8"], "💪", "I am proud")}${sayBox("Here is a strong thought for today. Say it out loud with me!")}
-  <div class="card"><div class="aff">${esc(line)}</div>
-    <button class="go alt" data-say="${esc(line)}">🔊 Hear it</button>
-    <button class="go" id="said" ${said ? "disabled" : ""}>${said ? "⭐ I said it today!" : "I said it out loud!"}</button></div>
-  <div class="card"><img class="mirror" src="../assets/bebe/brave.webp" alt=""><h2>Power pose</h2><p class="lead" style="margin:0">Stand tall. Hands on your hips. Chin up. Take a big breath and say, I am brave. Hold it for ten seconds.</p></div>
-  <h2 style="margin-top:20px">Today I...</h2><p class="small">Tap what you did today. Each one is a star, one time a day.</p>
-  ${WINS.map(w => `<button class="choice ${done.includes(w[0]) ? "good done" : ""}" data-w="${w[0]}"><span class="e">${w[1]}</span>${w[2]}${done.includes(w[0]) ? " ✔️" : ""}</button>`).join("")}`;
-  speak("Here is a strong thought for today. " + line);
-  $("#said").onclick = () => { if (S.aff[t]) return; S.aff[t] = 1; save(); addStars(1, "Strong words!"); proud(); };
+  const intro = "Let's get strong, one step at a time.";
+  app.innerHTML = `${hero("grin", ["#A56BFF","#FF5FA8"], "💪", "I am proud", `<p style="margin:6px 0 0;font-size:16px;font-weight:800">${esc(intro)}</p>`)}
+  <div class="card"><div class="stephd"><span class="n">1</span><h2>Say a strong thought</h2></div>
+    <div class="aff">${esc(line)}</div>
+    <div class="pbtns"><button class="go alt" data-say="${esc(line)}">🔊 Hear it</button>
+    ${said ? `<div class="donepill" style="flex:1;align-self:center">⭐ I said it today!</div>` : `<button class="go" id="said">I said it!</button>`}</div></div>
+  <div class="card"><div class="stephd"><span class="n">2</span><h2>Strike a power pose</h2></div><img class="mirror" src="../assets/bebe/brave.webp" alt=""><p class="lead" style="margin:0">Stand tall. Hands on your hips. Chin up. Take a big breath and say, I am brave. Hold it for ten seconds.</p></div>
+  <div class="card"><div class="stephd"><span class="n">3</span><h2>Today I...</h2></div><p class="small" style="margin:0 0 6px">Tap what you did today. Each one is a star, one time a day.</p>
+  ${WINS.map(w => `<button class="choice ${done.includes(w[0]) ? "good done" : ""}" data-w="${w[0]}"><span class="e">${w[1]}</span>${w[2]}${done.includes(w[0]) ? " ✔️" : ""}</button>`).join("")}</div>`;
+  speak(intro + " Here is a strong thought for today. " + line);
+  if ($("#said")) $("#said").onclick = () => { if (S.aff[t]) return; S.aff[t] = 1; save(); addStars(1, "Strong words!"); proud(); };
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
     const id = b.dataset.w; S.wins[t] = S.wins[t] || [];
     if (S.wins[t].includes(id)) { speak("You already got a star for that today. Great job!"); return; }
