@@ -359,6 +359,15 @@ function speak(text, onEnd) {
   if (onEnd) o.onEnd = onEnd;
   CKVoices.speak(String(text).replace(/\{name\}/g, meSay()), o);
 }
+function playRec(id, onEnd) {
+  if (!S.voice) { onEnd && onEnd(); return; }
+  stopVoice();
+  const a = new Audio("../assets/voice/" + id + ".mp3");
+  recAudio = a;
+  const fin = () => { if (recAudio === a) recAudio = null; onEnd && onEnd(); };
+  a.onended = fin; a.onerror = fin;
+  a.play().catch(fin);
+}
 const fill = t => String(t).replace(/\{name\}/g, S.name);
 function buddyBox(text, small, face) {
   const b = B();
@@ -657,11 +666,11 @@ function proud() {
   app.innerHTML = `${hero("review", ["#A56BFF","#FF5FA8"], "", "Today I...", `<p style="margin:6px 0 0;font-size:16px;font-weight:800">${esc(intro)}</p>`)}
   <p class="small" id="cnt" style="text-align:center;font-weight:800;margin:0 0 6px">${done.length} of ${WINS.length} done today</p>
   ${WINS.map(w => `<button class="choice ${done.includes(w[0]) ? "good done" : ""}" data-w="${w[0]}"><img class="ei" src="../assets/bebe/${w[1]}.webp" alt="">${w[2]}${done.includes(w[0]) ? " ✔️" : ""}</button>`).join("")}`;
-  speak("Tap each thing you did today. Every one gets you a star!");
+  playRec("today_intro");
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
     const id = b.dataset.w; S.wins[t] = S.wins[t] || [];
-    if (S.wins[t].includes(id)) { speak("You already got a star for that today. Great job!"); return; }
-    S.wins[t].push(id); save(); addStars(1, "I am proud!"); speak("I am proud of you, {name}!");
+    if (S.wins[t].includes(id)) { playRec("today_again"); return; }
+    S.wins[t].push(id); save(); addStars(1, "I am proud!"); playRec("today_" + (WINS.findIndex(x => x[0] === id) + 1), () => playRec("today_star"));
     b.classList.add("good", "done"); b.innerHTML = b.innerHTML + " ✔️"; $("#cnt").textContent = S.wins[t].length + " of " + WINS.length + " done today";
   });
 }

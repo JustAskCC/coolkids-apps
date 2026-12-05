@@ -1,0 +1,13 @@
+Today I... page recordings. Save each as an mp3 with this exact file name in assets/voice.
+
+today_intro   Tap each thing you did today. Every one gets you a star!
+today_1       I took a deep breath when I was mad
+today_2       I used my words
+today_3       I walked away from a fight
+today_4       I was kind to my family
+today_5       I tried something hard
+today_6       I asked for help
+today_7       I waited my turn or shared
+today_8       I said something good about me
+today_star    I am proud of you!   (plays after each one)
+today_again   You already got a star for that today. Great job!
