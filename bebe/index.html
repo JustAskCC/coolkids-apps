@@ -159,10 +159,12 @@ h1{text-shadow:0 3px 0 rgba(255,255,255,.8);font-weight:900}
 .pcard .cap .e{font-size:34px;line-height:1}
 .pcard.good .cap{background:#B8F5C8}
 .affrow{font-weight:900;color:var(--purple)}
-.big.upset{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 16px 10px 12px;min-height:130px}
-.big.upset img{flex:none;height:112px;width:auto;filter:drop-shadow(0 4px 0 rgba(31,36,64,.35))}
-.big.upset span{flex:1;line-height:1.15}
+.big.pic{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 16px 10px 12px;min-height:130px}
+.big.pic img{flex:none;height:112px;width:auto;filter:drop-shadow(0 4px 0 rgba(31,36,64,.35))}
+.big.pic span{flex:1;line-height:1.15}
 .tile .ic img{height:84px;width:auto;max-width:100%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.banner{border:4px solid var(--ink);border-radius:30px;box-shadow:0 9px 0 var(--ink);margin:12px 0 18px;overflow:hidden;background:#5B0F8F}
+.banner img{display:block;width:100%;height:auto}
 .stephd{display:flex;align-items:center;gap:10px;margin:0 0 8px}
 .stephd .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--purple);color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;border:3px solid var(--ink)}
 .stephd h2{margin:0}
@@ -349,14 +351,14 @@ function buddyBox(text, small, face) {
 /* ---------- content ---------- */
 const AFF = ["I am brave.", "I am kind.", "I can calm my body.", "My hands are for helping.", "I can use my words.", "I am loved just as I am.", "Mistakes help my brain grow.", "I can do hard things.", "I am a good friend.", "I can take a deep breath.", "I am proud of me.", "I can wait my turn.", "It is okay to feel mad. I choose what I do next.", "I am strong and gentle.", "I am smart.", "My feelings matter.", "I can try again.", "I make good choices.", "I can say stop.", "I can ask for help.", "I am growing every day.", "I like who I am.", "I can be calm and strong.", "I am important.", "I can do it. Maybe not yet, but soon.", "Today I will try my best.", "I can fix mistakes.", "I am the boss of my body.", "I am brave even when I feel scared.", "I am a great kid."];
 const WINS = [
-  ["breath", "🌬️", "I took a deep breath when I was mad"],
-  ["words", "💬", "I used my words"],
-  ["away", "🚶", "I walked away from a fight"],
-  ["kind", "💛", "I was kind to my family"],
-  ["brave", "🦁", "I tried something hard"],
-  ["help", "🙋", "I asked for help"],
-  ["wait", "⏳", "I waited my turn or shared"],
-  ["me", "🌟", "I said something good about me"]
+  ["breath", "belly", "I took a deep breath when I was mad"],
+  ["words", "sing", "I used my words"],
+  ["away", "walk", "I walked away from a fight"],
+  ["kind", "heart", "I was kind to my family"],
+  ["brave", "brave", "I tried something hard"],
+  ["help", "wave", "I asked for help"],
+  ["wait", "sit", "I waited my turn or shared"],
+  ["me", "proud", "I said something good about me"]
 ];
 const STICKERS = [[10, "🌈", "Rainbow"], [25, "🚀", "Rocket"], [50, "🦁", "Lion"], [80, "🦄", "Unicorn"], [120, "👑", "Crown"], [180, "🏆", "Trophy"]];
 const FLOWERS = ["🌸", "🌼", "🌷", "🌻", "🌺", "💐"];
@@ -460,15 +462,15 @@ document.addEventListener("click", e => {
 /* ---------- home ---------- */
 function home() {
   const line = "Hi! It's so good to see you! Let's practice staying calm and feeling proud together.";
-  app.innerHTML = hero("wave", ["#B26BFF","#FF5FA8"], "", "Cool and Calm with Bebe", `<p>${esc(fill(line))}</p><button class="hear" data-say="${esc(line)}">🔊 Hear Bebe</button>`, "home") + `
-  <button class="big mood" data-go="feelings">🌈 How am I feeling right now?</button>
-  <button class="big upset" data-go="calm"><img src="../assets/bebe/upset.webp" alt="Bebe feeling upset"><span>I'm feeling really upset right now</span></button>
+  app.innerHTML = `<div class="banner"><img src="../assets/bebe/header.webp" alt="Cool and Calm with Bebe. Hi! It's so good to see you! Let's practice staying calm and feeling proud together."></div><button class="hear" style="display:block;margin:0 auto 10px" data-say="${esc(line)}">🔊 Hear Bebe</button>` + `
+  <button class="big mood pic" data-go="feelings"><img src="../assets/bebe/mixed.webp" alt="Bebe thinking about her feelings"><span>How am I feeling right now?</span></button>
+  <button class="big upset pic" data-go="calm"><img src="../assets/bebe/upset.webp" alt="Bebe feeling upset"><span>I'm feeling really upset right now</span></button>
   <div class="grid">
-    <button class="tile t2" data-go="paths"><div class="ic">🧭</div><b>What do I do?</b><span>Pick your path stories</span></button>
+    <button class="tile t2" data-go="paths"><div class="ic"><img src="../assets/bebe/walk.webp" alt="Bebe walking"></div><b>What do I do?</b><span>Pick your path stories</span></button>
     <button class="tile t3" data-go="proud"><div class="ic"><img src="../assets/bebe/review.webp" alt="Bebe thinking"></div><b>How did I do today?</b><span>Daily emotions tracker</span></button>
     <button class="tile t5" data-go="amazing"><div class="ic"><img src="../assets/bebe/amazing.webp" alt="Bebe hugging herself"></div><b>I am amazing</b><span>Strong thoughts</span></button>
-    <button class="tile t1" data-go="calm"><div class="ic">🫧</div><b>Calm corner</b><span>Breathe and reset</span></button>
-    <button class="tile t4" data-go="stars" style="grid-column:1/-1;min-height:120px"><div class="ic">⭐</div><b>My stars</b><span>${S.total} stars. See my garden</span></button>
+    <button class="tile t1" data-go="calm"><div class="ic"><img src="../assets/bebe/calmcorner.webp" alt="Bebe breathing calmly"></div><b>Calm corner</b><span>Breathe and reset</span></button>
+    <button class="tile t4" data-go="stars" style="grid-column:1/-1;min-height:120px"><div class="ic"><img src="../assets/bebe/excited.webp" alt="Bebe excited"></div><b>My stars</b><span>${S.total} stars. See my garden</span></button>
   </div>
   <button class="go alt" data-go="grown">For grown ups</button>`;
   if (!home.once) { home.once = 1; }
@@ -634,7 +636,7 @@ function proud() {
   const intro = "Tap each thing you did today. Every one gets you a star!";
   app.innerHTML = `${hero("review", ["#A56BFF","#FF5FA8"], "", "Today I...", `<p style="margin:6px 0 0;font-size:16px;font-weight:800">${esc(intro)}</p>`)}
   <p class="small" id="cnt" style="text-align:center;font-weight:800;margin:0 0 6px">${done.length} of ${WINS.length} done today</p>
-  ${WINS.map(w => `<button class="choice ${done.includes(w[0]) ? "good done" : ""}" data-w="${w[0]}"><span class="e">${w[1]}</span>${w[2]}${done.includes(w[0]) ? " ✔️" : ""}</button>`).join("")}`;
+  ${WINS.map(w => `<button class="choice ${done.includes(w[0]) ? "good done" : ""}" data-w="${w[0]}"><img class="ei" src="../assets/bebe/${w[1]}.webp" alt="">${w[2]}${done.includes(w[0]) ? " ✔️" : ""}</button>`).join("")}`;
   speak("Tap each thing you did today. Every one gets you a star!");
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
     const id = b.dataset.w; S.wins[t] = S.wins[t] || [];
