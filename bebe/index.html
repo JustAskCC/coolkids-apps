@@ -183,6 +183,20 @@ h1{text-shadow:0 3px 0 rgba(255,255,255,.8);font-weight:900}
 .pill.gold{background:#fff3c7}
 .pill.homepill{background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.14);font-weight:800;font-size:14px}
 @media(max-width:500px){.top{padding:10px 12px}.top .brand img{height:64px}.pill{padding:8px 10px;font-size:12px}}
+
+.startcard{display:block;width:100%;margin:14px 0 8px;padding:14px 14px 16px;border:4px solid var(--ink);border-radius:30px;background:linear-gradient(160deg,#A56BFF,#6A25D6);color:#fff;text-align:center;box-shadow:0 8px 0 var(--ink);animation:spulse 1.6s ease-in-out infinite;cursor:pointer}
+.startcard:active{transform:translateY(4px);box-shadow:0 4px 0 var(--ink)}
+.sbadge{display:inline-block;background:#FFE066;color:var(--ink);font:900 15px Montserrat,system-ui,sans-serif;letter-spacing:.08em;padding:7px 16px;border-radius:999px;border:3px solid var(--ink);margin-bottom:8px}
+.srow{display:flex;align-items:center;gap:12px;text-align:left}
+.srow img{width:42%;max-width:190px;height:auto;flex:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.stxt{display:flex;flex-direction:column;gap:6px}
+.stxt b{font:900 clamp(26px,8vw,40px)/1.05 Montserrat,system-ui,sans-serif}
+.stxt em{font:800 clamp(15px,4.4vw,20px) Montserrat,system-ui,sans-serif;font-style:normal;opacity:.95}
+.sgo{display:inline-flex;align-items:center;gap:10px;margin-top:12px;background:#FFE066;color:var(--ink);font:900 clamp(22px,6.5vw,30px) Montserrat,system-ui,sans-serif;padding:12px 28px;border-radius:999px;border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.sarrow{font-style:normal;display:inline-block;animation:sbounce .8s ease-in-out infinite}
+@keyframes sbounce{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@keyframes spulse{0%,100%{box-shadow:0 8px 0 var(--ink),0 0 0 0 rgba(255,224,102,.9)}50%{box-shadow:0 8px 0 var(--ink),0 0 0 14px rgba(255,224,102,0)}}
+@media(prefers-reduced-motion:reduce){.startcard,.sarrow{animation:none}}
 .stephd{display:flex;align-items:center;gap:10px;margin:0 0 8px}
 .stephd .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--purple);color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;border:3px solid var(--ink)}
 .stephd h2{margin:0}
@@ -499,9 +513,11 @@ document.addEventListener("click", e => {
 function home() {
   const line = "Hi! It's so good to see you! Let's practice staying calm and feeling proud together.";
   app.innerHTML = `<div class="banner"><img src="../assets/bebe/header.webp" alt="Cool and Calm with Bebe. Hi! It's so good to see you! Let's practice staying calm and feeling proud together."></div>` + `
-  <div class="grid" style="margin:12px 0 4px">
-    <button class="tile t3" data-go="proud" style="grid-column:1/-1;min-height:130px"><div class="ic"><img src="../assets/bebe/review.webp" alt="Bebe thinking"></div><b>How did I do today?</b><span>Daily emotions tracker</span></button>
-  </div>
+  <button class="startcard" data-go="proud" aria-label="Start here. How did I do today? Daily emotions tracker">
+    <span class="sbadge">⭐ START HERE ⭐</span>
+    <span class="srow"><img src="../assets/bebe/review.webp" alt="Bebe thinking"><span class="stxt"><b>How did I do today?</b><em>Daily emotions tracker</em></span></span>
+    <span class="sgo">Tap here <i class="sarrow">➜</i></span>
+  </button>
   <button class="big mood faces" data-go="feelings"><div class="row4"><img src="../assets/bebe/happy.webp" alt=""><img src="../assets/bebe/worried.webp" alt=""><img src="../assets/bebe/mad.webp" alt=""><img src="../assets/bebe/laugh.webp" alt=""></div><span>Let's learn about my feelings</span></button>
   <button class="big upset pic" data-go="calm"><img src="../assets/bebe/upset.webp" alt="Bebe feeling upset"><span>I'm feeling really upset right now</span></button>
   <div class="grid">
