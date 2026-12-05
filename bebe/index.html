@@ -194,8 +194,130 @@ S.buddy = "bebe";
 const B = () => BUDDIES.bebe;
 const me = () => esc(S.name);
 const meSay = () => S.say || S.name;
+const VOICE_MAP = {
+"Pick a story. Then pick what you would do. There are no wrong tries here, only practice.": "stories_intro",
+"How are you feeling today? Tap the face that matches. Every feeling is okay.": "mood_intro",
+"I feel happy! Happy feels warm and bubbly inside. It is great to feel happy. Smile big and share it with someone you love.": "mood_happy",
+"I feel excited! My body feels wiggly and ready to go. Excited is fun. If it gets too big, take a deep breath, and enjoy it!": "mood_excited",
+"I feel proud! I did something good and I know it. Proud feels tall inside. Tell someone what you did.": "mood_proud",
+"I feel calm. My body is slow and quiet. Calm is a superpower. You can come back to the calm corner any time you want to feel it again.": "mood_calm",
+"I feel silly! Silly is giggly and fun. Laughing is good for your body. Just make sure everyone is laughing with you.": "mood_silly",
+"I feel thankful. Thankful means I am glad for something or someone. Think of one thing you are thankful for today.": "mood_thankful",
+"I feel loved. You are loved just as you are. Put your hand on your heart and feel it. You matter.": "mood_loved",
+"I feel okay. Not big, not small, just okay. That is a good feeling too. You do not have to feel amazing every minute.": "mood_okay",
+"I feel sleepy. My body needs rest. Sleepy is your body saying, please slow down. Rest, drink some water, and get to bed on time.": "mood_sleepy",
+"I feel surprised! Something happened that I did not expect. Surprises can be fun or a little scary. Take a breath and think about how you feel.": "mood_surprised",
+"I feel worried. My tummy feels fluttery and my thoughts go round and round. Worried is okay. Take a big breath, and tell a grown up what you are worried about.": "mood_worried",
+"I feel mad. My face feels hot and my hands feel tight. It is okay to feel mad. It is never okay to hurt someone. Stop, breathe, then choose.": "mood_mad",
+"How does your body feel right now?": "calm_start",
+"It is okay to feel mad. Feelings are never bad. Hitting is not okay, so let us help your body calm down.": "calm_feel_mad",
+"It is okay to feel sad. I am right here with you. Let us help your body feel calm.": "calm_feel_sad",
+"Worried feelings are big. You are safe. Let us help your body feel calm.": "calm_feel_worried",
+"Sometimes feelings get all mixed up. That is okay. Let us slow down together.": "calm_feel_mixed",
+"Smell the flower.": "breathe_in",
+"Now blow out the candle.": "breathe_out",
+"Great breathing!": "breathe_done",
+"Pick one body reset. Your muscles will let go of the mad.": "reset_intro",
+"Make two fists. Squeeze them like you are squeezing lemons. Hold it tight. Now let go and shake them out.": "reset_squeeze",
+"Put your hands on a wall. Push as hard as you can. Hold it. Now let go. Your muscles can rest.": "reset_determined",
+"Wrap your arms around yourself. Squeeze gently. Say, I am safe. I can calm down.": "reset_hug",
+"Let go. Shake it out.": "reset_letgo",
+"How do you feel now?": "calm_check",
+"That is okay. Big feelings take time. Let us breathe again.": "calm_again",
+"You stayed in charge of your body. That is real self control. Now, what is your next step?": "calm_success",
+"Stop. I do not like that.": "words_1",
+"That is mine. Please give it back.": "words_2",
+"I feel mad. I need a minute.": "words_3",
+"Can we take turns?": "words_4",
+"Please knock first.": "words_5",
+"I need help, please.": "words_6",
+"You are playing with your favorite toy. Your sister grabs it and runs away. Your face feels hot and your hands feel tight. What do you do?": "story_toy_scene",
+"Ouch. Hitting hurts your sister. She cries and the fight gets bigger. Your hands are made for hugs, high fives and helping. Let us try again.": "story_toy_hurt1",
+"Great choice! You used your words and stayed in charge of your body. That is self control, and you did it.": "story_toy_good1",
+"Smart! Asking for help is a great choice when you are really mad. You kept everyone safe.": "story_toy_good2",
+"You build a tall block tower. Your sister bumps it by accident and it falls down. You feel so mad.": "story_tower_scene",
+"Oh no. Pushing hurts and it was an accident. Now two people are upset. You can try a different choice.": "story_tower_hurt1",
+"Wow! You told her how you feel and asked for help. That is strong and kind.": "story_tower_good1",
+"Great plan! Taking a break helps your body calm down. You can build again when you feel ready.": "story_tower_good2",
+"It is your turn on the tablet. Your sister will not give it up. You feel like you could burst.": "story_tablet_scene",
+"Ouch. Now you might lose your turn and someone is hurt. Let us try again.": "story_tablet_hurt1",
+"Nice! You said it clear and calm. A timer can help everybody take turns.": "story_tablet_good1",
+"Smart! A timer is fair for everyone. Asking for help is a strong choice.": "story_tablet_good2",
+"A grown up says no more TV today. You feel angry. You want to yell and stomp.": "story_no_scene",
+"Yelling and slamming makes everyone feel scared, and the answer is still no. Let us try another way.": "story_no_hurt1",
+"Great job! You told your feelings with calm words. That is how big kids handle a no.": "story_no_good1",
+"Good choice! Squeezing a pillow lets your body let go of mad safely.": "story_no_good2",
+"You lose a game. Your sister is cheering. You feel embarrassed and mad.": "story_lose_scene",
+"Oh no. The pieces are all over and nobody wants to play now. You can try a different choice.": "story_lose_hurt1",
+"Awesome! Being a good sport is hard, and you did it.": "story_lose_good1",
+"Yes! Your brain just got stronger. Losing a game does not change how great you are.": "story_lose_good2",
+"Someone says, You are bad at drawing. Your cheeks feel hot and your eyes feel wet.": "story_mean_scene",
+"Ouch. Hitting would hurt them and get you in trouble. The mean words are not true. Let us try again.": "story_mean_hurt1",
+"Strong! You stood up for yourself with your words.": "story_mean_good1",
+"Smart! You know the truth about you. Walking away and telling a grown up is brave.": "story_mean_good2",
+"Your sister walks into your room without asking and touches your things.": "story_room_scene",
+"Ouch. Hitting makes it a bigger problem. You can still be firm without hurting. Try again.": "story_room_hurt1",
+"Great! You set a strong limit with calm words.": "story_room_good1",
+"Smart! A family rule helps everyone remember.": "story_room_good2",
+"The teacher asks who wants to read out loud. Your tummy feels like flip flops. You think you might make a mistake.": "story_read_scene",
+"Feeling shy is normal. Brave does not mean not scared. Brave means trying even when you are scared. Want to try again?": "story_read_stuck1",
+"Wow! That was brave. Even if it was bumpy, you did something hard. I am proud of you.": "story_read_good1",
+"Nice! Starting small is still brave. You can build up to more.": "story_read_good2",
+"You try to tie your shoe and it keeps coming undone. You say, I can not do it.": "story_shoe_scene",
+"Oh no. The shoe is still untied and now you feel even more upset. Let us try another way.": "story_shoe_hurt1",
+"Yes! The word yet is magic. Your brain grows each time you try.": "story_shoe_good1",
+"Smart! Asking for a hint is how smart people learn.": "story_shoe_good2",
+"Here is a strong thought for today.": "proud_intro",
+"I am brave.": "affirm_01",
+"I am kind.": "affirm_02",
+"I can calm my body.": "affirm_03",
+"My hands are for helping.": "affirm_04",
+"I can use my words.": "affirm_05",
+"I am loved just as I am.": "affirm_06",
+"Mistakes help my brain grow.": "affirm_07",
+"I can do hard things.": "affirm_08",
+"I am a good friend.": "affirm_09",
+"I can take a deep breath.": "affirm_10",
+"I am proud of me.": "affirm_11",
+"I can wait my turn.": "affirm_12",
+"It is okay to feel mad. I choose what I do next.": "affirm_13",
+"I am strong and gentle.": "affirm_14",
+"I am smart.": "affirm_15",
+"My feelings matter.": "affirm_16",
+"I can try again.": "affirm_17",
+"I make good choices.": "affirm_18",
+"I can say stop.": "affirm_19",
+"I can ask for help.": "affirm_20",
+"I am growing every day.": "affirm_21",
+"I like who I am.": "affirm_22",
+"I can be calm and strong.": "affirm_23",
+"I am important.": "affirm_24",
+"I can do it. Maybe not yet, but soon.": "affirm_25",
+"Today I will try my best.": "affirm_26",
+"I can fix mistakes.": "affirm_27",
+"I am the boss of my body.": "affirm_28",
+"I am brave even when I feel scared.": "affirm_29",
+"I am a great kid.": "affirm_30"
+};
+let recAudio = null;
+function stopVoice() {
+  if (recAudio) { recAudio.onended = null; recAudio.pause(); recAudio = null; }
+  if (window.CKVoices) CKVoices.stop();
+}
+const nameless = t => String(t).replace("Hi, {name}!", "Hi there!").replace("Saved. Hi {name}!", "Saved!").replace(/, \{name\}([!?.])/g, "$1").replace(/\s+/g, " ").trim();
 function speak(text, onEnd) {
-  if (!S.voice || !window.CKVoices) { onEnd && onEnd(); return; }
+  if (!S.voice) { onEnd && onEnd(); return; }
+  stopVoice();
+  const id = VOICE_MAP[nameless(text)];
+  if (id) {
+    const a = new Audio("../assets/voice/" + id + ".mp3");
+    recAudio = a;
+    a.onended = () => { if (recAudio === a) recAudio = null; onEnd && onEnd(); };
+    a.onerror = () => { if (recAudio === a) recAudio = null; onEnd && onEnd(); };
+    a.play().catch(() => { onEnd && onEnd(); });
+    return;
+  }
+  if (!window.CKVoices) { onEnd && onEnd(); return; }
   const b = B(), o = b.who ? { who: b.who } : { voice: b.voice, pitch: b.pitch };
   if (onEnd) o.onEnd = onEnd;
   CKVoices.speak(String(text).replace(/\{name\}/g, meSay()), o);
@@ -299,7 +421,7 @@ let sess = 0, view = "home", hist = [];
 const app = $("#app");
 function go(v, arg, noPush) {
   if (!noPush && view !== v) hist.push(view);
-  view = v; sess++; if (window.CKVoices) CKVoices.stop();
+  view = v; sess++; stopVoice();
   window.scrollTo(0, 0); renderTop();
   ({ home, calm, paths, play, proud, stars, grown, pickBuddy, feelings })[v](arg);
 }
@@ -370,7 +492,7 @@ function feelings() {
     const m = MOODS.find(x => x[0] === b.dataset.m), t = todayKey();
     app.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("sel", x === b));
     $("#mres").innerHTML = `<div class="card moodcard" style="background:${m[3]}"><img class="mirror ${FULLBODY.includes(m[1]) ? "" : "bust"}" src="../assets/bebe/${m[1]}.webp" alt="Bebe feeling ${m[2]}"><h2 style="text-align:center">I feel ${m[2].toLowerCase()}</h2>${sayBox(m[4])}${m[5] ? `<button class="go" data-go="calm">Go to the calm corner</button>` : ""}</div>`;
-    if (window.CKVoices) CKVoices.stop();
+    stopVoice();
     speak(m[4]);
     if (!S.mood[t]) { addStars(1, "Thanks for sharing!"); }
     S.mood[t] = m[0]; save();
