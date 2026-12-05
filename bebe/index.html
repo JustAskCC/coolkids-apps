@@ -145,6 +145,8 @@ h1{text-shadow:0 3px 0 rgba(255,255,255,.8);font-weight:900}
 .hero.home .hp h1{font-size:clamp(26px,7vw,40px)}
 .hero.home .hp p{margin:6px 0 0;font-size:16px;font-weight:800}
 .mirror{max-height:240px;filter:drop-shadow(0 6px 0 rgba(31,36,64,.25))}
+.scene{border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink);overflow:hidden;margin:12px 0 16px;background:#fff}
+.scene img{display:block;width:100%;height:auto}
 .res{display:flex;align-items:flex-end;gap:10px;margin:14px 0}
 .res img{height:170px;width:auto;flex:none;object-fit:contain;filter:drop-shadow(0 5px 0 rgba(31,36,64,.25))}
 .res .bubble{flex:1}
@@ -280,6 +282,8 @@ const SCENE_ART = {
   room:{face:"surprised",bg:["#22B84B","#12B5A6"]}, read:{face:"nervous",bg:["#FF8AD1","#B26BFF"]},
   shoe:{face:"think",bg:["#FFB020","#F25C54"]}
 };
+const SCENE_IMG = { toy: ["toy_hurt"], tower: ["tower_hurt"], tablet: ["tablet_hurt"], no: [0, "no_help"], lose: ["lose_hurt"], mean: [0, "mean_help"], room: ["room_hurt"], read: [0, "read_help"], shoe: [0, "shoe_help"] };
+const sceneImg = f => `<div class="scene"><img src="../assets/scenes/${f}.webp" alt="Bebe's story picture"></div>`;
 const WIN_POSES = ["jump", "laugh", "proud", "grin"];
 const sayBox = t => `<div class="bubble"><div>${esc(fill(t))}</div><button class="hear" data-say="${esc(t)}">🔊 Hear Bebe</button></div>`;
 const hero = (img, bg, prop, title, extra, cls) => `<div class="hero ${cls || ""}" style="background:linear-gradient(160deg,${bg[0]},${bg[1]})"><img class="hb" src="../assets/bebe/${img}.webp" alt="Bebe"><div class="hp">${prop ? `<div class="hprop">${prop}</div>` : ""}<h1>${title}</h1>${extra || ""}</div></div>`;
@@ -419,7 +423,7 @@ function play(id) {
   function ask() {
     const opts = shuffle(sc.ch);
     const art = SCENE_ART[sc.id];
-    app.innerHTML = hero(art.face, art.bg, sc.icon, esc(sc.title)) + `<div class="stop"><span>STOP</span><span>BREATHE</span><span>CHOOSE</span></div>${sayBox(sc.text)}
+    app.innerHTML = `<h1>${sc.icon} ${esc(sc.title)}</h1>` + sceneImg(sc.id) + `<div class="stop"><span>STOP</span><span>BREATHE</span><span>CHOOSE</span></div>${sayBox(sc.text)}
     <div id="opts">${opts.map((o, i) => `<button class="choice" data-i="${i}">${esc(o[0])}</button>`).join("")}</div><div id="res"></div>`;
     speak(sc.text);
     app.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
@@ -428,11 +432,13 @@ function play(id) {
       b.classList.add(o[1] === "good" ? "good" : "hurt");
       if (o[1] === "good") {
         const n = tries === 0 ? 2 : 1; S.scenes[sc.id] = Math.min(S.scenes[sc.id] || 9, tries); save(); addStars(n, tries ? "Great try again!" : "Great choice!");
-        $("#res").innerHTML = `<div class="res"><img src="../assets/bebe/${WIN_POSES[Math.floor(Math.random() * WIN_POSES.length)]}.webp" alt="Bebe">${sayBox(o[2])}</div>` + `<button class="go" id="nx">Another story</button><button class="go alt" data-go="home">Home</button>`;
+        const hf = SCENE_IMG[sc.id][1], wantHelp = hf && /grown up|hint/i.test(o[0]);
+        $("#res").innerHTML = (wantHelp ? sceneImg(hf) + sayBox(o[2]) : `<div class="res"><img src="../assets/bebe/${WIN_POSES[Math.floor(Math.random() * WIN_POSES.length)]}.webp" alt="Bebe">${sayBox(o[2])}</div>`) + `<button class="go" id="nx">Another story</button><button class="go alt" data-go="home">Home</button>`;
         speak(o[2]); $("#nx").onclick = () => go("paths", undefined, true);
       } else {
         tries++;
-        $("#res").innerHTML = `<div class="res"><img src="../assets/bebe/${o[1] === "stuck" ? "nervous" : "disappointed"}.webp" alt="Bebe">${sayBox(o[2])}</div>` + `<button class="go" id="again">Try again</button>`;
+        const sf = SCENE_IMG[sc.id][0];
+        $("#res").innerHTML = (sf ? sceneImg(sf) + sayBox(o[2]) : `<div class="res"><img src="../assets/bebe/${o[1] === "stuck" ? "nervous" : "disappointed"}.webp" alt="Bebe">${sayBox(o[2])}</div>`) + `<button class="go" id="again">Try again</button>`;
         speak(o[2]); $("#again").onclick = ask;
       }
       $("#res").scrollIntoView({ behavior: "smooth", block: "center" });
