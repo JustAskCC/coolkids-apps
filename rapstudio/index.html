@@ -61,6 +61,9 @@ input[type=range]{accent-color:var(--yellow);width:130px;height:30px}
 main{padding:0 max(4vw,14px) 40px}
 .panel{background:var(--panel);border-radius:0 18px 18px 18px;padding:clamp(16px,3vw,28px);display:none}
 .panel.show{display:block}
+h3.step{display:flex;align-items:center;gap:10px;font-size:22px;margin:28px 0 12px}h3.step:first-child{margin-top:0}
+h3.step b{width:32px;height:32px;border-radius:50%;background:var(--yellow);color:#111;display:inline-grid;place-items:center;font-size:16px}
+.sw{font-weight:800;font-size:16px;margin:12px 0}.sw input{width:22px;height:22px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 .chip{border:2px solid var(--line);background:rgba(255,255,255,.05);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700;font-size:14px;color:#fff}
 .chip[aria-pressed=true]{background:var(--c,var(--teal));border-color:var(--c,var(--teal));color:#120b33}
@@ -156,15 +159,24 @@ footer{padding:0 max(4vw,14px) 30px;color:var(--soft);font-size:13px}
 </div>
 
 <nav class="tabs" role="tablist">
-  <button class="tab" role="tab" data-tab="beats"><i style="background:var(--coral)"></i>Beats</button>
-  <button class="tab" role="tab" data-tab="rec"><i style="background:var(--red)"></i>Record</button>
-  <button class="tab" role="tab" data-tab="rhymes"><i style="background:var(--yellow)"></i>Rhymes</button>
-  <button class="tab" role="tab" data-tab="write"><i style="background:var(--teal)"></i>Write</button>
+  <button class="tab" role="tab" data-tab="beats"><i style="background:var(--coral)"></i>Make music</button>
+  <button class="tab" role="tab" data-tab="write"><i style="background:var(--teal)"></i>Write and rhyme</button>
 </nav>
 
 <main>
 <section class="panel" id="p-beats">
-  <h2>Make a beat</h2>
+  <h3 class="step"><b>1</b>Pick your beat</h3>
+  <div class="card">
+    <p>Use a beat you saved on this device, or build one below. You can use both at the same time. Slow it down to practice and the pitch stays the same.</p>
+    <label class="knob sw"><input type="checkbox" id="useInst"> Play my uploaded beat</label>
+    <div class="bar"><button type="button" class="filebtn" id="instBtn">Choose a beat file</button></div><input type="file" id="instFile" class="filehid"><div class="msg" id="instMsg" hidden></div>
+    <audio id="inst" loop></audio>
+    <label class="knob" for="speed">Speed <input type="range" id="speed" min="50" max="150" value="100"><b id="speedv">1.0x</b></label>
+    <label class="knob sw"><input type="checkbox" id="useInstr" checked> Play my instruments on top</label>
+    <p class="hint" style="margin:6px 0 0">Press <b>Play beat</b> at the top to hear it. Change instruments while it plays.</p>
+  </div>
+
+  <h3 class="step"><b>2</b>Add instruments on top</h3>
   <div class="bar" id="presets"></div>
   <div class="bar">
     <label class="knob">Drum kit <select id="kit"><option value="classic">Classic</option><option value="trap">Trap</option><option value="lofi">Dusty Lofi</option><option value="future">Future</option></select></label>
@@ -176,22 +188,10 @@ footer{padding:0 max(4vw,14px) 30px;color:var(--soft);font-size:13px}
   </div>
   <div class="scroll"><div class="grid" id="grid"></div></div>
   <p class="hint">Tap the squares to turn sounds on. Every column is one step, and 16 steps make one bar.</p>
-  <div class="cards">
-    <div class="card"><h3>My saved beats</h3><div class="saved" id="saved"></div></div>
-    <div class="card">
-      <h3>Rap over an instrumental</h3>
-      <p>Load a beat you downloaded. Slow it down to practice your flow and the pitch stays the same.</p>
-      <button type="button" class="filebtn" id="instBtn">Choose a beat file</button><input type="file" id="instFile" class="filehid"><div class="msg" id="instMsg" hidden></div>
-      <audio id="inst" controls loop></audio>
-      <label class="knob" for="speed">Speed <input type="range" id="speed" min="50" max="150" value="100"><b id="speedv">1.0x</b></label>
-    </div>
-  </div>
-</section>
+  <div class="cards"><div class="card"><h3>My saved beats</h3><div class="saved" id="saved"></div></div></div>
 
-<section class="panel" id="p-rec">
-  <h2>Record your song</h2>
-  <p class="hint" style="margin:-4px 0 14px">Stack layers like a real studio: your verse, a double, your adlibs and the hook. Every new layer plays along with the ones you already made.</p>
-  <div class="bar" id="over"></div>
+  <h3 class="step"><b>3</b>Record on top</h3>
+  <p class="hint" style="margin:-4px 0 14px">Stack layers like a real studio: your verse, a double, your adlibs and the hook. Every new layer plays along with the beat and the layers you already made.</p>
   <div class="recrow">
     <button class="rec" id="recBtn" type="button">Record layer</button>
     <div><div class="time" id="recTime">0:00</div><label class="knob"><input type="checkbox" id="hear" checked> Hear my other layers</label><div class="hint" style="margin:0">Wear headphones so the beat stays out of your mic.</div></div>
@@ -217,17 +217,9 @@ footer{padding:0 max(4vw,14px) 30px;color:var(--soft);font-size:13px}
   </div>
 </section>
 
-<section class="panel" id="p-rhymes">
-  <h2>Find rhymes</h2>
-  <form class="search" id="rform">
-    <input type="text" id="rq" placeholder="Type a word, like dream" autocomplete="off" aria-label="Word to rhyme">
-    <button class="btn hot" type="submit">Find rhymes</button>
-  </form>
-  <div class="bar" id="modes" style="margin-top:12px"></div>
-  <div class="msg" id="rmsg" hidden></div>
-  <div class="groups" id="rout"></div>
-  <div class="card" style="margin-top:18px"><h3>My word bank</h3><p>Tap any word to save it here. Tap it again to take it out.</p><div class="bank" id="bank1"></div></div>
-</section>
+
+
+
 
 <section class="panel" id="p-write">
   <div class="wgrid">
@@ -253,6 +245,17 @@ footer{padding:0 max(4vw,14px) 30px;color:var(--soft);font-size:13px}
       <div class="card" style="margin-top:14px"><h3>Word bank</h3><div class="bank" id="bank2"></div></div>
       <div class="card" style="margin-top:14px"><h3>Quick tips</h3><p>A verse is usually 16 bars. A hook is 4 or 8 bars. Try to keep your bars close to the same number of syllables so your flow stays smooth.</p></div>
     </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+  <h3 style="font-size:20px">Find rhymes</h3>
+  <form class="search" id="rform">
+    <input type="text" id="rq" placeholder="Type a word, like dream" autocomplete="off" aria-label="Word to rhyme">
+    <button class="btn hot" type="submit">Find rhymes</button>
+  </form>
+  <div class="bar" id="modes" style="margin-top:12px"></div>
+  <div class="msg" id="rmsg" hidden></div>
+  <div class="groups" id="rout"></div>
+  <div class="card" style="margin-top:18px"><h3>My word bank</h3><p>Tap any word to save it here. Tap it again to take it out.</p><div class="bank" id="bank1"></div></div>
   </div>
 </section>
 </main>
@@ -351,7 +354,7 @@ let playing=false,step=0,bar=0,nextT=0,timer=null,vis=[];
 function tick(){const spb=60/S.bpm/4;while(nextT<ctx.currentTime+.12){playStep(ctx,beatBus,step,nextT,bar,spb);vis.push({s:step,t:nextT});nextT+=stepLen(step,spb);step=(step+1)%16;if(!step)bar++}}
 function startBeat(at){audio();if(playing)stopBeat();playing=true;if(S.tab==='beats')carter('chill','Now that\u2019s a beat. Keep building!',3500);step=0;bar=0;nextT=at||ctx.currentTime+.06;tick();timer=setInterval(tick,25);playUI();requestAnimationFrame(draw)}
 function stopBeat(){playing=false;clearInterval(timer);vis=[];playUI();document.querySelectorAll('.cell.now').forEach(e=>e.classList.remove('now'));eqIdle()}
-function playUI(){const b=$('#play');b.classList.toggle('on',playing);b.querySelector('span').textContent=playing?'Stop beat':'Play beat';$('#playIco').innerHTML=playing?'<rect x="3" y="3" width="12" height="12" rx="2" fill="currentColor"/>':'<path d="M4 2l12 7-12 7z" fill="currentColor"/>'}
+function playUI(){const on=playing||(inst&&!inst.paused);const b=$('#play');b.classList.toggle('on',on);b.querySelector('span').textContent=on?'Stop beat':'Play beat';$('#playIco').innerHTML=on?'<rect x="3" y="3" width="12" height="12" rx="2" fill="currentColor"/>':'<path d="M4 2l12 7-12 7z" fill="currentColor"/>'}
 let shown=-1;
 function draw(){if(!playing)return;while(vis.length&&vis[0].t<=ctx.currentTime){const v=vis.shift();if(v.s!==shown){shown=v.s;document.querySelectorAll('.cell.now').forEach(e=>e.classList.remove('now'));document.querySelectorAll('.cell[data-s="'+v.s+'"]').forEach(e=>e.classList.add('now'));eqHit(v.s)}}requestAnimationFrame(draw)}
 
@@ -371,7 +374,7 @@ $('#grid').addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)
 function syncKnobs(){$('#bpm').value=S.bpm;$('#bpmv').textContent=S.bpm+' BPM';$('#swing').value=S.swing;$('#vibe').value=S.vibe;$('#kit').value=S.kit;$('#keysnd').value=S.keysnd;$('#vol').value=S.vol}
 $('#presets').innerHTML=PRESETS.map((p,i)=>'<button class="chip" type="button" data-p="'+i+'">'+p.name+'</button>').join('');
 $('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRESETS[+b.dataset.p];Object.assign(S,{bpm:p.bpm,swing:p.swing,vibe:p.vibe,kit:p.kit,keysnd:p.keysnd,pat:toPat(p.p)});setKitLP();syncKnobs();renderGrid();save()});
-$('#play').onclick=()=>playing?stopBeat():startBeat();
+$('#play').onclick=()=>{audio();if(playing||!inst.paused){stopBeat();inst.pause();startedBacking=null;playUI();return}computeOver();if(over==='none'){showMsg('#instMsg','Turn on your uploaded beat or your instruments first.');return}startBacking(ctx.currentTime+.06);playUI()};
 $('#bpm').oninput=e=>{S.bpm=+e.target.value;$('#bpmv').textContent=S.bpm+' BPM';save()};
 $('#swing').oninput=e=>{S.swing=+e.target.value;save()};
 $('#vibe').onchange=e=>{S.vibe=e.target.value;save()};
@@ -388,7 +391,7 @@ $('#saved').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if
 const inst=$('#inst');let instUrl=null;
 ['preservesPitch','mozPreservesPitch','webkitPreservesPitch'].forEach(k=>{try{inst[k]=true}catch(e){}});
 $('#instBtn').onclick=()=>{$('#instFile').value='';$('#instFile').click()};
-$('#instFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(instUrl)URL.revokeObjectURL(instUrl);instUrl=URL.createObjectURL(f);inst.src=instUrl;inst.load();inst.playbackRate=+$('#speed').value/100;instBuf=null;showMsg('#instMsg','Loading '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'...');inst.onerror=()=>showMsg('#instMsg','That file could not be played. Try an mp3, m4a or wav file saved on this device.');inst.onloadedmetadata=()=>showMsg('#instMsg','Beat loaded: '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'. Press play below.');decode(f).then(b=>instBuf=b).catch(()=>{})};
+$('#instFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(instUrl)URL.revokeObjectURL(instUrl);instUrl=URL.createObjectURL(f);inst.src=instUrl;inst.load();inst.playbackRate=+$('#speed').value/100;instBuf=null;showMsg('#instMsg','Loading '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'...');inst.onerror=()=>showMsg('#instMsg','That file could not be played. Try an mp3, m4a or wav file saved on this device.');inst.onloadedmetadata=()=>{$('#useInst').checked=true;computeOver();showMsg('#instMsg','Beat loaded: '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'. Press Play beat at the top.')};decode(f).then(b=>instBuf=b).catch(()=>{})};
 $('#speed').oninput=e=>{const r=+e.target.value/100;inst.playbackRate=r;$('#speedv').textContent=r.toFixed(2).replace(/0$/,'')+'x'};
 
 /* ---------- recording layers ---------- */
@@ -396,15 +399,17 @@ let over='beat',layers=[],selL=null,rec=null,recInfo=null,recTick=null,sess=null
 const OVERS=[['beat','My beat'],['inst','Instrumental'],['both','My beat + Instrumental'],['none','No beat']];
 const LNAMES=['Verse','Double','Adlibs','Hook'];
 const LCOL=['var(--coral)','var(--yellow)','var(--teal)','var(--purple)','var(--orange)','var(--sky)','var(--green)','var(--pink)'];
-function renderOver(){$('#over').innerHTML='<span class="knob">Rap over</span>'+OVERS.map(([k,n])=>'<button class="chip" type="button" data-o="'+k+'" aria-pressed="'+(over===k)+'">'+n+'</button>').join('')}
-$('#over').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){over=b.dataset.o;renderOver()}});
+function computeOver(){const u=$('#useInst').checked&&!!inst.src,i=$('#useInstr').checked;over=u&&i?'both':u?'inst':i?'beat':'none'}
+function renderOver(){computeOver()}
+function _unusedOver(){$('#over').innerHTML='<span class="knob">Rap over</span>'+OVERS.map(([k,n])=>'<button class="chip" type="button" data-o="'+k+'" aria-pressed="'+(over===k)+'">'+n+'</button>').join('')}
+$('#useInst').onchange=()=>{computeOver();if(!$('#useInst').checked&&!inst.paused){inst.pause();playUI()}};$('#useInstr').onchange=()=>{computeOver();if(!$('#useInstr').checked&&playing)stopBeat();else if($('#useInstr').checked&&!inst.paused&&!playing)startBeat()};inst.addEventListener('play',playUI);inst.addEventListener('pause',playUI);
 const showMsg=(id,t)=>{const m=$(id);m.hidden=!t;m.textContent=t||''};
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 
 /* everything that plays together goes through one session gain, so Stop can cut it all */
 function newSession(){stopSession();sess=ctx.createGain();sess.connect(master);return sess}
 function stopSession(){if(sess){try{sess.disconnect()}catch(e){}sess=null}if(startedBacking==='beat'||startedBacking==='both')stopBeat();if(startedBacking==='inst'||startedBacking==='both')inst.pause();startedBacking=null;$('#songPlay').textContent='Play my song';$('#layerPlay').textContent='Play this layer'}
-function startBacking(t0){startedBacking=null;if(over==='both'){startBeat(t0);startedBacking='beat';if(inst.src){inst.currentTime=0;setTimeout(()=>inst.play().catch(()=>{}),Math.max(0,(t0-ctx.currentTime)*1000));startedBacking='both'}}else if(over==='beat'){startBeat(t0);startedBacking='beat'}else if(over==='inst'&&inst.src){inst.currentTime=0;setTimeout(()=>inst.play().catch(()=>{}),Math.max(0,(t0-ctx.currentTime)*1000));startedBacking='inst'}}
+function startBacking(t0){computeOver();startedBacking=null;if(over==='both'){startBeat(t0);startedBacking='beat';if(inst.src){inst.currentTime=0;setTimeout(()=>inst.play().catch(()=>{}),Math.max(0,(t0-ctx.currentTime)*1000));startedBacking='both'}}else if(over==='beat'){startBeat(t0);startedBacking='beat'}else if(over==='inst'&&inst.src){inst.currentTime=0;setTimeout(()=>inst.play().catch(()=>{}),Math.max(0,(t0-ctx.currentTime)*1000));startedBacking='inst'}}
 
 /* pitch change that keeps the timing, so deep and high voices stay on beat */
 function pitchShift(buf,r){if(r===1)return buf;const N=buf.length,ch=buf.numberOfChannels,out=ctx.createBuffer(ch,N,buf.sampleRate),G=2048,H=512,w=new Float32Array(G);for(let i=0;i<G;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/G);
@@ -568,12 +573,12 @@ $('#newPrompt').onclick=()=>setPrompt(Math.floor(Math.random()*100000),false);
 /* ---------- Carter ---------- */
 const POSES=['crossed','listen','hype','welcome','fist','headphones','chill','wink'];
 POSES.forEach(p=>{const i=new Image();i.src='images/carter-'+p+'.webp'});
-const TABSAY={beats:['headphones','Tap the pads and build your beat.'],rec:['hype','Put your headphones on and hit record!'],rhymes:['listen','What word do you need a rhyme for?'],write:['crossed','Write it down. Every bar counts.']};
+const TABSAY={beats:['headphones','Pick a beat, add instruments, then hit record!'],write:['crossed','Write it down. Every bar counts.']};
 let sayT;
 function carter(pose,text,hold){const img=$('#carter');clearTimeout(sayT);if(!img.src.endsWith('carter-'+pose+'.webp')){img.classList.add('swap');setTimeout(()=>{img.src='images/carter-'+pose+'.webp';img.classList.remove('swap')},180)}$('#say').textContent=text;if(hold)sayT=setTimeout(()=>{const t=TABSAY[S.tab];carter(t[0],t[1])},hold)}
 
 /* ---------- tabs and nav ---------- */
-function showTab(t){S.tab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.id==='p-'+t));save();const c=TABSAY[t];if(c)carter(c[0],c[1])}
+function showTab(t){if(t==='rec')t='beats';if(t==='rhymes')t='write';S.tab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.id==='p-'+t));save();const c=TABSAY[t];if(c)carter(c[0],c[1])}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 $('#back').onclick=()=>{if(history.length>1)history.back();else location.href='../'};
 
