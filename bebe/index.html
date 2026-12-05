@@ -473,7 +473,7 @@ function home() {
   <button class="big upset pic" data-go="calm"><img src="../assets/bebe/upset.webp" alt="Bebe feeling upset"><span>I'm feeling really upset right now</span></button>
   <div class="grid">
     <button class="tile t1" data-go="calm"><div class="ic"><img src="../assets/bebe/calmcorner.webp" alt="Bebe breathing calmly"></div><b>Calm corner</b><span>Breathe and reset</span></button>
-    <button class="tile t2" data-go="paths"><div class="ic"><img src="../assets/bebe/walk.webp" alt="Bebe walking"></div><b>What do I do?</b><span>Pick your path stories</span></button>
+    <button class="tile t2" data-go="paths"><div class="ic"><img src="../assets/bebe/walk.webp" alt="Bebe walking"></div><b>Help me make good choices</b><span>Pick your path stories</span></button>
     <button class="tile t5" data-go="amazing"><div class="ic"><img src="../assets/bebe/amazing.webp" alt="Bebe hugging herself"></div><b>I am amazing</b><span>Strong thoughts</span></button>
     <button class="tile t4" data-go="stars"><div class="ic"><img src="../assets/bebe/excited.webp" alt="Bebe excited"></div><b>My stars</b><span>${S.total} stars. See my garden</span></button>
   </div>
@@ -601,7 +601,7 @@ function calm() {
 /* ---------- what do I do? stories ---------- */
 function paths() {
   const done = S.scenes;
-  app.innerHTML = hero("walk", ["#FFB020","#F25C54"], "🧭", "What do I do?") + sayBox("Pick a story. Then pick what you would do. There are no wrong tries here, only practice.") + `
+  app.innerHTML = hero("walk", ["#FFB020","#F25C54"], "🧭", "Help me make good choices") + sayBox("Pick a story. Then pick what you would do. There are no wrong tries here, only practice.") + `
   ${SCENES.map(s => `<button class="pcard ${done[s.id] ? "good" : ""}" data-s="${s.id}"><img src="../assets/scenes/${s.id}.webp" alt="${esc(s.title)}" loading="lazy"><span class="cap"><span class="e">${s.icon}</span><span>${esc(s.title)}${done[s.id] ? " ✔️" : ""}</span></span></button>`).join("")}`;
   speak("Pick a story. Then pick what you would do. There are no wrong tries here, only practice.");
   app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => go("play", b.dataset.s));
