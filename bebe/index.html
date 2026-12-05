@@ -202,7 +202,6 @@ const me = () => esc(S.name);
 const meSay = () => S.say || S.name;
 const VOICE_MAP = {
 "Pick a story. Then pick what you would do. There are no wrong tries here, only practice.": "stories_intro",
-"How are you feeling today? Tap the face that matches. Every feeling is okay.": "mood_intro",
 "I feel happy! Happy feels warm and bubbly inside. It is great to feel happy. Smile big and share it with someone you love.": "mood_happy",
 "I feel excited! My body feels wiggly and ready to go. Excited is fun. If it gets too big, take a deep breath, and enjoy it!": "mood_excited",
 "I feel proud! I did something good and I know it. Proud feels tall inside. Tell someone what you did.": "mood_proud",
@@ -450,7 +449,7 @@ document.addEventListener("click", e => {
 function home() {
   const line = "Hi! It's so good to see you! Let's practice staying calm and feeling proud together.";
   app.innerHTML = hero("wave", ["#B26BFF","#FF5FA8"], "", "Cool and Calm with Bebe", `<p>${esc(fill(line))}</p><button class="hear" data-say="${esc(line)}">🔊 Hear Bebe</button>`, "home") + `
-  <button class="big mood" data-go="feelings">🌈 How am I feeling today?</button>
+  <button class="big mood" data-go="feelings">🌈 How am I feeling right now?</button>
   <button class="big" data-go="calm">😤 I have BIG feelings. Help!</button>
   <div class="grid">
     <button class="tile t2" data-go="paths"><div class="ic">🧭</div><b>What do I do?</b><span>Pick your path stories</span></button>
@@ -488,8 +487,8 @@ const MOODS = [
 ];
 function feelings() {
   S.mood = S.mood || {};
-  const intro = "How are you feeling today, {name}? Tap the face that matches. Every feeling is okay.";
-  app.innerHTML = hero("wave", ["#2FD3C0", "#2A8BE8"], "", "How am I feeling today?") + sayBox(intro) + `<div id="mres"></div>
+  const intro = "How are you feeling right now, {name}? Tap the face that matches. Every feeling is okay.";
+  app.innerHTML = hero("wave", ["#2FD3C0", "#2A8BE8"], "", "How am I feeling right now?") + sayBox(intro) + `<div id="mres"></div>
   <div class="feels">${MOODS.map(m => `<button class="feel" style="background:${m[3]}" data-m="${m[0]}"><img class="fi ${FULLBODY.includes(m[1]) ? "" : "bust"}" src="../assets/bebe/${m[1]}.webp" alt="Bebe feeling ${m[2]}">${m[2]}</button>`).join("")}</div>`;
   speak(intro);
   app.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
