@@ -487,10 +487,8 @@ const MOODS = [
 ];
 function feelings() {
   S.mood = S.mood || {};
-  const intro = "How are you feeling right now, {name}? Tap the face that matches. Every feeling is okay.";
-  app.innerHTML = hero("wave", ["#2FD3C0", "#2A8BE8"], "", "How am I feeling right now?") + sayBox(intro) + `<div id="mres"></div>
+  app.innerHTML = hero("wave", ["#2FD3C0", "#2A8BE8"], "", "How am I feeling right now?") + `<div id="mres"></div>
   <div class="feels">${MOODS.map(m => `<button class="feel" style="background:${m[3]}" data-m="${m[0]}"><img class="fi ${FULLBODY.includes(m[1]) ? "" : "bust"}" src="../assets/bebe/${m[1]}.webp" alt="Bebe feeling ${m[2]}">${m[2]}</button>`).join("")}</div>`;
-  speak(intro);
   app.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
     const m = MOODS.find(x => x[0] === b.dataset.m), t = todayKey();
     app.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("sel", x === b));
