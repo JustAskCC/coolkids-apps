@@ -624,22 +624,23 @@ function play(id) {
 function proud() {
   const t = todayKey(), done = S.wins[t] || [], idx = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % AFF.length;
   const line = AFF[idx], said = (S.aff[t]);
-  const intro = "Let's get strong, one step at a time.";
-  app.innerHTML = `${hero("grin", ["#A56BFF","#FF5FA8"], "💪", "I am proud", `<p style="margin:6px 0 0;font-size:16px;font-weight:800">${esc(intro)}</p>`)}
-  <div class="card"><div class="stephd"><span class="n">1</span><h2>Say a strong thought</h2></div>
+  const intro = "Tap each thing you did today. Every one gets you a star!";
+  app.innerHTML = `${hero("grin", ["#A56BFF","#FF5FA8"], "💪", "Today I...", `<p style="margin:6px 0 0;font-size:16px;font-weight:800">${esc(intro)}</p>`)}
+  <p class="small" id="cnt" style="text-align:center;font-weight:800;margin:0 0 6px">${done.length} of ${WINS.length} done today</p>
+  ${WINS.map(w => `<button class="choice ${done.includes(w[0]) ? "good done" : ""}" data-w="${w[0]}"><span class="e">${w[1]}</span>${w[2]}${done.includes(w[0]) ? " ✔️" : ""}</button>`).join("")}
+  <h2 style="margin-top:26px;text-align:center">Want a boost?</h2>
+  <div class="card"><h2>Strong thought</h2>
     <div class="aff">${esc(line)}</div>
     <div class="pbtns"><button class="go alt" data-say="${esc(line)}">🔊 Hear it</button>
     ${said ? `<div class="donepill" style="flex:1;align-self:center">⭐ I said it today!</div>` : `<button class="go" id="said">I said it!</button>`}</div></div>
-  <div class="card"><div class="stephd"><span class="n">2</span><h2>Strike a power pose</h2></div><img class="mirror" src="../assets/bebe/brave.webp" alt=""><p class="lead" style="margin:0">Stand tall. Hands on your hips. Chin up. Take a big breath and say, I am brave. Hold it for ten seconds.</p></div>
-  <div class="card"><div class="stephd"><span class="n">3</span><h2>Today I...</h2></div><p class="small" style="margin:0 0 6px">Tap what you did today. Each one is a star, one time a day.</p>
-  ${WINS.map(w => `<button class="choice ${done.includes(w[0]) ? "good done" : ""}" data-w="${w[0]}"><span class="e">${w[1]}</span>${w[2]}${done.includes(w[0]) ? " ✔️" : ""}</button>`).join("")}</div>`;
-  speak(intro + " Here is a strong thought for today. " + line);
+  <div class="card"><h2>Power pose</h2><img class="mirror" src="../assets/bebe/brave.webp" alt=""><p class="lead" style="margin:0">Stand tall. Hands on your hips. Chin up. Take a big breath and say, I am brave. Hold it for ten seconds.</p></div>`;
+  speak("Tap each thing you did today. Every one gets you a star!");
   if ($("#said")) $("#said").onclick = () => { if (S.aff[t]) return; S.aff[t] = 1; save(); addStars(1, "Strong words!"); proud(); };
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
     const id = b.dataset.w; S.wins[t] = S.wins[t] || [];
     if (S.wins[t].includes(id)) { speak("You already got a star for that today. Great job!"); return; }
     S.wins[t].push(id); save(); addStars(1, "I am proud!"); speak("I am proud of you, {name}!");
-    b.classList.add("good", "done"); b.innerHTML = b.innerHTML + " ✔️";
+    b.classList.add("good", "done"); b.innerHTML = b.innerHTML + " ✔️"; $("#cnt").textContent = S.wins[t].length + " of " + WINS.length + " done today";
   });
 }
 
