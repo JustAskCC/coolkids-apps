@@ -172,9 +172,9 @@ footer{padding:0 max(4vw,14px) 30px;color:var(--soft);font-size:13px}
 <section class="panel" id="p-beats">
   <h3 class="step"><b>1</b>Pick your beat</h3>
   <div class="card">
-    <p>Choose a beat you saved on this device. Slow it down to practice and the pitch stays the same.</p>
+    <p>Choose one or more beats you saved on this device, then tap the one you want to play. Slow it down to practice and the pitch stays the same.</p>
     <label class="knob sw"><input type="checkbox" id="useInst"> Play my uploaded beat</label>
-    <div class="bar"><button type="button" class="filebtn" id="instBtn">Choose a beat file</button></div><input type="file" id="instFile" class="filehid"><div class="msg" id="instMsg" hidden></div>
+    <div class="bar"><button type="button" class="filebtn" id="instBtn">Choose beat files</button></div><div class="saved" id="beatList"></div><input type="file" id="instFile" class="filehid" multiple><div class="msg" id="instMsg" hidden></div>
     <audio id="inst" loop></audio>
     <label class="knob" for="speed">Speed <input type="range" id="speed" min="50" max="150" value="100"><b id="speedv">1.0x</b></label>
     <p class="hint" style="margin:6px 0 0">Press <b>Play beat</b> at the top to hear it. Then play the instruments below along with it.</p>
@@ -219,11 +219,11 @@ footer{padding:0 max(4vw,14px) 30px;color:var(--soft);font-size:13px}
     <div class="pads" id="pads"></div>
     <h3 style="margin-top:16px">My adlibs</h3>
     <p>Fill these pads with your own sounds. Hit Record and say something short like "Yeah!" or "Let's go!", or hit Upload to use a sound or beat you saved on this device.</p>
-    <input type="file" id="padFile" hidden>
+    <input type="file" id="padFile" hidden multiple>
     <div class="pads" id="mypads"></div>
   </div>
   <div class="cards">
-    <div class="card"><h3>My layers</h3><div id="layers"></div><label class="upload knob">Add a voice memo as a layer <input type="file" id="memo"></label></div>
+    <div class="card"><h3>My layers</h3><div id="layers"></div><label class="upload knob">Add a voice memo as a layer <input type="file" id="memo" multiple></label></div>
     <div class="card"><h3 id="fxTitle">Layer effects</h3><p id="fxHint"></p><div class="bar" id="voices"></div><div class="bar" id="fx"></div><button class="btn" id="layerPlay" type="button">Play this layer</button></div>
   </div>
   <div class="card song">
@@ -368,6 +368,10 @@ const NOTE={
  synth:(c,o,t,m)=>{const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(700,t+.8);const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.9);lp.connect(g);g.connect(o);[-8,8].forEach(d=>{const os=c.createOscillator();os.type='sawtooth';os.frequency.value=mtof(m);os.detune.value=d;os.connect(lp);os.start(t);os.stop(t+.95)})},
  organ:(c,o,t,m)=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.setValueAtTime(.22,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+.8);g.connect(o);[[1,.5],[2,.3],[3,.15],[4,.1]].forEach(([h,v])=>{const os=c.createOscillator();os.type='sine';os.frequency.value=mtof(m)*h;const vg=c.createGain();vg.gain.value=v;os.connect(vg);vg.connect(g);os.start(t);os.stop(t+.85)})},
  bells:(c,o,t,m)=>bellTone(c,o,t,m+12,1.6),
+ guitar:(c,o,t,m)=>{const f=mtof(m),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(3600,t);lp.frequency.exponentialRampToValueAtTime(650,t+.5);const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);lp.connect(g);g.connect(o);[['triangle',1,.5],['sawtooth',1,.18],['sine',2,.12]].forEach(([ty,h,v])=>{const os=c.createOscillator();os.type=ty;os.frequency.value=f*h;const vg=c.createGain();vg.gain.value=v;os.connect(vg);vg.connect(lp);os.start(t);os.stop(t+1.65)});noise(c,o,t,'bandpass',2200,.12,.03,2)},
+ eguitar:(c,o,t,m)=>{const f=mtof(m),sh=c.createWaveShaper();sh.curve=curve(40);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.01);g.gain.setValueAtTime(.2,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);sh.connect(lp);lp.connect(g);g.connect(o);[0,7].forEach((d,i)=>{const os=c.createOscillator();os.type='sawtooth';os.frequency.value=f*(i?1.5:1);os.detune.value=i?3:-3;const vg=c.createGain();vg.gain.value=i?.12:.4;os.connect(vg);vg.connect(sh);os.start(t);os.stop(t+1.25)})},
+ strings:(c,o,t,m)=>{const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.3);g.gain.setValueAtTime(.2,t+.9);g.gain.exponentialRampToValueAtTime(.0001,t+1.7);lp.connect(g);g.connect(o);[-12,-4,4,12].forEach(d=>{const os=c.createOscillator();os.type='sawtooth';os.frequency.value=mtof(m);os.detune.value=d;const vg=c.createGain();vg.gain.value=.25;os.connect(vg);vg.connect(lp);os.start(t);os.stop(t+1.75)})},
+ violin:(c,o,t,m)=>{const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.12);g.gain.setValueAtTime(.22,t+.7);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);lp.connect(g);g.connect(o);const os=c.createOscillator();os.type='sawtooth';os.frequency.value=mtof(m+12);const l=c.createOscillator(),la=c.createGain();l.frequency.value=5.5;la.gain.value=mtof(m+12)*.012;l.connect(la);la.connect(os.frequency);os.connect(lp);os.start(t);l.start(t);os.stop(t+1.25);l.stop(t+1.25)},
  bass:(c,o,t,m)=>bass808(c,o,t,m-24,.9)
 };
 function playPad(c,o,id,t){if(id.startsWith('n:')){const q=id.split(':');if(NOTE[q[1]])NOTE[q[1]](c,o,t,+q[2])}else if(id.startsWith('d:')){const d=DRUM[id.slice(2)];if(d)d(c,o,t)}else if(id.startsWith('my')){const b=myAd[+id.slice(2)];if(!b)return;const s=c.createBufferSource();s.buffer=b;const g=c.createGain();g.gain.value=1.1;s.connect(g);g.connect(o);s.start(t)}else if(FXS[id])FXS[id](c,o,t)}
@@ -414,7 +418,11 @@ $('#saved').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if
 const inst=$('#inst');let instUrl=null;
 ['preservesPitch','mozPreservesPitch','webkitPreservesPitch'].forEach(k=>{try{inst[k]=true}catch(e){}});
 $('#instBtn').onclick=()=>{$('#instFile').value='';$('#instFile').click()};
-$('#instFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(instUrl)URL.revokeObjectURL(instUrl);instUrl=URL.createObjectURL(f);inst.src=instUrl;inst.load();inst.playbackRate=+$('#speed').value/100;instBuf=null;showMsg('#instMsg','Loading '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'...');inst.onerror=()=>showMsg('#instMsg','That file could not be played. Try an mp3, m4a or wav file saved on this device.');inst.onloadedmetadata=()=>{$('#useInst').checked=true;computeOver();showMsg('#instMsg','Beat loaded: '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'. Press Play beat at the top.')};decode(f).then(b=>instBuf=b).catch(()=>{})};
+let beatFiles=[],beatSel=-1;
+function renderBeatList(){$('#beatList').innerHTML=beatFiles.map((f,i)=>'<button class="chip" type="button" data-bf="'+i+'" aria-pressed="'+(i===beatSel)+'">'+esc(f.name.replace(/\.[^.]+$/,'').slice(0,26))+'</button>').join('')}
+function loadBeat(i){const f=beatFiles[i];if(!f)return;const wasOn=!inst.paused;beatSel=i;renderBeatList();if(instUrl)URL.revokeObjectURL(instUrl);instUrl=URL.createObjectURL(f);inst.src=instUrl;inst.load();inst.playbackRate=+$('#speed').value/100;instBuf=null;showMsg('#instMsg','Loading '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'...');inst.onerror=()=>showMsg('#instMsg','That file could not be played. Try an mp3, m4a or wav file saved on this device.');inst.onloadedmetadata=()=>{$('#useInst').checked=true;computeOver();showMsg('#instMsg','Beat loaded: '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'. Press Play beat at the top.');if(wasOn)inst.play().catch(()=>{})};decode(f).then(b=>instBuf=b).catch(()=>{})}
+$('#instFile').onchange=e=>{const fs=[...e.target.files];if(!fs.length)return;const first=beatFiles.length;beatFiles.push(...fs);renderBeatList();loadBeat(first)};
+$('#beatList').addEventListener('click',e=>{const b=e.target.closest('[data-bf]');if(b)loadBeat(+b.dataset.bf)});
 $('#speed').oninput=e=>{const r=+e.target.value/100;inst.playbackRate=r;$('#speedv').textContent=r.toFixed(2).replace(/0$/,'')+'x'};
 
 /* ---------- recording layers ---------- */
@@ -470,7 +478,7 @@ $('#recBtn').onclick=async()=>{
   startBacking(t0);if($('#hear').checked)layers.filter(L=>!L.mute).forEach(L=>scheduleLayer(ctx,L,t0,s));
   rec.start();const wall=Date.now();$('#recBtn').classList.add('live');$('#recBtn').textContent='Stop';
   recTick=setInterval(()=>$('#recTime').textContent=fmt((Date.now()-wall)/1000),250)};
-$('#memo').onchange=async e=>{const f=e.target.files[0];if(f)await addLayer(f,f.name.replace(/\.[^.]+$/,'').slice(0,24),0,[]);e.target.value=''};
+$('#memo').onchange=async e=>{const fs=[...e.target.files];for(const f of fs)await addLayer(f,f.name.replace(/\.[^.]+$/,'').slice(0,24),0,[]);e.target.value=''};
 async function decode(blob){audio();const ab=await blob.arrayBuffer();return await new Promise((res,rej)=>{const p=ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)})}
 async function addLayer(blob,name,offset,events){try{const buf=await decode(blob);const n=layers.length;const L={id:Date.now(),name:name||LNAMES[n]||'Layer '+(n+1),buf,offset:Math.max(-1,offset||0),vol:.9,mute:false,voice:'normal',fx:{},events:events||[],col:LCOL[n%LCOL.length]};layers.push(L);selL=L.id;renderLayers();renderFx();carter('fist',n?'Layer '+(n+1)+' locked in. Stack another one!':'Nice take! Now add a double or some adlibs.',4000)}catch(err){showMsg('#recMsg','That recording could not be opened. Try again, or use an mp3, m4a or wav file.')}}
 function renderLayers(){$('#layers').innerHTML=layers.length?layers.map(L=>'<div class="layer'+(L.id===selL?' sel':'')+'" data-l="'+L.id+'" style="--c:'+L.col+'"><div class="lrow"><i class="ldot"></i><input class="lname" type="text" value="'+esc(L.name)+'" aria-label="Layer name"><small>'+fmt(L.buf.duration)+(L.events.length?' + '+L.events.length+' fx':'')+'</small></div><div class="lrow"><label class="knob">Vol <input type="range" class="lvol" min="0" max="150" value="'+Math.round(L.vol*100)+'"></label><button class="chip small" type="button" data-mute aria-pressed="'+L.mute+'">'+(L.mute?'Muted':'Mute')+'</button><button class="x" type="button" data-del>Remove</button></div></div>').join(''):'<p>No layers yet. Record your verse first, then stack more on top.</p>'}
@@ -501,11 +509,12 @@ $('#mypads').addEventListener('click',e=>{const r=e.target.closest('[data-rec]')
   if(r){const i=+r.dataset.rec;recordAdlib(i,document.querySelector('[data-pad="my'+i+'"]'))}
   if(u){upIdx=+u.dataset.up;$('#padFile').value='';$('#padFile').click()}
   if(c){const i=+c.dataset.clr;myAd[i]=null;myName[i]='';idb.del('ad'+i).catch(()=>{});store.set('ad'+i,null);renderPads()}});
-$('#padFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const i=upIdx;showMsg('#recMsg','Loading your sound...');
+async function loadPadFile(f,i){showMsg('#recMsg','Loading your sound...');
   try{let b=trim(await decode(f));const max=Math.floor(b.sampleRate*12);if(b.length>max){const o=ctx.createBuffer(b.numberOfChannels,max,b.sampleRate);for(let c=0;c<b.numberOfChannels;c++){const d=o.getChannelData(c);d.set(b.getChannelData(c).subarray(0,max));for(let k=0;k<4410;k++)d[max-1-k]*=k/4410}b=o}
     myAd[i]=b;myName[i]=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').slice(0,18)||'My sound';saveAdlib(i,toWav(b),myName[i]);renderPads();
     showMsg('#recMsg',b.duration>=11.9?'Your sound is on the pad. Pads keep the first 12 seconds of a file.':'');carter('wink','New sound loaded. Tap it!',3000)}
-  catch(err){showMsg('#recMsg','That file could not be opened. Try an mp3, m4a or wav file.')}};
+  catch(err){showMsg('#recMsg','That file could not be opened. Try an mp3, m4a or wav file.')}}
+$('#padFile').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;const idx=[upIdx];for(let k=0;k<myAd.length&&idx.length<fs.length;k++)if(k!==upIdx&&!myAd[k])idx.push(k);for(let k=0;k<fs.length&&k<idx.length;k++)await loadPadFile(fs[k],idx[k]);if(fs.length>idx.length)showMsg('#recMsg','Only '+idx.length+' pads were free, so the rest were skipped. Clear a pad to make room.')};
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;const i='1234567890'.indexOf(e.key);if(i>=0&&$('#p-rec').classList.contains('show')){const b=document.querySelectorAll('#pads .pad')[i];if(b)hitPad(b.dataset.pad,b)}});
 let adRec=null;
 async function recordAdlib(i,el){if(adRec){adRec.stop();return}if(!navigator.mediaDevices||!window.MediaRecorder){showMsg('#recMsg','This browser cannot record adlibs here. Try Upload instead.');return}
@@ -602,7 +611,7 @@ function carter(pose,text,hold){const img=$('#carter');clearTimeout(sayT);if(!im
 
 
 /* ---------- instruments ---------- */
-const INSTS=[['ep','Piano'],['synth','Synth'],['bells','Bells'],['organ','Organ'],['bass','Bass']];
+const INSTS=[['ep','Piano'],['guitar','Acoustic guitar'],['eguitar','Electric guitar'],['strings','Strings'],['violin','Violin'],['synth','Synth'],['bells','Bells'],['organ','Organ'],['bass','Bass']];
 const DPADS=[['kick','Kick','var(--coral)'],['snare','Snare','var(--yellow)'],['clap','Clap','var(--orange)'],['hat','Hi hat','var(--teal)'],['open','Open hat','var(--sky)'],['tom','Tom','var(--blue)'],['rim','Rim','var(--green)'],['snap','Snap','var(--pink)'],['bell','Cowbell','var(--purple)'],['crash','Crash','var(--red)']];
 let curInst=store.get('inst','ep'),oct=store.get('oct',4);
 const WH=[0,2,4,5,7,9,11,12,14,16],BL=[[0,1],[1,3],[3,6],[4,8],[7,13],[8,15]];
