@@ -141,13 +141,10 @@ function addStars(n, why) {
 
 /* ---------- buddies ---------- */
 const BUDDIES = {
-  chloe:  { name: "Chloe",  img: "chloe",  who: "chloe" },
-  bailey: { name: "Bailey", img: "bailey", who: null, voice: "af_sarah", pitch: 1.12 },
-  carter: { name: "Carter", img: "carter", who: "carter" },
-  albert: { name: "Albert", img: "albert", who: "albert" },
-  bebe:   { name: "BeBe",   img: "bebe",   who: null, voice: "af_bella", pitch: 1.3, full: "../assets/bebe/happy.webp", head: "../assets/bebe/happy.webp" }
+  bebe: { name: "Bebe", img: "bebe", who: null, voice: "af_bella", pitch: 1.3, full: "../assets/bebe/happy.webp", head: "../assets/bebe/happy.webp" }
 };
-const B = () => BUDDIES[S.buddy] || BUDDIES.chloe;
+S.buddy = "bebe";
+const B = () => BUDDIES.bebe;
 const me = () => esc(S.name);
 const meSay = () => S.say || S.name;
 function speak(text, onEnd) {
@@ -251,11 +248,10 @@ function renderTop() {
   const t = todayKey();
   $("#top").innerHTML = `<a class="pill" href="../" aria-label="Back to all Cool Kids apps">🏠 Apps</a>` +
     (view !== "home" ? `<button class="pill" id="bk">◀ Back</button>` : "") +
-    `<span class="sp"></span><button class="pill" id="chg" aria-label="Change buddy">🔁 ${B().name}</button>` +
+    `<span class="sp"></span>` +
     `<span class="pill starpill" aria-label="Stars today">⭐ ${S.days[t] || 0}</span>` +
     `<div class="brand">COOL KIDS UNIVERSITY</div>`;
   const bk = $("#bk"); if (bk) bk.onclick = back;
-  $("#chg").onclick = () => go("pickBuddy");
 }
 document.addEventListener("click", e => {
   const h = e.target.closest("[data-say]"); if (h) speak(h.getAttribute("data-say"));
@@ -266,7 +262,7 @@ document.addEventListener("click", e => {
 function home() {
   const hr = new Date().getHours();
   const hi = hr < 12 ? "Good morning" : hr < 18 ? "Hi" : "Good evening";
-  const line = `${hi}, {name}! I am ${B().name}. You are a great kid. Let us practice staying calm and feeling proud together.`;
+  const line = `${hi}, {name}! You are a great kid. Let us practice staying calm and feeling proud together.`;
   app.innerHTML = `<h1>Cool and Calm with Bebe</h1>${buddyBox(line)}
   <button class="big" data-go="calm">😤 I have BIG feelings. Help!</button>
   <div class="grid">
