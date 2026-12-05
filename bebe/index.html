@@ -197,6 +197,9 @@ h1{text-shadow:0 3px 0 rgba(255,255,255,.8);font-weight:900}
 @keyframes sbounce{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
 @keyframes spulse{0%,100%{box-shadow:0 8px 0 var(--ink),0 0 0 0 rgba(255,224,102,.9)}50%{box-shadow:0 8px 0 var(--ink),0 0 0 14px rgba(255,224,102,0)}}
 @media(prefers-reduced-motion:reduce){.startcard,.sarrow{animation:none}}
+
+.songbtn{display:block;width:100%;margin:18px 0 12px;padding:30px 16px;border:4px solid var(--ink);border-radius:34px;background:linear-gradient(160deg,#FFE066,#FFB020);color:var(--ink);font:900 clamp(32px,10vw,48px)/1.1 Montserrat,system-ui,sans-serif;box-shadow:0 8px 0 var(--ink);cursor:pointer;text-align:center}
+.songbtn:active{transform:translateY(4px);box-shadow:0 4px 0 var(--ink)}
 .stephd{display:flex;align-items:center;gap:10px;margin:0 0 8px}
 .stephd .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--purple);color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;border:3px solid var(--ink)}
 .stephd h2{margin:0}
@@ -491,9 +494,20 @@ let sess = 0, view = "home", hist = [];
 const app = $("#app");
 function go(v, arg, noPush) {
   if (!noPush && view !== v) hist.push(view);
-  view = v; sess++; stopVoice();
+  view = v; sess++; stopVoice(); stopSong();
   window.scrollTo(0, 0); renderTop();
   ({ home, calm, paths, play, proud, amazing, stars, grown, pickBuddy, feelings })[v](arg);
+}
+let songAudio = null;
+function stopSong() { if (songAudio) { songAudio.pause(); songAudio = null; } const b = document.getElementById("songbtn"); if (b) b.innerHTML = "🎵 Play my song!"; }
+function toggleSong() {
+  if (songAudio) { stopSong(); return; }
+  stopVoice();
+  const a = new Audio("../assets/voice/song_i_am_enough.mp3");
+  songAudio = a;
+  const b = document.getElementById("songbtn"); if (b) b.innerHTML = "⏸ Stop my song";
+  a.onended = a.onerror = () => { if (songAudio === a) stopSong(); };
+  a.play().catch(() => { if (songAudio === a) stopSong(); });
 }
 function back() { go(hist.pop() || "home", undefined, true); }
 function renderTop() {
@@ -527,6 +541,7 @@ function home() {
     <button class="tile t5" data-go="amazing"><div class="ic"><img src="../assets/bebe/amazing.webp" alt="Bebe hugging herself"></div><b>I am amazing</b><span>Strong thoughts</span></button>
     <button class="tile t4" data-go="stars"><div class="ic"><img src="../assets/bebe/excited.webp" alt="Bebe excited"></div><b>My stars</b><span>${S.total} stars. See my garden</span></button>
   </div>
+  <button class="songbtn" id="songbtn" onclick="toggleSong()">🎵 Play my song!</button>
   <button class="go alt" data-go="grown">For grown ups</button>`;
   if (!home.once) { home.once = 1; }
   if (!window.__welcomed) {
