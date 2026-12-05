@@ -1,0 +1,9 @@
+Today I page: six different cheers. They play in order after each tap. Save each as an mp3 in assets/voice.
+Until a file exists, the old today_star recording plays instead.
+
+today_star_1   I am so proud of you!
+today_star_2   Yes! Look at you go!
+today_star_3   That was a great choice. You earned a star!
+today_star_4   Way to go! You should feel proud.
+today_star_5   Wow, I love that you did that. Here is your star!
+today_star_6   You are doing such a good job. Keep going!

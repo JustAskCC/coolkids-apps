@@ -382,14 +382,15 @@ function speakTTS(text, onEnd) {
   if (onEnd) o.onEnd = onEnd;
   CKVoices.speak(String(text).replace(/\{name\}/g, meSay()), o);
 }
-function playRec(id, onEnd) {
+function playRec(id, onEnd, fallback) {
   if (!S.voice) { onEnd && onEnd(); return; }
   stopVoice();
   const a = new Audio("../assets/voice/" + id + ".mp3");
   recAudio = a;
   const fin = () => { if (recAudio === a) recAudio = null; onEnd && onEnd(); };
-  a.onended = fin; a.onerror = fin;
-  a.play().catch(fin);
+  const miss = () => { if (recAudio === a) recAudio = null; fallback ? playRec(fallback, onEnd) : (onEnd && onEnd()); };
+  a.onended = fin; a.onerror = miss;
+  a.play().catch(miss);
 }
 const fill = t => String(t).replace(/\{name\}/g, S.name);
 function buddyBox(text, small, face) {
@@ -704,7 +705,7 @@ function proud() {
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
     const id = b.dataset.w; S.wins[t] = S.wins[t] || [];
     if (S.wins[t].includes(id)) { playRec("today_again"); return; }
-    S.wins[t].push(id); save(); addStars(1, "I am proud!"); playRec("today_" + (WINS.findIndex(x => x[0] === id) + 1), () => playRec("today_star"));
+    S.wins[t].push(id); save(); addStars(1, "I am proud!"); playRec("today_" + (WINS.findIndex(x => x[0] === id) + 1), () => playRec("today_star_" + (((S.wins[t].length - 1) % 6) + 1), null, "today_star"));
     b.classList.add("good", "done"); b.innerHTML = b.innerHTML + " ✔️"; $("#cnt").textContent = S.wins[t].length + " of " + WINS.length + " done today";
   });
 }
