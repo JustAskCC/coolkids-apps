@@ -645,9 +645,12 @@ function proud() {
 /* ---------- I am amazing ---------- */
 function amazing() {
   const t = todayKey();
-  app.innerHTML = `${hero("grin", ["#FF5FA8","#FFB020"], "✨", "I am amazing", `<p style="margin:6px 0 0;font-size:16px;font-weight:800">Tap one to hear it. Say it out loud!</p>`)}
+  app.innerHTML = `${hero("grin", ["#FF5FA8","#FFB020"], "✨", "I am amazing")}
+  <div class="card"><h2>Power pose</h2><img class="mirror" src="../assets/bebe/brave.webp" alt=""><p class="lead" style="margin:0">Stand tall. Hands on your hips. Chin up. Take a big breath and say, I am brave. Hold it for ten seconds.</p></div>
+  <h2 style="text-align:center;margin:22px 0 4px">Say it out loud</h2>
+  <p class="small" style="text-align:center;margin:0 0 6px">Tap one to hear it.</p>
   ${AFF.map(l => `<button class="choice affrow" data-a data-say="${esc(l)}"><span class="e">🔊</span><span>${esc(l)}</span></button>`).join("")}
-  <div class="card" style="margin-top:22px"><h2>Power pose</h2><img class="mirror" src="../assets/bebe/brave.webp" alt=""><p class="lead" style="margin:0">Stand tall. Hands on your hips. Chin up. Take a big breath and say, I am brave. Hold it for ten seconds.</p></div>`;
+`;
   app.querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => {
     b.classList.add("good");
     if (!S.aff[t]) { S.aff[t] = 1; save(); addStars(1, "Strong words!"); }
