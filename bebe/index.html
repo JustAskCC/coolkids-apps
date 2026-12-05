@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#8B3DFF">
 <title>Cool Kids University Cool and Calm with Bebe</title>
-<link rel="icon" type="image/png" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Cool and Calm">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -168,6 +171,7 @@ h1{text-shadow:0 3px 0 rgba(255,255,255,.8);font-weight:900}
 .big.faces{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:14px 12px}
 .big.faces .row4{display:flex;gap:6px;justify-content:center;align-items:flex-end}
 .big.faces .row4 img{height:78px;width:auto;filter:drop-shadow(0 3px 0 rgba(31,36,64,.35))}
+.brand img{height:62px;width:auto;display:block;margin:2px auto 0;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
 .stephd{display:flex;align-items:center;gap:10px;margin:0 0 8px}
 .stephd .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--purple);color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;border:3px solid var(--ink)}
 .stephd h2{margin:0}
@@ -454,7 +458,7 @@ function renderTop() {
     (view !== "home" ? `<button class="pill" id="bk">◀ Back</button>` : "") +
     `<span class="sp"></span>` +
     `<span class="pill starpill" aria-label="Stars today">⭐ ${S.days[t] || 0}</span>` +
-    `<div class="brand">COOL KIDS UNIVERSITY</div>`;
+    `<div class="brand"><img src="../assets/bebe/logo.webp" alt="Cool Kids University, Cool and Calm"></div>`;
   const bk = $("#bk"); if (bk) bk.onclick = back;
 }
 document.addEventListener("click", e => {
