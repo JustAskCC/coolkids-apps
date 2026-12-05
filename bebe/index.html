@@ -43,6 +43,7 @@ h2{margin:0 0 6px;font-size:22px;font-weight:900}
 .t2{background:linear-gradient(160deg,#FFB020,#F08A00);color:#3B2A00}
 .t3{background:linear-gradient(160deg,#A56BFF,#7A2FE0)}
 .t4{background:linear-gradient(160deg,#FFD84A,#F2B400);color:#3B2A00}
+.t5{background:linear-gradient(160deg,#FF7BB8,#E0409A)}
 .big{display:block;width:100%;border-radius:28px;padding:18px;font-size:22px;font-weight:900;color:#fff;background:linear-gradient(160deg,#FF7A66,#E8452F);box-shadow:0 8px 0 #A82E1D;margin:12px 0;min-height:72px}
 .big:active{transform:translateY(4px)}
 .card{background:#fff;border-radius:26px;padding:18px;margin:14px 0;box-shadow:0 7px 0 rgba(31,36,64,.12)}
@@ -434,7 +435,7 @@ function go(v, arg, noPush) {
   if (!noPush && view !== v) hist.push(view);
   view = v; sess++; stopVoice();
   window.scrollTo(0, 0); renderTop();
-  ({ home, calm, paths, play, proud, stars, grown, pickBuddy, feelings })[v](arg);
+  ({ home, calm, paths, play, proud, amazing, stars, grown, pickBuddy, feelings })[v](arg);
 }
 function back() { go(hist.pop() || "home", undefined, true); }
 function renderTop() {
@@ -459,9 +460,10 @@ function home() {
   <button class="big" data-go="calm">😤 I have BIG feelings. Help!</button>
   <div class="grid">
     <button class="tile t2" data-go="paths"><div class="ic">🧭</div><b>What do I do?</b><span>Pick your path stories</span></button>
-    <button class="tile t3" data-go="proud"><div class="ic">💪</div><b>I am proud</b><span>Boost my confidence</span></button>
+    <button class="tile t3" data-go="proud"><div class="ic">💪</div><b>I am proud</b><span>Check off my day</span></button>
+    <button class="tile t5" data-go="amazing"><div class="ic">✨</div><b>I am amazing</b><span>Strong thoughts</span></button>
     <button class="tile t1" data-go="calm"><div class="ic">🫧</div><b>Calm corner</b><span>Breathe and reset</span></button>
-    <button class="tile t4" data-go="stars"><div class="ic">⭐</div><b>My stars</b><span>${S.total} stars. See my garden</span></button>
+    <button class="tile t4" data-go="stars" style="grid-column:1/-1;min-height:120px"><div class="ic">⭐</div><b>My stars</b><span>${S.total} stars. See my garden</span></button>
   </div>
   <div class="card"><div class="stop"><span>1 STOP</span><span>2 BREATHE</span><span>3 CHOOSE</span></div>
   <p class="small" style="text-align:center;margin:0">When I feel mad, I stop, I breathe, then I choose.</p></div>
@@ -625,26 +627,32 @@ function play(id) {
 
 /* ---------- I am proud ---------- */
 function proud() {
-  const t = todayKey(), done = S.wins[t] || [], idx = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % AFF.length;
-  const line = AFF[idx], said = (S.aff[t]);
+  const t = todayKey(), done = S.wins[t] || [];
   const intro = "Tap each thing you did today. Every one gets you a star!";
   app.innerHTML = `${hero("grin", ["#A56BFF","#FF5FA8"], "💪", "Today I...", `<p style="margin:6px 0 0;font-size:16px;font-weight:800">${esc(intro)}</p>`)}
   <p class="small" id="cnt" style="text-align:center;font-weight:800;margin:0 0 6px">${done.length} of ${WINS.length} done today</p>
-  ${WINS.map(w => `<button class="choice ${done.includes(w[0]) ? "good done" : ""}" data-w="${w[0]}"><span class="e">${w[1]}</span>${w[2]}${done.includes(w[0]) ? " ✔️" : ""}</button>`).join("")}
-  <h2 style="margin-top:26px;text-align:center">Want a boost?</h2>
-  <div class="card"><h2>Strong thought</h2>
-    <div class="aff">${esc(line)}</div>
-    <div class="pbtns"><button class="go alt" data-say="${esc(line)}">🔊 Hear it</button>
-    ${said ? `<div class="donepill" style="flex:1;align-self:center">⭐ I said it today!</div>` : `<button class="go" id="said">I said it!</button>`}</div></div>
-  <div class="card"><h2>Power pose</h2><img class="mirror" src="../assets/bebe/brave.webp" alt=""><p class="lead" style="margin:0">Stand tall. Hands on your hips. Chin up. Take a big breath and say, I am brave. Hold it for ten seconds.</p></div>`;
+  ${WINS.map(w => `<button class="choice ${done.includes(w[0]) ? "good done" : ""}" data-w="${w[0]}"><span class="e">${w[1]}</span>${w[2]}${done.includes(w[0]) ? " ✔️" : ""}</button>`).join("")}`;
   speak("Tap each thing you did today. Every one gets you a star!");
-  if ($("#said")) $("#said").onclick = () => { if (S.aff[t]) return; S.aff[t] = 1; save(); addStars(1, "Strong words!"); proud(); };
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
     const id = b.dataset.w; S.wins[t] = S.wins[t] || [];
     if (S.wins[t].includes(id)) { speak("You already got a star for that today. Great job!"); return; }
     S.wins[t].push(id); save(); addStars(1, "I am proud!"); speak("I am proud of you, {name}!");
     b.classList.add("good", "done"); b.innerHTML = b.innerHTML + " ✔️"; $("#cnt").textContent = S.wins[t].length + " of " + WINS.length + " done today";
   });
+}
+
+/* ---------- I am amazing ---------- */
+function amazing() {
+  const t = todayKey(), idx = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % AFF.length;
+  const line = AFF[idx], said = S.aff[t];
+  app.innerHTML = `${hero("grin", ["#FF5FA8","#FFB020"], "✨", "I am amazing")}
+  <div class="card"><h2>My strong thought</h2>
+    <div class="aff">${esc(line)}</div>
+    <div class="pbtns"><button class="go alt" data-say="${esc(line)}">🔊 Hear it</button>
+    ${said ? `<div class="donepill" style="flex:1;align-self:center">⭐ I said it today!</div>` : `<button class="go" id="said">I said it!</button>`}</div></div>
+  <div class="card"><h2>Power pose</h2><img class="mirror" src="../assets/bebe/brave.webp" alt=""><p class="lead" style="margin:0">Stand tall. Hands on your hips. Chin up. Take a big breath and say, I am brave. Hold it for ten seconds.</p></div>`;
+  speak(line);
+  if ($("#said")) $("#said").onclick = () => { if (S.aff[t]) return; S.aff[t] = 1; save(); addStars(1, "Strong words!"); amazing(); };
 }
 
 /* ---------- my stars ---------- */
