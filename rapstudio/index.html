@@ -393,7 +393,7 @@ $('#speed').oninput=e=>{const r=+e.target.value/100;inst.playbackRate=r;$('#spee
 
 /* ---------- recording layers ---------- */
 let over='beat',layers=[],selL=null,rec=null,recInfo=null,recTick=null,sess=null,startedBacking=null,instBuf=null;
-const OVERS=[['beat','My beat'],['inst','Instrumental'],['none','No beat']];
+const OVERS=[['beat','My beat'],['inst','Instrumental'],['both','My beat + Instrumental'],['none','No beat']];
 const LNAMES=['Verse','Double','Adlibs','Hook'];
 const LCOL=['var(--coral)','var(--yellow)','var(--teal)','var(--purple)','var(--orange)','var(--sky)','var(--green)','var(--pink)'];
 function renderOver(){$('#over').innerHTML='<span class="knob">Rap over</span>'+OVERS.map(([k,n])=>'<button class="chip" type="button" data-o="'+k+'" aria-pressed="'+(over===k)+'">'+n+'</button>').join('')}
@@ -403,8 +403,8 @@ const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 
 /* everything that plays together goes through one session gain, so Stop can cut it all */
 function newSession(){stopSession();sess=ctx.createGain();sess.connect(master);return sess}
-function stopSession(){if(sess){try{sess.disconnect()}catch(e){}sess=null}if(startedBacking==='beat')stopBeat();if(startedBacking==='inst')inst.pause();startedBacking=null;$('#songPlay').textContent='Play my song';$('#layerPlay').textContent='Play this layer'}
-function startBacking(t0){startedBacking=null;if(over==='beat'){startBeat(t0);startedBacking='beat'}else if(over==='inst'&&inst.src){inst.currentTime=0;setTimeout(()=>inst.play().catch(()=>{}),Math.max(0,(t0-ctx.currentTime)*1000));startedBacking='inst'}}
+function stopSession(){if(sess){try{sess.disconnect()}catch(e){}sess=null}if(startedBacking==='beat'||startedBacking==='both')stopBeat();if(startedBacking==='inst'||startedBacking==='both')inst.pause();startedBacking=null;$('#songPlay').textContent='Play my song';$('#layerPlay').textContent='Play this layer'}
+function startBacking(t0){startedBacking=null;if(over==='both'){startBeat(t0);startedBacking='beat';if(inst.src){inst.currentTime=0;setTimeout(()=>inst.play().catch(()=>{}),Math.max(0,(t0-ctx.currentTime)*1000));startedBacking='both'}}else if(over==='beat'){startBeat(t0);startedBacking='beat'}else if(over==='inst'&&inst.src){inst.currentTime=0;setTimeout(()=>inst.play().catch(()=>{}),Math.max(0,(t0-ctx.currentTime)*1000));startedBacking='inst'}}
 
 /* pitch change that keeps the timing, so deep and high voices stay on beat */
 function pitchShift(buf,r){if(r===1)return buf;const N=buf.length,ch=buf.numberOfChannels,out=ctx.createBuffer(ch,N,buf.sampleRate),G=2048,H=512,w=new Float32Array(G);for(let i=0;i<G;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/G);
@@ -509,8 +509,8 @@ $('#exportBtn').onclick=async()=>{
     const comp=oc.createDynamicsCompressor();comp.connect(oc.destination);const bus=oc.createGain();bus.connect(comp);
     list.forEach(L=>scheduleLayer(oc,L,0,bus));
     let note='';
-    if(over==='beat'){const bb=oc.createGain();bb.gain.value=S.vol/100*.9;bb.connect(bus);renderBeatInto(oc,bb,dur)}
-    else if(over==='inst'){if(instBuf&&inst.playbackRate===1){const s=oc.createBufferSource();s.buffer=instBuf;s.loop=true;s.connect(bus);s.start(0)}else note=' The instrumental is only added at normal speed.'}
+    if(over==='beat'||over==='both'){const bb=oc.createGain();bb.gain.value=S.vol/100*.9;bb.connect(bus);renderBeatInto(oc,bb,dur)}
+    if(over==='inst'||over==='both'){if(instBuf&&inst.playbackRate===1){const s=oc.createBufferSource();s.buffer=instBuf;s.loop=true;s.connect(bus);s.start(0)}else note=' The instrumental is only added at normal speed.'}
     const out=await oc.startRendering();const url=URL.createObjectURL(toWav(out));
     const a=document.createElement('a');a.href=url;a.download=(($('#songTitle').value||'my song').replace(/[^\w ]/g,'')||'my song')+'.wav';document.body.appendChild(a);a.click();a.remove();
     showMsg('#fxMsg','Song file saved with all your layers.'+note+' If nothing downloaded, open the studio on the Cool Kids site and try again.')
