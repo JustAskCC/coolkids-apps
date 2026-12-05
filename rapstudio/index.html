@@ -68,6 +68,12 @@ h3.step b{width:32px;height:32px;border-radius:50%;background:var(--yellow);colo
 .wk.hit{background:var(--yellow)}
 .bk{position:absolute;top:0;width:6.4%;height:62%;background:#111;border-radius:0 0 7px 7px;z-index:2;border:1px solid #000}
 .bk.hit{background:var(--coral)}
+.deck{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.platter{width:150px;height:150px;border-radius:50%;flex:none;position:relative;touch-action:none;cursor:grab;background:radial-gradient(circle,#111 0 34%,#222 35% 36%,#111 37% 44%,#2a2a2a 45% 46%,#111 47% 56%,#262626 57% 58%,#111 59% 100%);border:4px solid #444;box-shadow:0 6px 0 #0006}
+.platter:active{cursor:grabbing}
+.platter .lab{position:absolute;inset:34%;border-radius:50%;background:var(--coral);color:#111;font-weight:900;font-size:13px;display:grid;place-items:center}
+.platter .lab:after{content:"";position:absolute;top:8%;width:8px;height:8px;border-radius:50%;background:#111}
+.deckctl{flex:1;min-width:200px}
 .sw{font-weight:800;font-size:16px;margin:12px 0}.sw input{width:22px;height:22px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 .chip{border:2px solid var(--line);background:rgba(255,255,255,.05);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700;font-size:14px;color:#fff}
@@ -178,6 +184,20 @@ footer{padding:0 max(4vw,14px) 30px;color:var(--soft);font-size:13px}
     <audio id="inst" loop></audio>
     <label class="knob" for="speed">Speed <input type="range" id="speed" min="50" max="150" value="100"><b id="speedv">1.0x</b></label>
     <p class="hint" style="margin:6px 0 0">Press <b>Play beat</b> at the top to hear it. Then play the instruments below along with it.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Turntable and reverb</h3>
+    <div class="deck">
+      <div class="platter" id="platter" aria-label="Turntable. Drag to scratch."><div class="lab">CKU</div></div>
+      <div class="deckctl">
+        <p class="hint" style="margin:0 0 8px">Drag the record back and forth to scratch your beat.</p>
+        <div class="bar"><button class="btn hot" id="autoScr" type="button">Scratch</button><button class="btn" id="vStop" type="button">Vinyl stop</button><button class="btn" id="vGo" type="button">Spin up</button></div>
+        <label class="knob sw"><input type="checkbox" id="vinylPitch"> Pitch changes with speed, like a real record</label>
+      </div>
+    </div>
+    <h3 style="margin-top:14px">Reverb on my beat</h3>
+    <div class="bar" id="revSel"></div>
   </div>
 
   <h3 class="step"><b>2</b>Play instruments on top</h3>
@@ -401,7 +421,7 @@ $('#grid').addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)
 function syncKnobs(){$('#bpm').value=S.bpm;$('#bpmv').textContent=S.bpm+' BPM';$('#swing').value=S.swing;$('#vibe').value=S.vibe;$('#kit').value=S.kit;$('#keysnd').value=S.keysnd;$('#vol').value=S.vol}
 $('#presets').innerHTML=PRESETS.map((p,i)=>'<button class="chip" type="button" data-p="'+i+'">'+p.name+'</button>').join('');
 $('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRESETS[+b.dataset.p];Object.assign(S,{bpm:p.bpm,swing:p.swing,vibe:p.vibe,kit:p.kit,keysnd:p.keysnd,pat:toPat(p.p)});setKitLP();renderInst();syncKnobs();renderGrid();save()});
-$('#play').onclick=()=>{audio();if(playing||!inst.paused){stopBeat();inst.pause();startedBacking=null;playUI();return}computeOver();if(over==='none'){showMsg('#instMsg','Turn on your uploaded beat or your instruments first.');return}startBacking(ctx.currentTime+.06);playUI()};
+$('#play').onclick=()=>{audio();instGraph();if(playing||!inst.paused){stopBeat();inst.pause();startedBacking=null;playUI();return}computeOver();if(over==='none'){showMsg('#instMsg','Turn on your uploaded beat or your instruments first.');return}startBacking(ctx.currentTime+.06);playUI()};
 $('#bpm').oninput=e=>{S.bpm=+e.target.value;$('#bpmv').textContent=S.bpm+' BPM';save()};
 $('#swing').oninput=e=>{S.swing=+e.target.value;save()};
 $('#vibe').onchange=e=>{S.vibe=e.target.value;save()};
@@ -420,7 +440,7 @@ const inst=$('#inst');let instUrl=null;
 $('#instBtn').onclick=()=>{$('#instFile').value='';$('#instFile').click()};
 let beatFiles=[],beatSel=-1;
 function renderBeatList(){$('#beatList').innerHTML=beatFiles.map((f,i)=>'<button class="chip" type="button" data-bf="'+i+'" aria-pressed="'+(i===beatSel)+'">'+esc(f.name.replace(/\.[^.]+$/,'').slice(0,26))+'</button>').join('')}
-function loadBeat(i){const f=beatFiles[i];if(!f)return;const wasOn=!inst.paused;beatSel=i;renderBeatList();if(instUrl)URL.revokeObjectURL(instUrl);instUrl=URL.createObjectURL(f);inst.src=instUrl;inst.load();inst.playbackRate=+$('#speed').value/100;instBuf=null;showMsg('#instMsg','Loading '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'...');inst.onerror=()=>showMsg('#instMsg','That file could not be played. Try an mp3, m4a or wav file saved on this device.');inst.onloadedmetadata=()=>{$('#useInst').checked=true;computeOver();showMsg('#instMsg','Beat loaded: '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'. Press Play beat at the top.');if(wasOn)inst.play().catch(()=>{})};decode(f).then(b=>instBuf=b).catch(()=>{})}
+function loadBeat(i){const f=beatFiles[i];if(!f)return;instGraph();instRev=null;const wasOn=!inst.paused;beatSel=i;renderBeatList();if(instUrl)URL.revokeObjectURL(instUrl);instUrl=URL.createObjectURL(f);inst.src=instUrl;inst.load();inst.playbackRate=+$('#speed').value/100;instBuf=null;showMsg('#instMsg','Loading '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'...');inst.onerror=()=>showMsg('#instMsg','That file could not be played. Try an mp3, m4a or wav file saved on this device.');inst.onloadedmetadata=()=>{$('#useInst').checked=true;computeOver();showMsg('#instMsg','Beat loaded: '+f.name.replace(/\.[^.]+$/,'').slice(0,30)+'. Press Play beat at the top.');if(wasOn)inst.play().catch(()=>{})};decode(f).then(b=>instBuf=b).catch(()=>{})}
 $('#instFile').onchange=e=>{const fs=[...e.target.files];if(!fs.length)return;const first=beatFiles.length;beatFiles.push(...fs);renderBeatList();loadBeat(first)};
 $('#beatList').addEventListener('click',e=>{const b=e.target.closest('[data-bf]');if(b)loadBeat(+b.dataset.bf)});
 $('#speed').oninput=e=>{const r=+e.target.value/100;inst.playbackRate=r;$('#speedv').textContent=r.toFixed(2).replace(/0$/,'')+'x'};
@@ -440,7 +460,7 @@ const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 /* everything that plays together goes through one session gain, so Stop can cut it all */
 function newSession(){stopSession();sess=ctx.createGain();sess.connect(master);return sess}
 function stopSession(){if(sess){try{sess.disconnect()}catch(e){}sess=null}if(startedBacking==='beat'||startedBacking==='both')stopBeat();if(startedBacking==='inst'||startedBacking==='both')inst.pause();startedBacking=null;$('#songPlay').textContent='Play my song';$('#layerPlay').textContent='Play this layer'}
-function startBacking(t0){computeOver();startedBacking=null;if(over==='both'){startBeat(t0);startedBacking='beat';if(inst.src){inst.currentTime=0;setTimeout(()=>inst.play().catch(()=>{}),Math.max(0,(t0-ctx.currentTime)*1000));startedBacking='both'}}else if(over==='beat'){startBeat(t0);startedBacking='beat'}else if(over==='inst'&&inst.src){inst.currentTime=0;setTimeout(()=>inst.play().catch(()=>{}),Math.max(0,(t0-ctx.currentTime)*1000));startedBacking='inst'}}
+function startBacking(t0){computeOver();if(over==='inst'||over==='both')instGraph();startedBacking=null;if(over==='both'){startBeat(t0);startedBacking='beat';if(inst.src){inst.currentTime=0;setTimeout(()=>inst.play().catch(()=>{}),Math.max(0,(t0-ctx.currentTime)*1000));startedBacking='both'}}else if(over==='beat'){startBeat(t0);startedBacking='beat'}else if(over==='inst'&&inst.src){inst.currentTime=0;setTimeout(()=>inst.play().catch(()=>{}),Math.max(0,(t0-ctx.currentTime)*1000));startedBacking='inst'}}
 
 /* pitch change that keeps the timing, so deep and high voices stay on beat */
 function pitchShift(buf,r){if(r===1)return buf;const N=buf.length,ch=buf.numberOfChannels,out=ctx.createBuffer(ch,N,buf.sampleRate),G=2048,H=512,w=new Float32Array(G);for(let i=0;i<G;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/G);
@@ -547,7 +567,7 @@ $('#exportBtn').onclick=async()=>{
     list.forEach(L=>scheduleLayer(oc,L,0,bus));
     let note='';
     if(over==='beat'||over==='both'){const bb=oc.createGain();bb.gain.value=S.vol/100*.9;bb.connect(bus);renderBeatInto(oc,bb,dur)}
-    if(over==='inst'||over==='both'){if(instBuf&&inst.playbackRate===1){const s=oc.createBufferSource();s.buffer=instBuf;s.loop=true;s.connect(bus);s.start(0)}else note=' The instrumental is only added at normal speed.'}
+    if(over==='inst'||over==='both'){if(instBuf&&inst.playbackRate===1){const s=oc.createBufferSource();s.buffer=instBuf;s.loop=true;const rv=REV.find(x=>x[0]===revK);if(rv[2]){const cv=oc.createConvolver();cv.buffer=impulse(oc,rv[2]);const wg=oc.createGain(),dg=oc.createGain();wg.gain.value=rv[3];dg.gain.value=1-rv[3]*.35;s.connect(dg);dg.connect(bus);s.connect(cv);cv.connect(wg);wg.connect(bus)}else s.connect(bus);s.start(0)}else note=' The instrumental is only added at normal speed.'}
     const out=await oc.startRendering();const url=URL.createObjectURL(toWav(out));
     const a=document.createElement('a');a.href=url;a.download=(($('#songTitle').value||'my song').replace(/[^\w ]/g,'')||'my song')+'.wav';document.body.appendChild(a);a.click();a.remove();
     showMsg('#fxMsg','Song file saved with all your layers.'+note+' If nothing downloaded, open the studio on the Cool Kids site and try again.')
@@ -609,6 +629,33 @@ const TABSAY={beats:['headphones','Load a beat, play the instruments, then hit r
 let sayT;
 function carter(pose,text,hold){const img=$('#carter');clearTimeout(sayT);if(!img.src.endsWith('carter-'+pose+'.webp')){img.classList.add('swap');setTimeout(()=>{img.src='images/carter-'+pose+'.webp';img.classList.remove('swap')},180)}$('#say').textContent=text;if(hold)sayT=setTimeout(()=>{const t=TABSAY[S.tab];carter(t[0],t[1])},hold)}
 
+
+
+/* ---------- turntable and reverb on the uploaded beat ---------- */
+let instSrc=null,instOut=null,dryG=null,wetG=null,conv=null,instRev=null,revK='off',ang=0,lastF=0;
+const REV=[['off','Off',0,0],['room','Room',.8,.25],['big','Big room',1.8,.35],['hall','Hall',3,.45],['cave','Cave',5,.6]];
+function instGraph(){audio();if(instSrc)return;try{instSrc=ctx.createMediaElementSource(inst)}catch(e){return}instOut=ctx.createGain();dryG=ctx.createGain();wetG=ctx.createGain();conv=ctx.createConvolver();instSrc.connect(dryG);dryG.connect(instOut);instSrc.connect(conv);conv.connect(wetG);wetG.connect(instOut);instOut.connect(master);setReverb()}
+function setReverb(){const r=REV.find(x=>x[0]===revK);if(!conv)return;if(r[2]){conv.buffer=impulse(ctx,r[2])}wetG.gain.value=r[3];dryG.gain.value=r[3]?1-r[3]*.35:1}
+function renderRev(){$('#revSel').innerHTML=REV.map(([k,n])=>'<button class="chip" type="button" data-r="'+k+'" aria-pressed="'+(revK===k)+'">'+n+'</button>').join('')}
+$('#revSel').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;revK=b.dataset.r;store.set('rev',revK);instGraph();setReverb();renderRev()});
+revK=store.get('rev','off');
+const setPitchMode=()=>{const keep=!$('#vinylPitch').checked;['preservesPitch','mozPreservesPitch','webkitPreservesPitch'].forEach(k=>{try{inst[k]=keep}catch(e){}})};
+$('#vinylPitch').onchange=setPitchMode;
+function revBuffer(){if(!instBuf)return null;if(!instRev){const b=ctx.createBuffer(instBuf.numberOfChannels,instBuf.length,instBuf.sampleRate);for(let c=0;c<b.numberOfChannels;c++){const a=instBuf.getChannelData(c),d=b.getChannelData(c);for(let i=0,n=a.length;i<n;i++)d[i]=a[n-1-i]}instRev=b}return instRev}
+function grain(pos,v){const D=instBuf.duration,a=Math.abs(v);if(a<.04)return;const fw=v>0,buf=fw?instBuf:revBuffer(),off=fw?pos:D-pos,dur=.06,t=ctx.currentTime;if(off<0||off>=D-.02)return;const s=ctx.createBufferSource();s.buffer=buf;s.playbackRate.value=a;const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(1,t+.008);g.gain.setValueAtTime(1,t+dur-.012);g.gain.linearRampToValueAtTime(.0001,t+dur);s.connect(g);g.connect(instOut||master);s.start(t,off,dur*a+.02);s.stop(t+dur+.02)}
+let scr=null;
+function scrStart(){if(!inst.src||!instBuf){showMsg('#instMsg','Choose a beat file first, then you can scratch it.');return false}instGraph();scr={wasOn:!inst.paused,pos:inst.currentTime,v:0,last:performance.now()};inst.pause();scr.timer=setInterval(()=>{const now=performance.now();if(!scr.auto&&now-scr.last>90)scr.v*=.5;const D=instBuf.duration;scr.pos=Math.max(0,Math.min(D-.05,scr.pos+scr.v*.04));grain(scr.pos,scr.v)},40);return true}
+function scrEnd(){if(!scr)return;clearInterval(scr.timer);const was=scr.wasOn,pos=scr.pos;scr=null;try{inst.currentTime=pos}catch(e){}if(was)inst.play().catch(()=>{});playUI()}
+(()=>{const P=$('#platter');let prev=null,pt=0;
+P.addEventListener('pointerdown',e=>{if(!scrStart())return;e.preventDefault();P.setPointerCapture(e.pointerId);const r=P.getBoundingClientRect();prev=Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2));pt=performance.now()});
+P.addEventListener('pointermove',e=>{if(!scr||scr.auto||prev==null)return;const r=P.getBoundingClientRect();const a=Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2));let d=a-prev;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;prev=a;const now=performance.now(),dt=Math.max(8,now-pt)/1000;pt=now;ang+=d*180/Math.PI;const target=(d*1.8/(2*Math.PI))/dt;scr.v=scr.v*.4+target*.6;scr.last=now});
+['pointerup','pointercancel'].forEach(ev=>P.addEventListener(ev,()=>{prev=null;scrEnd()}))})();
+$('#autoScr').onclick=()=>{if(scr)return;if(!scrStart())return;scr.auto=true;const seq=[[2.6,.16],[-2.6,.16],[2.6,.16],[-2.6,.16],[3.4,.1],[-3.4,.1],[3.4,.1],[-3.4,.1],[0,.12],[1.6,.3],[-1.6,.3]];let i=0;const step=()=>{if(!scr)return;if(i>=seq.length){scrEnd();return}scr.v=seq[i][0];const d=seq[i][1]*1000;i++;setTimeout(step,d)};step()};
+let vst=null;
+$('#vStop').onclick=()=>{if(inst.paused||vst)return;['preservesPitch','mozPreservesPitch','webkitPreservesPitch'].forEach(k=>{try{inst[k]=false}catch(e){}});vst=setInterval(()=>{inst.playbackRate=Math.max(.06,inst.playbackRate*.88);if(inst.playbackRate<=.1){clearInterval(vst);vst=null;inst.pause();inst.playbackRate=+$('#speed').value/100;setPitchMode();playUI()}},60)};
+$('#vGo').onclick=()=>{if(!inst.src||!inst.paused)return;instGraph();const target=+$('#speed').value/100;['preservesPitch','mozPreservesPitch','webkitPreservesPitch'].forEach(k=>{try{inst[k]=false}catch(e){}});inst.playbackRate=.1;inst.play().catch(()=>{});const t=setInterval(()=>{inst.playbackRate=Math.min(target,inst.playbackRate*1.18);if(inst.playbackRate>=target){clearInterval(t);inst.playbackRate=target;setPitchMode()}},60)};
+function spinLoop(t){const dt=Math.min(.05,(t-lastF)/1000||0);lastF=t;if(!scr&&!inst.paused)ang+=inst.playbackRate*200*dt;$('#platter').style.transform='rotate('+ang+'deg)';requestAnimationFrame(spinLoop)}
+requestAnimationFrame(spinLoop);renderRev();
 
 /* ---------- instruments ---------- */
 const INSTS=[['ep','Piano'],['guitar','Acoustic guitar'],['eguitar','Electric guitar'],['strings','Strings'],['violin','Violin'],['synth','Synth'],['bells','Bells'],['organ','Organ'],['bass','Bass']];
