@@ -181,7 +181,7 @@ footer{padding:0 max(4vw,14px) 30px;color:var(--soft);font-size:13px}
     <div class="card">
       <h3>Rap over an instrumental</h3>
       <p>Load a beat you downloaded. Slow it down to practice your flow and the pitch stays the same.</p>
-      <button type="button" class="filebtn" id="instBtn">Choose a beat file</button><input type="file" id="instFile" accept="audio/*,.mp3,.m4a,.wav,.aac,.mp4,.caf" class="filehid"><div class="msg" id="instMsg" hidden></div>
+      <button type="button" class="filebtn" id="instBtn">Choose a beat file</button><input type="file" id="instFile" class="filehid"><div class="msg" id="instMsg" hidden></div>
       <audio id="inst" controls loop></audio>
       <label class="knob" for="speed">Speed <input type="range" id="speed" min="50" max="150" value="100"><b id="speedv">1.0x</b></label>
     </div>
@@ -203,11 +203,11 @@ footer{padding:0 max(4vw,14px) 30px;color:var(--soft);font-size:13px}
     <div class="pads" id="pads"></div>
     <h3 style="margin-top:16px">My adlibs</h3>
     <p>Fill these pads with your own sounds. Hit Record and say something short like "Yeah!" or "Let's go!", or hit Upload to use a sound or beat you saved on this device.</p>
-    <input type="file" id="padFile" accept="audio/*" hidden>
+    <input type="file" id="padFile" hidden>
     <div class="pads" id="mypads"></div>
   </div>
   <div class="cards">
-    <div class="card"><h3>My layers</h3><div id="layers"></div><label class="upload knob">Add a voice memo as a layer <input type="file" id="memo" accept="audio/*"></label></div>
+    <div class="card"><h3>My layers</h3><div id="layers"></div><label class="upload knob">Add a voice memo as a layer <input type="file" id="memo"></label></div>
     <div class="card"><h3 id="fxTitle">Layer effects</h3><p id="fxHint"></p><div class="bar" id="voices"></div><div class="bar" id="fx"></div><button class="btn" id="layerPlay" type="button">Play this layer</button></div>
   </div>
   <div class="card song">
