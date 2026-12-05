@@ -1,0 +1,7 @@
+Feelings page recordings still needed. Save each as an mp3 with this exact name in assets/voice.
+
+mood_nervous        I feel nervous. Nervous feels like butterflies in my tummy. It happens before something new or hard. You can do hard things. Breathe in, breathe out, and try.
+mood_sad            I feel sad. My heart feels heavy and my eyes may feel wet. It is okay to cry. Ask for a hug, or tell someone how you feel.
+mood_disappointed   I feel disappointed. I wanted something to go a different way. That is hard. Take a breath. You can feel sad and still try again.
+mood_embarrassed    I feel embarrassed. My cheeks feel hot and I want to hide. Everybody makes mistakes. Mistakes help your brain grow.
+mood_mixed          I feel mixed up. I have more than one feeling at the same time, and that is normal. Name each feeling, one at a time.
