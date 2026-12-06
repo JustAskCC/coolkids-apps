@@ -22,7 +22,7 @@ button{cursor:pointer}
 .pill{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--navy);border:0;border-radius:999px;padding:8px 11px;font:800 12px Montserrat,system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 0 rgba(20,40,75,.18)}
 .top .sp{flex:1}
 .logo{height:38px;display:flex;align-items:center}
-.logo img{height:38px;width:auto}
+.logo img{height:48px;width:48px;border-radius:50%;object-fit:cover}
 .wordmark{font-weight:900;font-size:20px;color:var(--navy);letter-spacing:-.01em}
 .wordmark b{color:var(--gold);background:var(--navy);border-radius:8px;padding:2px 7px;margin-left:4px;font-size:15px}
 .wrap{max-width:820px;margin:0 auto;padding:0 14px 40px}
@@ -333,6 +333,9 @@ function home(){
     var c=el('<button class="lcard '+L.cls+'"><span class="tag">'+L.level+' &middot; '+L.grades+'</span><h2>'+esc(L.title)+'</h2><p>'+esc(L.blurb)+'</p><p>About '+L.mins+' minutes</p><span class="go">'+label+(st.done?' &#10003;':'')+'</span></button>');
     c.onclick=function(){intro(L)};cards.appendChild(c);
   });
+  var lab=el('<a class="lcard lab" href="lab/" style="text-decoration:none;background:linear-gradient(160deg,#0B2A4D,#071C35)"><span class="tag">Ages 12 to 17 &middot; Grades 6 to 12</span><h2>Chief\'s Money Lab</h2><p>Ten lessons, a money lab with sliders, challenge questions and a printable certificate.</p><span class="go">Open the lab</span></a>');
+  lab.style.gridColumn='1 / -1';lab.style.minHeight='0';
+  cards.appendChild(lab);
   app.appendChild(cards);
   app.appendChild(el('<p class="note">Voiceovers from Chief are coming soon. For now, read along.</p>'));
   window.scrollTo(0,0);

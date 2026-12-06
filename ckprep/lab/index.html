@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071C35">
+<title>CK Prep: Chief's Money Lab</title>
+<link rel="icon" type="image/png" href="../../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#071C35;--ink:#10243D;--gold:#F5B82E;--dgold:#A57500;--bg:#F5F3EE;--soft:#4B5675;--ok:#1B9E5A;--bad:#D6453D}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Montserrat,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,select,input,textarea{font:inherit}
+:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.top{display:flex;gap:8px;padding:10px 14px;max-width:900px;margin:0 auto;flex-wrap:wrap}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;background:#fff;color:var(--navy);border-radius:999px;padding:8px 12px;font-weight:800;font-size:12px;text-decoration:none;box-shadow:0 2px 0 rgba(7,28,53,.18)}
+header{background:var(--navy);color:#fff;padding:18px 16px}
+.hd{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.hd img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#fff}
+.hd small{color:var(--gold);font-weight:800;letter-spacing:.06em}
+.hd h1{margin:2px 0;font-size:clamp(24px,6vw,36px);font-weight:900;line-height:1.1}
+.hd p{margin:0;font-size:14px;opacity:.9}
+main{max-width:900px;margin:0 auto;padding:12px 14px 50px}
+section{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 3px 0 rgba(7,28,53,.1)}
+h2,h3{font-weight:900;color:var(--navy)}h2{margin:4px 0 8px;font-size:24px}h3{margin:16px 0 4px;font-size:17px;color:var(--dgold)}
+.lvl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.lv{border:3px solid #E3DFD2;background:#fff;border-radius:14px;padding:10px;font-weight:800;text-align:left;font-size:14px;cursor:pointer}
+.lv small{display:block;color:var(--soft);font-weight:600}
+.lv.on{border-color:var(--navy);background:var(--navy);color:#fff}.lv.on small{color:var(--gold)}
+progress{width:100%;height:12px;accent-color:var(--dgold)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.nav button{width:42px;height:42px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-weight:800;cursor:pointer}
+.nav button.cur{outline:3px solid var(--gold)}
+.nav button.done{background:var(--ok)}
+.mentor{display:flex;gap:14px;align-items:flex-start}
+.mentor img{width:110px;max-width:32%;border-radius:14px;background:#fff}
+.mentor img.pose{max-height:230px;width:auto;object-fit:contain}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;margin:4px 6px 4px 0;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.btn:disabled{opacity:.4;box-shadow:none}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.good{background:var(--ok)}.btn.wrong{background:var(--bad)}
+.fb{font-weight:800;margin-top:6px;min-height:24px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{border:3px solid #E3DFD2;background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+label{display:block;margin:12px 0;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--dgold)}
+input[type=text]{width:100%;border:3px solid #E3DFD2;border-radius:12px;padding:10px}
+.result{background:var(--navy);color:#fff;padding:16px;border-radius:14px;margin-top:10px}
+.result strong{font-size:1.9em;color:var(--gold);display:block}
+.result p{margin:6px 0 0;font-size:14px}
+svg{width:100%;height:180px;background:#fff;border-radius:12px;margin-top:8px}
+.cert{border:4px double var(--dgold);border-radius:14px;padding:16px;margin-top:10px;text-align:center;display:none}
+.cert img{width:90px;border-radius:50%}
+.small{font-size:13px;color:var(--soft)}
+@media print{.top,header,nav,.nav,#lesson,#lab,#lvlbox,.noprint{display:none!important}section{box-shadow:none}.cert{display:block!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="pill" href="../">&larr; CK Prep</a><a class="pill" href="../../">&#8962; All apps</a></div>
+<header><div class="hd"><img src="../../assets/logos/ckprep.webp" alt="CK Prep crest"><div><small>CKU x CLL DIVISION</small><h1>Chief's Money Lab</h1><p>Financial literacy for ages 12 to 17</p></div></div></header>
+<main>
+<section id="lvlbox"><div class="lvl"><button class="lv on" id="l0"><b>Money Foundations</b><small>Grades 6 to 8</small></button><button class="lv" id="l1"><b>Building Wealth</b><small>Grades 9 to 12</small></button></div>
+<progress id="progress" max="10" value="0"></progress><div class="small" id="status"></div><div class="nav" id="nav"></div></section>
+<section id="lesson"></section>
+<section id="lab"><h2>Interactive money lab</h2>
+<div class="tabs" id="tabs"><button data-m="jordan">Jordan challenge</button><button data-m="growth">Growth</button><button data-m="debt">Debt</button><button data-m="penny">Penny challenge</button></div>
+<div id="controls"></div><div id="output" aria-live="polite"></div></section>
+<section id="certificate"><h2>Course completion</h2><p id="certstatus"></p>
+<label class="noprint">Optional certificate name (not stored)<input type="text" id="student" maxlength="80"></label>
+<button class="btn gold noprint" id="print" disabled>Print certificate</button>
+<div class="cert" id="certbox"><img src="../../assets/logos/ckprep.webp" alt=""><h2>Certificate of Completion</h2><p id="certname" style="font-size:22px;font-weight:900"></p><p>has completed Chief's Money Lab</p><p>CK Prep, CKU x CLL Division</p><p id="certdate"></p></div></section>
+<section><h3>Learning notes</h3><p class="small">Original CK Prep teaching content. Educational simulations only. Investment returns fluctuate and losses are possible. No real money or accounts are required.</p></section>
+</main>
+<script>
+var lessons=[["Money foundations", "Money is a tool. Needs are essentials, wants are things you enjoy, and a budget is a plan for your money.", "Imagine earning $200 at a summer job. Set aside $60 for transportation, $40 for family needs and $100 for your own goals.", "Income minus expenses equals money remaining. $200 minus $60 minus $40 equals $100.", "What remains?", ["60", "100", "140"], 1, "A budget can include family responsibilities and enjoyment.", "Gross pay is before deductions; net pay is what you receive. Budget using net pay."], ["The $200 Jordan decision", "Opportunity cost is the value of the next best alternative you give up.", "You can buy $200 Jordans, keep the money, or split it between a purchase and a future goal. Sneakers can have cultural and personal value; resale is uncertain.", "At a hypothetical 7% annual return, $200 × 1.07² = $228.98 after two years.", "What is the opportunity cost of spending all $200?", ["The alternative use of the money", "A guaranteed profit", "The sales tax only"], 0, "Try the Jordan challenge below.", "Compare equal starting budgets and identical future contributions. Consider resale value separately."], ["Compound interest", "Principal is the starting amount. Interest is money earned on savings or charged on borrowing. Compound interest includes interest on earlier interest.", "Chief deposits $200 in an example account earning 5% annually.", "Year 1: $200 × 1.05 = $210. Year 2: $210 × 1.05 = $220.50. Simple interest would give $220.", "What is the second year interest?", ["$10", "$10.50", "$20.50"], 1, "Try changing the rate and time in the growth lab.", "A = P (1 + r ÷ n) raised to the power of n × t, where r is the nominal annual rate as a decimal, n is periods per year, t is years."], ["The penny challenge", "Exponential growth means a quantity grows by a constant factor each period.", "Imagine a penny on day 1 that doubles every day. This is a math game, not a realistic investment.", "Day 1: $0.01. Day 2: $0.02. Day 3: $0.04. Day 30: $5,368,709.12.", "How much on day 4?", ["$0.06", "$0.08", "$0.16"], 1, "Try the doubling lab.", "Day d has value 0.01 times 2 to the power of (d minus 1). Compare exponential growth with adding a penny daily."], ["Saving with purpose", "Savings are money set aside for future needs. An emergency fund is money reserved for unexpected expenses.", "Save $15 a week toward a laptop, a car or training equipment.", "52 × $15 = $780 before interest.", "How much after 10 weeks?", ["$150", "$105", "$250"], 0, "A small amount is a valid start.", "Eligible bank deposits are FDIC insured within applicable limits; investments are not. APY includes compounding."], ["From consumer to owner", "A stock is a share of a company. A bond is a loan to an issuer. A fund pools investments. A CD is a bank deposit with a specified term.", "Think about the businesses behind sneakers, music and gaming. Buying a product and owning shares are different.", "A $100 investment that loses 20% becomes $80; a subsequent 20% gain brings it to $96.", "Can a stock lose value?", ["No", "Yes", "Only if you sell it"], 1, "Ownership can bring opportunity and risk.", "Diversification spreads risk but cannot eliminate it. Minors generally need an eligible adult to help open investment accounts."], ["Time and wealth", "Time allows reinvested earnings to potentially generate more earnings.", "Compare saving from your first summer job with waiting ten years.", "At 7% effective annual growth, $200 alone becomes about $1,522 after 30 years.", "What gives money more time to compound?", ["Starting earlier", "Spending faster", "A guaranteed return"], 0, "Use the growth lab to test different starting ages.", "Inflation reduces purchasing power. Divide a future balance by (1 + inflation rate) raised to the number of years to estimate today’s dollars."], ["Credit and debt", "APR is an annualized borrowing rate. Interest can increase unpaid debt.", "Imagine buying a $200 gaming accessory using credit.", "At 24% nominal APR with monthly compounding and no payments, $200 becomes $253.65 after 12 months.", "What can unpaid interest do?", ["Reduce debt automatically", "Increase debt", "Guarantee savings"], 1, "Use the debt lab. Actual cards require payments and may calculate interest daily.", "Compare APR, fees and repayment schedules; paying only minimums may extend repayment."], ["Retirement and legacy", "Retirement accounts help people save for later life. Generational wealth includes assets, knowledge and opportunities passed across generations.", "A teen earning money from a job learns about saving, business ownership and family financial goals.", "Putting aside $25 monthly means contributing $300 per year before growth.", "What is one form of generational wealth?", ["Financial knowledge", "Only designer clothing", "Guaranteed stock gains"], 0, "Your family’s starting point does not define your worth.", "A Roth IRA generally requires eligible compensation and is subject to contribution rules; minors may need a custodial account."], ["Your financial plan", "A financial goal identifies what you want, when you want it and how you plan to reach it.", "Plan for a first car, college, trade school, business or emergency savings.", "A $600 goal in 12 months requires $50 per month before interest.", "How much monthly for a $240 goal in 6 months?", ["$20", "$40", "$60"], 1, "Complete your final assessment by answering every lesson question.", "Review risk, liquidity, fees, inflation and your ability to contribute before making a plan."]];
+var IMG='../../assets/kids/chief.webp',POSE='../../assets/kids/chief-pose.webp';
+var KEY='cku-ckprep-lab-v1';
+var current=0,answers={},level=0;
+try{answers=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function money(n){return n.toLocaleString('en-US',{style:'currency',currency:'USD'})}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(answers))}catch(e){}}
+function show(i){
+  current=i;var l=lessons[i];
+  $('lesson').innerHTML='<div class="small" style="font-weight:800;color:#806000">LESSON '+(i+1)+' OF 10</div><h2>'+esc(l[0])+'</h2>'
+  +'<div class="mentor"><img class="'+(i%2?'pose':'')+'" src="'+(i%2?POSE:IMG)+'" alt="Chief"><div><b>Chief explains</b><p>'+esc(l[1])+'</p><p>'+esc(l[2])+'</p></div></div>'
+  +'<h3>Run the numbers</h3><p>'+esc(l[3])+'</p>'
+  +(level?'<h3>Advanced concept</h3><p>'+esc(l[8])+'</p>':'')
+  +'<h3>Chief\'s challenge</h3><p>'+esc(l[4])+'</p><div id="opts"></div><p class="fb" id="feedback" role="status"></p>'
+  +'<div><button class="btn" id="prev">Previous</button><button class="btn gold" id="nxt">Next lesson</button></div>';
+  var box=$('opts');
+  l[5].forEach(function(a,j){var b=document.createElement('button');b.className='btn';b.textContent=a;b.onclick=function(){answer(j)};box.appendChild(b)});
+  if(answers[i]===l[6]){mark(true)}
+  $('prev').onclick=function(){show(Math.max(0,current-1))};
+  $('nxt').onclick=function(){show(Math.min(9,current+1))};
+  update();window.scrollTo(0,0);
+}
+function mark(ok){
+  var l=lessons[current],bs=$('opts').children;
+  for(var k=0;k<bs.length;k++){bs[k].classList.remove('good','wrong');if(ok&&k===l[6])bs[k].classList.add('good')}
+  var f=$('feedback');f.style.color=ok?'#1B9E5A':'#D6453D';f.textContent=ok?'Correct. '+l[7]:'Try again. Review the example above.';
+}
+function answer(j){
+  answers[current]=j;save();
+  var ok=j===lessons[current][6];
+  var bs=$('opts').children;for(var k=0;k<bs.length;k++)bs[k].classList.remove('good','wrong');
+  bs[j].classList.add(ok?'good':'wrong');
+  var f=$('feedback');f.style.color=ok?'#1B9E5A':'#D6453D';f.textContent=ok?'Correct. '+lessons[current][7]:'Try again. Review the example above.';
+  update();
+}
+function update(){
+  var n=lessons.filter(function(l,i){return answers[i]===l[6]}).length;
+  $('progress').value=n;$('status').textContent=n+' of 10 lessons mastered';
+  $('certstatus').textContent=n===10?'All lessons mastered. Your certificate is ready.':'Master all ten lessons to unlock your certificate.';
+  $('print').disabled=n!==10;
+  $('nav').innerHTML='';
+  lessons.forEach(function(l,i){var b=document.createElement('button');b.textContent=i+1+(answers[i]===l[6]?' ✓':'');if(answers[i]===l[6])b.className='done';if(i===current)b.className+=' cur';b.onclick=function(){show(i)};$('nav').appendChild(b)});
+}
+function setLevel(v){level=v;$('l0').classList.toggle('on',v===0);$('l1').classList.toggle('on',v===1);show(current)}
+$('l0').onclick=function(){setLevel(0)};$('l1').onclick=function(){setLevel(1)};
+$('print').onclick=function(){
+  $('certname').textContent=$('student').value||'Student';
+  $('certdate').textContent=new Date().toLocaleDateString();
+  $('certbox').style.display='block';window.print();
+};
+
+/* lab */
+var active='jordan';
+function range(id,label,min,max,val,step){return '<label>'+label+': <b id="'+id+'v"></b><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'" step="'+(step||1)+'"></label>'}
+function mode(m){
+  active=m;
+  [].forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-m')===m)});
+  var c;
+  if(m==='penny')c=range('day','Day',1,30,10);
+  else if(m==='debt')c=range('rate','APR (%)',0,36,24)+range('months','Months',1,24,12);
+  else c=(m==='jordan'?range('spend','Spend today ($)',0,200,100,10):range('principal','Starting money ($)',0,1000,200,25))+range('monthly','Monthly contribution ($)',0,200,25,5)+range('rate','Effective annual return (%)',-5,12,7)+range('years','Years',1,50,20)+range('inflation','Annual inflation (%)',0,8,3);
+  $('controls').innerHTML=c;
+  [].forEach.call($('controls').querySelectorAll('input'),function(i){i.oninput=calc});
+  calc();
+}
+function calc(){
+  var v=function(id){var n=+$(id).value;$(id+'v').textContent=n;return n};
+  var text='',series=[];
+  if(active==='penny'){
+    var d=v('day');
+    text='Day '+d+': <strong>'+money(.01*Math.pow(2,d-1))+'</strong><p>Adding a penny daily instead: '+money(d*.01)+'. A doubling game, not an investment forecast.</p>';
+    series=Array.from({length:d},function(_,i){return .01*Math.pow(2,i)});
+  }else if(active==='debt'){
+    var r0=v('rate')/1200,n0=v('months');var b0=200*Math.pow(1+r0,n0);
+    text='Modeled debt: <strong>'+money(b0)+'</strong><p>Interest: '+money(b0-200)+'. No payments or fees assumed. Actual credit cards require payments.</p>';
+    series=Array.from({length:n0+1},function(_,i){return 200*Math.pow(1+r0,i)});
+  }else{
+    var p=active==='jordan'?200-v('spend'):v('principal'),m=v('monthly'),r=Math.pow(1+v('rate')/100,1/12)-1,y=v('years'),inf=v('inflation')/100;
+    var f=function(t){return p*Math.pow(1+r,12*t)+m*(r===0?12*t:(Math.pow(1+r,12*t)-1)/r)};
+    var b=f(y),c=p+m*y*12;
+    text='Projected balance: <strong>'+money(b)+'</strong><p>Contributed: '+money(c)+'. Gain or loss: '+money(b-c)+'. In today\'s purchasing power: '+money(b/Math.pow(1+inf,y))+'.</p>'
+    +(active==='jordan'?'<p>Spent today: '+money(200-p)+'. If all $200 were invested instead, with the same monthly deposits: '+money(b+(200-p)*Math.pow(1+r,12*y))+'.</p>':'')
+    +'<p>Constant hypothetical return, monthly end deposits, no fees or taxes. Not guaranteed.</p>';
+    series=Array.from({length:y+1},function(_,i){return f(i)});
+  }
+  var max=Math.max.apply(null,series.concat([1]));
+  $('output').innerHTML='<div class="result">'+text+'</div><svg viewBox="0 0 400 180" role="img" aria-label="Balance over time"><path d="M10 10 V160 H390" fill="none" stroke="#aaa"/><polyline fill="none" stroke="#A57500" stroke-width="3" points="'+series.map(function(n,i){return (10+380*i/Math.max(1,series.length-1))+','+(160-145*n/max)}).join(' ')+'"/></svg>';
+}
+[].forEach.call($('tabs').children,function(b){b.onclick=function(){mode(b.getAttribute('data-m'))}});
+show(0);mode('jordan');
+</script>
+</body>
+</html>
