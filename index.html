@@ -104,7 +104,7 @@ var APPS=[
  ['chess/','chess','Cool Kids Chess Club','Play chess against the Cool Kids','#CBD0FF','#EEF0FF','#5A1FC2'],
  ['dollarsandcents/','dollarsandcents','Dollars and Cents','Learn your coins and your dollars','#FFE9A8','#FFF6DC','#C77700'],
  ['rapstudio/','rapstudio','Carter\'s Rap Studio','Make beats and write your bars','#A9EDE6','#E5FAF8','#0E9A8D'],
- ['bebe/','bebe','Cool and Calm with Bebe','Feelings, calm breaths and proud stars','#FFC9E6','#FFEEF7','#D6338A']
+ ['bebe/','bebe','Cool and Calm with BB','Feelings, calm breaths and proud stars','#FFC9E6','#FFEEF7','#D6338A']
 ];
 document.getElementById('tiles').innerHTML=APPS.map(function(a){return '<a class="tile" href="'+a[0]+'" style="--a:'+a[4]+';--b:'+a[5]+';--c:'+a[6]+'"><span class="art"><img src="assets/logos/'+a[1]+'.webp" alt=""></span><span class="name">'+a[2]+'</span><span class="line">'+a[3]+'</span><span class="play">Play '+ARROW+'</span></a>'}).join('');
 var h=new Date().getHours();document.getElementById('hi').textContent=h<12?'☀️ Good morning!':h<17?'🌤️ Good afternoon!':'🌙 Good evening!';
