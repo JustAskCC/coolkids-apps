@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071C35">
+<meta name="theme-color" content="#000000">
 <title>Chief Leader Life: The Money Lab</title>
-<link rel="icon" type="image/png" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/webp" href="../../assets/logos/moneylab.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -16,8 +16,8 @@ button,select,input,textarea{font:inherit}
 :focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 .top{display:flex;gap:8px;padding:10px 14px;max-width:900px;margin:0 auto;flex-wrap:wrap}
 .pill{white-space:nowrap;display:inline-flex;align-items:center;background:#fff;color:var(--navy);border-radius:999px;padding:8px 12px;font-weight:800;font-size:12px;text-decoration:none;box-shadow:0 2px 0 rgba(7,28,53,.18)}
-header{background:var(--navy);color:#fff;padding:18px 16px}
-.hd{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:14px}
+header{background:#000;color:#fff;padding:18px 16px}
+.hd{max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.hd img.wide{width:min(100%,520px);height:auto;border-radius:0;background:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hd img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#fff}.hd img.cll{border-radius:16px;background:none;object-fit:contain}
 .hd small{color:var(--gold);font-weight:800;letter-spacing:.06em}
 .hd h1{margin:2px 0;font-size:clamp(24px,6vw,36px);font-weight:900;line-height:1.1}
@@ -60,7 +60,7 @@ svg{width:100%;height:180px;background:#fff;border-radius:12px;margin-top:8px}
 </head>
 <body>
 <div class="top"><a class="pill" href="../">&larr; CK Prep</a><a class="pill" href="../../">&#8962; All apps</a></div>
-<header><div class="hd"><img class="cll" src="../../assets/logos/chiefleaderlife.webp" alt="Chief Leader Life Foundation logo"><div><small>CHIEF LEADER LIFE</small><h1>The Money Lab</h1><p>Financial literacy for ages 12 to 17</p></div></div></header>
+<header><div class="hd"><img class="wide" src="../../assets/logos/moneylab-wide.webp" alt="Chief Leader Life: The Money Lab"><h1 class="sr">The Money Lab</h1><p>Financial literacy for ages 12 to 17</p></div></header>
 <main>
 <section id="lvlbox"><div class="lvl"><button class="lv on" id="l0"><b>Money Foundations</b><small>Grades 6 to 8</small></button><button class="lv" id="l1"><b>Building Wealth</b><small>Grades 9 to 12</small></button></div>
 <progress id="progress" max="10" value="0"></progress><div class="small" id="status"></div><div class="nav" id="nav"></div></section>
@@ -71,7 +71,7 @@ svg{width:100%;height:180px;background:#fff;border-radius:12px;margin-top:8px}
 <section id="certificate"><h2>Course completion</h2><p id="certstatus"></p>
 <label class="noprint">Optional certificate name (not stored)<input type="text" id="student" maxlength="80"></label>
 <button class="btn gold noprint" id="print" disabled>Print certificate</button>
-<div class="cert" id="certbox"><img class="cll" src="../../assets/logos/chiefleaderlife.webp" alt="" style="border-radius:14px"><h2>Certificate of Completion</h2><p id="certname" style="font-size:22px;font-weight:900"></p><p>has completed The Money Lab</p><p>Chief Leader Life</p><p id="certdate"></p></div></section>
+<div class="cert" id="certbox"><img class="cll" src="../../assets/logos/moneylab.webp" alt="" style="border-radius:14px"><h2>Certificate of Completion</h2><p id="certname" style="font-size:22px;font-weight:900"></p><p>has completed The Money Lab</p><p>Chief Leader Life</p><p id="certdate"></p></div></section>
 <section><h3>Learning notes</h3><p class="small">Original CK Prep teaching content. Educational simulations only. Investment returns fluctuate and losses are possible. No real money or accounts are required.</p></section>
 </main>
 <script>
