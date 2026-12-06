@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14284B">
+<title>CK Prep with Chief</title>
+<link rel="icon" type="image/png" href="../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--navy:#14284B;--ink:#16203A;--soft:#4B5675;--gold:#F5B82E;--bg:#F3F6FC;--card:#fff;--acc:#1E88E5;--acc2:#D6EAFE;--ok:#1B9E5A;--bad:#D6453D}
+body.ms{--acc:#0E9AA7;--acc2:#D5F3F5;--bg:#EEF9FA}
+body.hs{--acc:#2B3F8C;--acc2:#DCE3FA;--bg:#F1F3FB}
+body{margin:0;min-height:100vh;font-family:Montserrat,system-ui,sans-serif;font-weight:600;color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent}
+button,input,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:820px;margin:0 auto}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--navy);border:0;border-radius:999px;padding:8px 11px;font:800 12px Montserrat,system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 0 rgba(20,40,75,.18)}
+.top .sp{flex:1}
+.logo{height:38px;display:flex;align-items:center}
+.logo img{height:38px;width:auto}
+.wordmark{font-weight:900;font-size:20px;color:var(--navy);letter-spacing:-.01em}
+.wordmark b{color:var(--gold);background:var(--navy);border-radius:8px;padding:2px 7px;margin-left:4px;font-size:15px}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px 40px}
+/* home */
+.hero{text-align:center;padding:8px 0 4px}
+.hero h1{margin:6px 0 6px;font-size:clamp(30px,7vw,48px);font-weight:900;line-height:1.08;color:var(--navy)}
+.hero p{margin:0 auto;max-width:520px;line-height:1.5;color:var(--soft);font-size:16px}
+.chiefBig{width:130px;height:130px;margin:6px auto 0;border-radius:50%;overflow:hidden;background:var(--navy);display:flex;align-items:center;justify-content:center;border:5px solid var(--gold)}
+.chiefBig img{width:100%;height:100%;object-fit:cover}
+.chiefBig span{font-size:58px;font-weight:900;color:var(--gold)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.lcard{border:0;text-align:left;border-radius:22px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:6px;min-height:220px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.lcard.ms{background:linear-gradient(160deg,#12AEBB,#0B7C89)}
+.lcard.hs{background:linear-gradient(160deg,#3A55B8,#1B2B66)}
+.lcard .tag{align-self:flex-start;background:rgba(255,255,255,.22);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800}
+.lcard h2{margin:6px 0 0;font-size:25px;font-weight:900;line-height:1.1}
+.lcard p{margin:0;font-size:14px;line-height:1.45;opacity:.95}
+.lcard .go{margin-top:auto;align-self:flex-start;background:var(--gold);color:var(--navy);border-radius:999px;padding:10px 16px;font-weight:900;font-size:15px}
+.note{text-align:center;color:var(--soft);font-size:13px;margin:10px 0 0}
+/* intro */
+.panel{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 4px 0 rgba(20,40,75,.1);margin:12px 0}
+.panel h2{margin:0 0 6px;font-size:24px;font-weight:900;color:var(--navy)}
+.panel h3{margin:14px 0 6px;font-size:16px;font-weight:900;color:var(--acc)}
+.panel p,.panel li{line-height:1.5;font-size:15px}
+.panel ul{margin:6px 0 0;padding-left:20px}
+.btn{border:0;border-radius:999px;background:var(--navy);color:#fff;padding:14px 22px;font-size:17px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn[disabled]{opacity:.4;box-shadow:none}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:0 3px 0 rgba(20,40,75,.18)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* player */
+.bar{height:10px;background:rgba(20,40,75,.12);border-radius:99px;overflow:hidden;margin:2px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.sceneTag{font-size:12px;font-weight:800;color:var(--soft);letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px}
+.chiefRow{display:flex;gap:10px;align-items:flex-start}
+.av{flex:0 0 64px;width:64px;height:64px;border-radius:50%;overflow:hidden;background:var(--navy);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center}
+.av img{width:100%;height:100%;object-fit:cover}
+.av span{font-size:30px;font-weight:900;color:var(--gold)}
+.bubble{position:relative;flex:1;background:#fff;border-radius:6px 20px 20px 20px;padding:14px 16px;font-size:17px;line-height:1.5;box-shadow:0 3px 0 rgba(20,40,75,.12)}
+.bubble .who{font-size:12px;font-weight:900;color:var(--acc);letter-spacing:.05em;margin-bottom:3px}
+.vbtn{position:absolute;right:8px;top:8px;border:0;background:var(--acc2);color:var(--navy);border-radius:50%;width:34px;height:34px;font-size:16px}
+.onscreen{margin-top:12px;background:#0F1B33;color:#fff;border-radius:20px;padding:16px;font-size:16px;line-height:1.5;border:3px solid var(--gold)}
+.onscreen .lab{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;background:var(--gold);color:var(--navy);border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.onscreen table{width:100%;border-collapse:collapse;margin-top:6px}
+.onscreen th,.onscreen td{padding:7px 8px;text-align:left;border-bottom:1px solid rgba(255,255,255,.18);font-size:14px}
+.onscreen th{color:var(--gold);font-weight:800}
+.big{font-size:clamp(26px,6vw,38px);font-weight:900;color:var(--gold);line-height:1.15}
+.formula{font-size:clamp(22px,6vw,32px);font-weight:900;text-align:center;color:var(--gold);padding:8px 0}
+.pause{margin-top:12px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 3px 0 rgba(20,40,75,.12)}
+.pause .lab{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;background:var(--acc);color:#fff;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.pause p{margin:0 0 10px;font-size:16px;line-height:1.45}
+.opts{display:grid;gap:10px}
+.opt{border:3px solid var(--acc2);background:#fff;border-radius:16px;padding:14px;font-size:16px;font-weight:800;text-align:left}
+.opt.sel{border-color:var(--acc);background:var(--acc2)}
+.opt.good{border-color:var(--ok);background:#E5F7EE}
+.opt.wrong{border-color:var(--bad);background:#FCE8E6}
+textarea,input[type=text],input[type=number],input[type=tel]{width:100%;border:3px solid var(--acc2);border-radius:14px;padding:12px;font-size:16px;font-weight:700;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0;line-height:1.45}
+.fb{margin-top:10px;font-weight:800;font-size:15px;line-height:1.45}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.foot{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px}
+/* grid tables for widgets */
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:6px 6px;text-align:left;border-bottom:1px solid #E1E6F2}
+.tbl th{color:var(--soft);font-size:12px;font-weight:800}
+.tbl input{padding:7px 8px;border-radius:10px;font-size:15px}
+.tbl input.ok{border-color:var(--ok);background:#E5F7EE}
+.tbl input.no{border-color:var(--bad);background:#FCE8E6}
+.penny{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:520px){.penny{grid-template-columns:1fr}}
+.pday{display:flex;align-items:center;gap:8px;padding:4px 0}
+.pday b{flex:0 0 52px;font-size:13px;color:var(--soft)}
+.pday input{padding:7px 8px;font-size:15px;border-radius:10px}
+.pday input.ok{border-color:var(--ok);background:#E5F7EE}
+.pday input.no{border-color:var(--bad);background:#FCE8E6}
+.pday.fixed input{background:#F0F3FA;border-color:#E1E6F2}
+.snow{display:flex;align-items:center;justify-content:center;height:150px}
+.snow i{display:block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#CFE6F7 70%,#A9CCE6);box-shadow:0 6px 10px rgba(0,0,0,.25);transition:all .5s}
+.jarRow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #E1E6F2}
+.jarRow .nm{flex:1;line-height:1.3}
+.jarRow .nm small{display:block;color:var(--soft);font-weight:600;font-size:12px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:36px;height:36px;border-radius:50%;border:0;background:var(--acc2);color:var(--navy);font-size:20px;font-weight:900}
+.step span{min-width:46px;text-align:center;font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:3px solid var(--acc2);background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:15px}
+.chip.used{opacity:.35}
+.ranked{counter-reset:n;list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.ranked li{counter-increment:n;background:var(--acc2);border-radius:12px;padding:9px 12px;font-weight:800}
+.ranked li:before{content:counter(n) ". ";color:var(--acc);font-weight:900}
+.calc{background:#F3F6FC;border-radius:16px;padding:12px;margin-top:12px}
+.calc .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc label{font-size:12px;font-weight:800;color:var(--soft);display:block;margin-bottom:3px}
+.calc .res{margin-top:10px;font-size:20px;font-weight:900;color:var(--navy)}
+.modal{position:fixed;inset:0;background:rgba(10,20,45,.6);display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.sheet{background:#fff;border-radius:24px 24px 0 0;max-width:820px;width:100%;max-height:82vh;overflow:auto;padding:18px}
+.sheet h3{margin:0 0 10px;font-size:22px;font-weight:900;color:var(--navy)}
+.word{padding:9px 0;border-bottom:1px solid #E1E6F2;line-height:1.45}
+.word b{color:var(--acc)}
+.done{text-align:center}
+.done .big{color:var(--navy)}
+a.lnk{color:var(--acc);font-weight:800}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="pill" href="../" id="homeLink">&#8962; All apps</a>
+  <button class="pill" id="backBtn" hidden>&larr; Back</button>
+  <span class="sp"></span>
+  <button class="pill" id="wordsBtn" hidden>Key words</button>
+  <span class="logo" id="logo"></span>
+</div>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ---------- helpers ---------- */
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(n,d){d=d==null?2:d;return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function num(s){var v=parseFloat(String(s).replace(/[$,\s%]/g,''));return isNaN(v)?null:v}
+function el(html){html=html.trim();if(/^<tr/i.test(html)){var t=document.createElement('table');t.innerHTML='<tbody>'+html+'</tbody>';return t.querySelector('tr')}var d=document.createElement('div');d.innerHTML=html;return d.firstChild}
+var STORE='cku-ckprep-v1';
+function load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(STORE,JSON.stringify(o))}catch(e){}}
+var SAVED=load();
+
+/* ---------- art slots: drop real files in and they show up ---------- */
+var CHIEF_IMG='../assets/kids/chief.webp';
+var LOGO_IMG='../assets/logos/ckprep.webp';
+function chiefAvatar(cls){
+  var d=document.createElement('div');d.className=cls;
+  var i=new Image();i.alt='Chief';
+  i.onload=function(){d.innerHTML='';d.appendChild(i)};
+  i.onerror=function(){};
+  d.innerHTML='<span>C</span>';i.src=CHIEF_IMG;
+  return d;
+}
+(function(){
+  var L=$('#logo');L.innerHTML='<span class="wordmark">CK<b>Prep</b></span>';
+  var i=new Image();i.alt='CK Prep';
+  i.onload=function(){L.innerHTML='';L.appendChild(i)};
+  i.src=LOGO_IMG;
+})();
+
+/* ---------- voiceover slots ----------
+   Each Chief line has a file name like audio/m1_s2_3.mp3 (lesson, scene, line).
+   Drop the recordings in the audio folder and they play automatically. */
+var voice=null;
+function stopVoice(){if(voice){try{voice.pause()}catch(e){}voice=null}}
+function voiceFor(id,btn){
+  stopVoice();
+  var a=new Audio('audio/'+id+'.mp3');
+  a.addEventListener('canplaythrough',function(){btn.hidden=false});
+  a.addEventListener('error',function(){btn.hidden=true});
+  btn.onclick=function(){stopVoice();voice=a;a.currentTime=0;a.play().catch(function(){})};
+  voice=a;
+  var p=a.play();if(p&&p.catch)p.catch(function(){});
+}
+
+/* ---------- lesson content ---------- */
+function snowRows(){var t=100,r=[];for(var y=1;y<=5;y++){var g=t*0.10;t+=g;r.push([y,g,t])}return r}
+function fv(start,dep,rate,years){var t=start;for(var i=0;i<years;i++){t=t*(1+rate)+dep}return t}
+function chiefLine(t,on){return {k:'chief',t:t,on:on}}
+
+var LESSONS=[
+{
+ id:'m',cls:'ms',level:'Middle School',grades:'Grades 6 to 8',mins:20,
+ title:'The Snowball Effect',
+ blurb:'Chief and you count the car wash money, then find out how small money can grow into big money.',
+ setting:'A Saturday neighborhood car wash. You and Chief just finished washing cars, and now you are counting the cash at a folding table.',
+ learn:['The difference between saving and investing','How compound interest makes money grow faster over time','Why starting early beats starting big','How to split your own money into Save, Spend, Share and Invest'],
+ words:[['Saving','Putting money aside somewhere safe so it\'s there when you need it.'],['Investing','Putting money to work in something you expect to grow, like a company.'],['Principal','The money you start with.'],['Interest','What somebody pays you for using your money.'],['Compound interest','When your money earns money, and then that money earns money too.'],['Stock','A tiny piece of a company. If the company does well, your piece is worth more.'],['Bond','A loan you give a city or a company. They pay you back with interest.'],['Index fund','One basket that holds pieces of hundreds of companies.'],['Risk','The chance your money goes down instead of up. I\'m not going to pretend it doesn\'t happen.'],['Diversify','Don\'t put all your money on one thing.']],
+ scenes:[
+  {t:'The Car Wash Money',steps:[
+   chiefLine('Good work out there today. Help me count this up. ... Okay, $240. Not bad. Now here\'s my question for you. Before we spend any of it, I want to hear what you think.','<div class="lab">ON SCREEN</div><div class="big">$240</div><div>Chief at a folding table with a cash box and a stack of bills. Wet sponges and buckets behind him.</div>'),
+   chiefLine('Somebody walks up and offers you a deal. You can have one million dollars right now. Or you can have one penny today, and that penny doubles every day for 31 days. Which one are you taking?'),
+   {k:'tap',q:'Tap your choice.',opts:['$1 million today','The doubling penny']},
+   chiefLine('Hold that thought. We\'re going to find out together. I\'ll help you think it through.')
+  ]},
+  {t:'The Money Snowball',steps:[
+   chiefLine('You ever roll a snowball down a hill? Starts small. But every time it turns, it grabs more snow. The bigger it gets, the more it grabs. Money can work like that. It\'s called compound interest.'),
+   chiefLine('Say we take $100 of this car wash money and put it somewhere that grows 10% a year. We don\'t touch it. Watch.'),
+   {k:'w',w:'snowball'},
+   chiefLine('Look at the growth column. We never added a dollar. So why does it keep getting bigger?'),
+   {k:'type',q:'Type your answer.',ph:'Why does it keep getting bigger?'},
+   chiefLine('Right. Every year, the 10% is figured on a bigger pile. The money you earned starts earning too.','<div class="lab">ON SCREEN</div><table><tr><th></th><th>Simple interest</th><th>Compound interest</th></tr><tr><td>After 10 years</td><td>$200.00</td><td>'+money(100*Math.pow(1.1,10))+'</td></tr></table><p>After 30 years of compounding: about '+money(100*Math.pow(1.1,30),0)+'.</p>')
+  ]},
+  {t:'Saving or Investing',steps:[
+   chiefLine('Now let me be straight with you. A savings account is safe. Your money\'s protected, but it grows slow. Investing, like buying pieces of companies through an index fund, has grown a lot faster over long stretches of time. But some years it goes down. That\'s the trade. More possible growth comes with more risk.'),
+   chiefLine('What helps you ride out the bad years?'),
+   {k:'tap',q:'Tap one.',opts:['Luck','Time','Picking one hot stock'],right:1,retry:'Not quite. Think about what the snowball needed. Try again.'},
+   chiefLine('Time. The longer you stay in, the more the bumps smooth out. That\'s why starting young is your superpower.')
+  ]},
+  {t:'Your Turn: The Penny Challenge',steps:[
+   chiefLine('Remember that deal? Let\'s settle it. Day 1 is one penny. Every day, you double it. I\'ll do the first three with you.','<div class="lab">ON SCREEN</div><div>Day 1: $0.01<br>Day 2: $0.02<br>Day 3: $0.04</div>'),
+   {k:'w',w:'penny'},
+   chiefLine('So tell me. On Day 20, how are you feeling about that penny?'),
+   {k:'type',q:'Type how you would feel if you picked the penny and saw Day 20.',ph:'On Day 20 I would feel...'},
+   chiefLine('Day 20, it\'s only about $5,200. Most people would quit right there. But Day 31? Over $10.7 million. The big growth comes at the end. That\'s why patience matters. Now, real investments don\'t double every day. The penny just shows you how growth speeds up the longer it runs.')
+  ]},
+  {t:'Your Turn: The Start Early Race',steps:[
+   chiefLine('Let me tell you about two friends from the block.','<div class="lab">ON SCREEN</div><div>Two simple figures on a timeline from age 15 to 65.</div>'),
+   chiefLine('Avery starts investing $50 a month at 15. At 25, Avery stops adding money and just lets it sit. Blake waits. Blake starts at 25 and puts in $50 every month all the way to 65. Both earn about 7% a year. Who has more at 65?'),
+   {k:'tap',q:'Tap Avery or Blake.',opts:['Avery','Blake']},
+   {k:'type',q:'Now tell Chief why.',ph:'I picked them because...'},
+   chiefLine('Avery put in a fourth of what Blake did and still came out ahead. Those first ten years gave Avery\'s money extra time to snowball. Starting early beats starting big.','<table><tr><th></th><th>Avery</th><th>Blake</th></tr><tr><td>Years adding money</td><td>10 (ages 15 to 25)</td><td>40 (ages 25 to 65)</td></tr><tr><td>Total money put in</td><td>$6,000</td><td>$24,000</td></tr><tr><td>Value at age 65</td><td><b>about $141,000</b></td><td><b>about $131,000</b></td></tr></table>')
+  ]},
+  {t:'Your Turn: Your Money Jars',steps:[
+   chiefLine('Here\'s how I\'d handle money coming in. Four jars. Say you get $20 a week. You decide where it goes. It\'s your money, so it\'s your call.','<div class="lab">ON SCREEN</div><div>Chief sets four jars on the car wash table, labeled Save, Spend, Share, Invest.</div>'),
+   {k:'w',w:'jars'},
+   chiefLine('A lot of people say save at least 10% of every dollar you get. Is that too much, just right, or not enough for you? There\'s no wrong answer. I want to know what you think.'),
+   {k:'type',q:'Type your answer.',ph:'For me, 10% is...'}
+  ]},
+  {t:'Chief\'s Wrap Up',steps:[
+   chiefLine('So here\'s what we learned today. Your money can earn money. The earlier you start, the harder it works. And you don\'t need a lot to begin. You just need to begin. This jar\'s yours. Let\'s see how big it gets.','<div class="lab">ON SCREEN</div><div>Chief zips the cash box and hands you the Invest jar.</div>')
+  ]}
+ ],
+ quiz:[
+  {q:'In your own words, what is compound interest?',a:'When your money earns money, and then that money earns money too.'},
+  {q:'Why did Avery beat Blake?',a:'Those first ten years gave Avery\'s money extra time to snowball. Starting early beats starting big.'},
+  {q:'If you could give one piece of money advice to a 4th grader, what would you say?',a:null}
+ ],
+ home:'Show somebody at home the penny challenge and see if they pick the million. Then talk about one thing you want to save for. If your family can, go to a bank or credit union together and ask about a savings account for you.'
+},
+{
+ id:'h',cls:'hs',level:'High School',grades:'Grades 9 to 12',mins:25,
+ title:'Your First Million with Chief',
+ blurb:'Chief sits down with you and your first paycheck to do the real math on building $1 million.',
+ setting:'The neighborhood rec center, end of a summer shift. You just got your first paycheck from your summer job there. Chief sits down with you on the bleachers, phone calculators out.',
+ learn:['How to use the compound interest formula and the Rule of 72','Why time is the biggest factor in building wealth','How to compare investments by risk and return','How a Roth IRA works for a teen with a job'],
+ words:[['Compound interest','Interest on your money plus interest on the interest. It stacks.'],['Rate of return','How much your money grows in a year, as a percent.'],['Stock','Owning a share of a company. It goes up and down with the company and the market.'],['Bond','A loan to a government or company. They pay it back with interest by a set date.'],['CD (Certificate of Deposit)','A bank account that pays a fixed rate if you leave the money alone for a set time.'],['Mutual fund','A big pool of money from lots of people that buys lots of investments.'],['Index fund or ETF','A low cost fund that follows a whole market, like the S&P 500.'],['Diversification','Spreading your money out so one bad pick doesn\'t sink you.'],['Inflation','Prices going up over time. Your dollar buys a little less every year.'],['Roth IRA','A retirement account you fund with money you already paid taxes on. Grow it right and you never pay taxes on the growth.'],['Custodial account','An account a parent or guardian opens and runs for you until you\'re an adult.'],['Dollar cost averaging','Putting in the same amount on a schedule, no matter what the market\'s doing.']],
+ scenes:[
+  {t:'The First Paycheck',steps:[
+   chiefLine('First check. That\'s big. Let me see. ... Okay. Before you tell me what you\'re buying, let me ask you something. You want to be a millionaire someday?','<div class="lab">ON SCREEN</div><div>Chief on the rec center bleachers. You hold a pay stub.</div>'),
+   {k:'tap',q:'Tap one.',opts:['Yes','Maybe','Never thought about it']},
+   chiefLine('Real question then. What\'s more likely to get you there: hitting the Powerball jackpot, or investing a little every month for 40 years?','<div class="lab">ON SCREEN</div><div class="big">1 in 292 million</div><div>Powerball jackpot odds: about 1 in 292 million.</div>'),
+   chiefLine('Yeah. The lottery\'s not a plan. Let\'s build one. I\'ll help you think it through.')
+  ]},
+  {t:'The Math Behind It',steps:[
+   chiefLine('Here\'s the formula that runs all of this. Don\'t let it scare you. It\'s just a recipe.','<div class="lab">ON SCREEN</div><div class="formula">A = P (1 + r &divide; n)<sup>n &times; t</sup></div><div>A = what you end up with.<br>P = what you start with.<br>r = the yearly rate as a decimal.<br>n = how many times a year it compounds.<br>t = number of years.</div>'),
+   chiefLine('And here\'s a shortcut I use all the time. The Rule of 72. Take 72, divide it by your rate of return. That\'s about how many years it takes your money to double. At 7%, what do you get?'),
+   {k:'num',q:'Type your answer in years.',ph:'About how many years?',check:function(v){return v>=9&&v<=11},good:'Yes, about 10 years.',bad:'Try 72 divided by 7. Your calculator is out, use it.'},
+   chiefLine('About 10 years. So $1,000 you invest at 18 and never touch could be around $24,000 by the time you\'re 65. One thousand dollars. No extra deposits.')
+  ]},
+  {t:'Risk Is Real',steps:[
+   chiefLine('Now I\'m going to be straight with you, because nobody was straight with me at your age. Some of these grow faster. Some are safer. You don\'t get both.','<div class="lab">ON SCREEN</div><table><tr><th>Option</th><th>Risk</th><th>What Chief wants you to know</th></tr><tr><td>Savings account</td><td>Very low</td><td>Protected, but it usually grows slower than prices rise.</td></tr><tr><td>CD</td><td>Very low</td><td>Fixed rate. You pay a penalty if you pull out early.</td></tr><tr><td>Bonds</td><td>Low to medium</td><td>Steady interest. Prices move when interest rates change.</td></tr><tr><td>Index fund</td><td>Medium</td><td>Hundreds of companies at once. The S&amp;P 500 has averaged about 10% a year over the long run, about 7% after inflation, with some down years.</td></tr><tr><td>Single stock</td><td>High</td><td>One company can take off or fall apart.</td></tr></table>'),
+   chiefLine('You can\'t control the market. What you can control is when you start, how much you put in, and how long you stay in. That\'s the whole game.')
+  ]},
+  {t:'Your Turn: Does How Often Matter?',steps:[
+   chiefLine('Banks love to brag about compounding daily. Let\'s see if it\'s a big deal. You put $100 in at 3% for one year. Run the formula for each one.'),
+   {k:'w',w:'often'},
+   chiefLine('So what moves the needle more: how often it compounds, or the rate and the years?'),
+   {k:'type',q:'Type your answer.',ph:'What matters more...'},
+   chiefLine('About a nickel\'s difference. Don\'t get distracted by the small stuff. Rate and time are what count.')
+  ]},
+  {t:'Your Turn: The Millionaire Plan',steps:[
+   chiefLine('Say you\'re 18 and your goal is $1 million. Grab the free compound interest calculator at investor.gov. That\'s from the SEC, the government agency that watches over investing. Let\'s figure out what it takes.'),
+   {k:'w',w:'million'},
+   chiefLine('Look at those two rows. What happens when you give yourself 20 fewer years?'),
+   {k:'type',q:'Type your answer.',ph:'With 20 fewer years...'},
+   chiefLine('And be real with me. What could get in the way of this plan? How would you handle it?'),
+   {k:'type',q:'Type one challenge and one way to handle it.',ph:'One challenge, and how I would handle it...'}
+  ]},
+  {t:'Your Turn: Rank the Risk',steps:[
+   chiefLine('Put these in order from safest to riskiest: savings account, CD, government bond, S&P 500 index fund, one tech company\'s stock, a cryptocurrency. Then tell me where you\'d put money for each goal.'),
+   {k:'w',w:'rank'},
+   {k:'w',w:'goals'}
+  ]},
+  {t:'Your Turn: The Summer Job Roth IRA',steps:[
+   chiefLine('This check right here unlocks something most teens don\'t know about. Because you earned it working, you can put it in a Roth IRA. You pay taxes now, while your taxes are low, and if you follow the rules, the growth comes out tax free when you retire. For 2026 the limit is $7,500, or what you earned that year if it\'s less. Allowance and birthday money don\'t count. Since you\'re under 18, a parent or guardian opens it with you as a custodial Roth IRA.','<div class="lab">ON SCREEN</div><div>Chief points at your pay stub.</div>'),
+   chiefLine('Here\'s a story. Jordan works every summer from 16 through 21, earns $3,000 each summer, and puts all of it in a Roth IRA with an index fund. After 21, Jordan never adds another dollar. Figure it at 7%.'),
+   {k:'w',w:'jordan'}
+  ]},
+  {t:'Chief\'s Wrap Up',steps:[
+   chiefLine('So what\'s the plan for this check? I\'m not telling you what to do with it. It\'s yours. But now you know the math. Starting now, even small, puts time on your side. Nobody can give you back years. Use them.','<div class="lab">ON SCREEN</div><div>Chief stands, grabs his keys, and nods at the paycheck.</div>')
+  ]}
+ ],
+ quiz:[
+  {q:'Using the Rule of 72, about how long does money take to double at 9%?',num:function(v){return v>=7.5&&v<=8.5},a:'72 divided by 9 is about 8 years.'},
+  {q:'Name one low risk and one high risk place to put money.',a:'Low risk: a savings account or a CD. High risk: a single stock or a cryptocurrency.'},
+  {q:'What is one money habit you\'ll start this year?',a:null}
+ ],
+ home:'A lot of grownups never learned this. Teach somebody at home the Rule of 72 tonight. If you have a job, sit down together and talk about a savings account or a custodial Roth IRA.'
+}
+];
+
+/* voiceover ids */
+LESSONS.forEach(function(L){L.scenes.forEach(function(S,si){var n=0;S.steps.forEach(function(s){if(s.k==='chief'){n++;s.id=L.id+'1_s'+(si+1)+'_'+n}})})});
+
+/* ---------- state + shell ---------- */
+var app=$('#app'),backBtn=$('#backBtn'),wordsBtn=$('#wordsBtn');
+var cur={L:null,si:0,pi:0};
+function flat(L){var a=[];L.scenes.forEach(function(S,si){S.steps.forEach(function(s,pi){a.push({si:si,pi:pi})})});a.push({quiz:true});a.push({end:true});return a}
+function setTheme(L){document.body.className=L?L.cls:''}
+
+function home(){
+  stopVoice();setTheme(null);cur.L=null;backBtn.hidden=true;wordsBtn.hidden=true;
+  app.innerHTML='';
+  var hero=el('<div class="hero"><div id="hc"></div><h1>CK Prep with Chief</h1><p>Money lessons for big kids. Chief learns right alongside you. He asks first, gives you time, and tells you the truth about risk. Pick your level.</p></div>');
+  app.appendChild(hero);hero.querySelector('#hc').appendChild(chiefAvatar('chiefBig'));
+  var cards=el('<div class="cards"></div>');
+  LESSONS.forEach(function(L){
+    var st=SAVED[L.id]||{};
+    var label=st.done?'Play again':(st.n>0?'Keep going':'Start');
+    var c=el('<button class="lcard '+L.cls+'"><span class="tag">'+L.level+' &middot; '+L.grades+'</span><h2>'+esc(L.title)+'</h2><p>'+esc(L.blurb)+'</p><p>About '+L.mins+' minutes</p><span class="go">'+label+(st.done?' &#10003;':'')+'</span></button>');
+    c.onclick=function(){intro(L)};cards.appendChild(c);
+  });
+  app.appendChild(cards);
+  app.appendChild(el('<p class="note">Voiceovers from Chief are coming soon. For now, read along.</p>'));
+  window.scrollTo(0,0);
+}
+
+function intro(L){
+  stopVoice();setTheme(L);cur.L=L;backBtn.hidden=false;wordsBtn.hidden=false;backBtn.onclick=home;
+  app.innerHTML='';
+  var p=el('<div class="panel"><div class="row" style="margin-bottom:8px"></div><h2>'+esc(L.title)+'</h2><p><b>'+L.level+', '+L.grades+'</b></p><h3>Where we are</h3><p>'+esc(L.setting)+'</p><h3>What you\'ll learn with Chief</h3><ul>'+L.learn.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="foot"><button class="btn ghost" id="wd">Key words</button><button class="btn gold" id="go">Let\'s go</button></div></div>');
+  p.querySelector('.row').appendChild(chiefAvatar('av'));
+  app.appendChild(p);
+  p.querySelector('#go').onclick=function(){hist=[];cur.si=0;cur.pi=0;play()};
+  p.querySelector('#wd').onclick=showWords;
+  window.scrollTo(0,0);
+}
+wordsBtn.onclick=showWords;
+function showWords(){
+  var L=cur.L;if(!L)return;
+  var m=el('<div class="modal"><div class="sheet"><h3>Chief\'s Key Words</h3>'+L.words.map(function(w){return '<div class="word"><b>'+esc(w[0])+'</b><br>'+esc(w[1])+'</div>'}).join('')+'<div class="foot"><button class="btn gold" id="cl">Got it</button></div></div></div>');
+  m.onclick=function(e){if(e.target===m)m.remove()};
+  m.querySelector('#cl').onclick=function(){m.remove()};
+  document.body.appendChild(m);
+}
+
+function progress(L){
+  var f=flat(L),idx=0;
+  for(var i=0;i<f.length;i++){var x=f[i];if(x.si===cur.si&&x.pi===cur.pi&&!x.quiz&&!x.end){idx=i;break}}
+  return Math.round(100*idx/(f.length-1));
+}
+function mark(L){var st=SAVED[L.id]||{};var f=flat(L),i=0;for(var k=0;k<f.length;k++){if(f[k].si===cur.si&&f[k].pi===cur.pi){i=k}}st.n=Math.max(st.n||0,i);SAVED[L.id]=st;save(SAVED)}
+
+/* navigation through steps */
+var hist=[];
+function next(){hist.push({si:cur.si,pi:cur.pi});var L=cur.L,S=L.scenes[cur.si];
+  if(cur.pi<S.steps.length-1){cur.pi++;play()}
+  else if(cur.si<L.scenes.length-1){cur.si++;cur.pi=0;play()}
+  else quiz(0)}
+backBtn.onclick=function(){
+  if(!cur.L){home();return}
+  if(hist.length){var h=hist.pop();cur.si=h.si;cur.pi=h.pi;play(true)}else intro(cur.L)
+};
+
+function shell(L,tag){
+  app.innerHTML='';
+  var top=el('<div><div class="bar"><i style="width:'+progress(L)+'%"></i></div><p class="sceneTag">'+esc(tag)+'</p></div>');
+  app.appendChild(top);
+  return top;
+}
+function bubble(text,id){
+  var b=el('<div class="chiefRow"><div class="bubbleWrap" style="display:contents"></div></div>');
+  b.insertBefore(chiefAvatar('av'),b.firstChild);
+  var bb=el('<div class="bubble"><div class="who">CHIEF</div><span></span><button class="vbtn" hidden aria-label="Play Chief\'s voice">&#128266;</button></div>');
+  bb.querySelector('span').textContent=text;
+  b.appendChild(bb);
+  if(id)voiceFor(id,bb.querySelector('.vbtn'));
+  return b;
+}
+function footer(label,fn,disabled){
+  var f=el('<div class="foot"><span></span><button class="btn gold" id="nx">'+label+'</button></div>');
+  var b=f.querySelector('#nx');b.disabled=!!disabled;b.onclick=function(){stopVoice();fn()};
+  return f;
+}
+
+function play(){
+  var L=cur.L,S=L.scenes[cur.si],s=S.steps[cur.pi];
+  setTheme(L);mark(L);wordsBtn.hidden=false;backBtn.hidden=false;
+  var tag='Scene '+(cur.si+1)+' of '+L.scenes.length+': '+S.t;
+  var root=shell(L,tag);
+  if(s.k==='chief'){
+    root.appendChild(bubble(s.t,s.id));
+    if(s.on)root.appendChild(el('<div class="onscreen">'+s.on+'</div>'));
+    root.appendChild(footer('Continue',next));
+  }else{
+    stopVoice();
+    var panel=el('<div class="pause"><span class="lab">'+(s.k==='w'?'YOUR TURN':'PAUSE')+'</span></div>');
+    root.appendChild(panel);
+    var foot=footer('Continue',next,true);
+    var ok=function(){foot.querySelector('#nx').disabled=false};
+    if(s.k==='tap')tapStep(s,panel,ok);
+    else if(s.k==='type')typeStep(s,panel,ok);
+    else if(s.k==='num')numStep(s,panel,ok);
+    else if(s.k==='w')WIDGETS[s.w](panel,ok);
+    root.appendChild(foot);
+  }
+  window.scrollTo(0,0);
+}
+
+/* ---------- step kinds ---------- */
+function tapStep(s,panel,ok){
+  panel.insertAdjacentHTML('beforeend','<p>'+esc(s.q)+'</p><div class="opts"></div><div class="fb"></div>');
+  var box=panel.querySelector('.opts'),fb=panel.querySelector('.fb');
+  s.opts.forEach(function(o,i){
+    var b=el('<button class="opt">'+esc(o)+'</button>');
+    b.onclick=function(){
+      [].forEach.call(box.children,function(c){c.classList.remove('sel','wrong','good')});
+      if(s.right!=null){
+        if(i===s.right){b.classList.add('good');fb.className='fb good';fb.textContent='That\'s it.';ok()}
+        else{b.classList.add('wrong');fb.className='fb bad';fb.textContent=s.retry||'Try again.'}
+      }else{b.classList.add('sel');ok()}
+    };
+    box.appendChild(b);
+  });
+}
+function typeStep(s,panel,ok){
+  panel.insertAdjacentHTML('beforeend','<p>'+esc(s.q)+'</p><textarea placeholder="'+esc(s.ph||'')+'"></textarea><p class="hint">Write at least a few words. There is no wrong answer here, Chief wants to know what you think.</p>');
+  var t=panel.querySelector('textarea');
+  t.oninput=function(){if(t.value.trim().length>=3)ok()};
+}
+function numStep(s,panel,ok){
+  panel.insertAdjacentHTML('beforeend','<p>'+esc(s.q)+'</p><input type="tel" inputmode="decimal" placeholder="'+esc(s.ph||'')+'"><div class="row" style="margin-top:10px"><button class="btn ghost" id="ck">Check</button></div><div class="fb"></div>');
+  var i=panel.querySelector('input'),fb=panel.querySelector('.fb');
+  panel.querySelector('#ck').onclick=function(){
+    var v=num(i.value);
+    if(v!=null&&s.check(v)){fb.className='fb good';fb.textContent=s.good;ok()}
+    else{fb.className='fb bad';fb.textContent=s.bad}
+  };
+}
+
+/* ---------- widgets ---------- */
+var WIDGETS={
+snowball:function(panel,ok){
+  var rows=snowRows(),shown=0;
+  panel.insertAdjacentHTML('beforeend','<p>Tap to roll the snowball one year at a time. We never add a dollar.</p><div class="snow"><i></i></div><table class="tbl"><thead><tr><th>Year</th><th>Growth that year</th><th>Total</th></tr></thead><tbody><tr><td>Start</td><td></td><td>$100.00</td></tr></tbody></table><div class="row" style="margin-top:10px"><button class="btn ghost" id="roll">Roll it</button></div>');
+  var tb=panel.querySelector('tbody'),sn=panel.querySelector('.snow i'),rb=panel.querySelector('#roll');
+  function size(t){var d=40+Math.min(110,(t-100)*1.6+0);sn.style.width=sn.style.height=d+'px'}
+  size(100);
+  rb.onclick=function(){
+    if(shown>=rows.length)return;var r=rows[shown++];
+    tb.insertAdjacentHTML('beforeend','<tr><td>'+r[0]+'</td><td>'+money(r[1])+'</td><td>'+money(r[2])+'</td></tr>');
+    size(r[2]*2.2);
+    if(shown>=rows.length){rb.disabled=true;rb.textContent='All rolled';ok()}
+  };
+},
+penny:function(panel,ok){
+  var cells=[],html='';
+  function exact(d){return Math.round(Math.pow(2,d-1))/100}
+  panel.insertAdjacentHTML('beforeend','<p>Fill in the chart. Use a calculator after Day 15, or tap the button to have the calculator do the rest.</p><div class="penny" id="pg"></div><div class="row" style="margin-top:12px"><button class="btn ghost" id="ck">Check</button><button class="btn ghost" id="auto">Calculator, fill Days 16 to 31</button></div><div class="fb"></div>');
+  var g=panel.querySelector('#pg'),fb=panel.querySelector('.fb');
+  for(var d=1;d<=31;d++){
+    var row=el('<div class="pday'+(d<=3?' fixed':'')+'"><b>Day '+d+'</b><input type="tel" inputmode="decimal" '+(d<=3?'readonly value="'+money(exact(d))+'"':'placeholder="Total"')+'></div>');
+    g.appendChild(row);cells.push(row.querySelector('input'));
+  }
+  function fill(a,b){for(var d=a;d<=b;d++)cells[d-1].value=money(exact(d))}
+  panel.querySelector('#auto').onclick=function(){fill(16,31)};
+  panel.querySelector('#ck').onclick=function(){
+    var bad=0,empty=0;
+    for(var d=4;d<=31;d++){
+      var i=cells[d-1],v=num(i.value);
+      i.classList.remove('ok','no');
+      if(v==null){empty++;continue}
+      var e=exact(d),tol=Math.max(0.011,e*0.002);
+      if(Math.abs(v-e)<=tol)i.classList.add('ok');else{i.classList.add('no');bad++}
+    }
+    if(empty){fb.className='fb bad';fb.textContent='Keep going, '+empty+' days left to fill in.'}
+    else if(bad){fb.className='fb bad';fb.textContent=bad+' to fix. Each day is double the day before.'}
+    else{fb.className='fb good';fb.textContent='All 31 days right. You passed $1,000 on Day 18 and $1 million on Day 28.';ok()}
+  };
+},
+jars:function(panel,ok){
+  var jars=[['Save','Goals in the next few months',25],['Spend','Fun stuff and things I need now',40],['Share','People or causes I care about',10],['Invest','Money I leave alone for years',25]];
+  panel.insertAdjacentHTML('beforeend','<p>Split your $20 a week. Use the plus and minus buttons. Percents need to add up to 100.</p><div id="jr"></div><table class="tbl" style="margin-top:8px"><tr><td><b>Total</b></td><td id="tp"></td><td id="td"></td><td id="ty"></td></tr></table><div class="fb"></div>');
+  var jr=panel.querySelector('#jr'),fb=panel.querySelector('.fb');
+  jars.forEach(function(j,i){
+    var r=el('<div class="jarRow"><div class="nm"><b>'+j[0]+'</b><small>'+j[1]+'</small><small class="calcs"></small></div><div class="step"><button aria-label="less">&minus;</button><span></span><button aria-label="more">+</button></div></div>');
+    var sp=r.querySelector('span');
+    function draw(){sp.textContent=j[2]+'%';r.querySelector('.calcs').textContent=money(20*j[2]/100)+' a week, '+money(20*j[2]/100*52)+' after 1 year';tot()}
+    var bs=r.querySelectorAll('button');
+    bs[0].onclick=function(){j[2]=Math.max(0,j[2]-5);draw()};
+    bs[1].onclick=function(){j[2]=Math.min(100,j[2]+5);draw()};
+    r._draw=draw;jr.appendChild(r);
+  });
+  function tot(){
+    var t=jars.reduce(function(a,j){return a+j[2]},0);
+    panel.querySelector('#tp').textContent=t+'%';panel.querySelector('#td').textContent=money(20*t/100,0)+' a week';panel.querySelector('#ty').textContent=money(20*t/100*52,0)+' a year';
+    if(t===100){fb.className='fb good';fb.textContent='That adds up to $20 a week, or $1,040 a year. Your call, your jars.';ok()}
+    else{fb.className='fb bad';fb.textContent=t<100?('You have '+(100-t)+'% left to place.'):('You are '+(t-100)+'% over.')}
+  }
+  [].forEach.call(jr.children,function(r){r._draw()});
+},
+often:function(panel,ok){
+  var rows=[['Once a year',1],['Quarterly',4],['Monthly',12],['Daily',365]];
+  panel.insertAdjacentHTML('beforeend','<p>Use A = P (1 + r &divide; n)<sup>n &times; t</sup> with P = $100, r = 0.03, t = 1. Round to the cent.</p><table class="tbl"><thead><tr><th>Compounded</th><th>n</th><th>Ending amount</th></tr></thead><tbody></tbody></table><div class="row" style="margin-top:10px"><button class="btn ghost" id="ck">Check</button></div><div class="fb"></div>');
+  var tb=panel.querySelector('tbody'),ins=[],fb=panel.querySelector('.fb');
+  rows.forEach(function(r){
+    var tr=el('<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><input type="tel" inputmode="decimal" placeholder="$"></td></tr>');
+    tb.appendChild(tr);ins.push(tr.querySelector('input'));
+  });
+  panel.querySelector('#ck').onclick=function(){
+    var bad=0,empty=0;
+    rows.forEach(function(r,i){
+      var e=100*Math.pow(1+0.03/r[1],r[1]),v=num(ins[i].value);ins[i].classList.remove('ok','no');
+      if(v==null){empty++;return}
+      if(Math.abs(v-e)<=0.011)ins[i].classList.add('ok');else{ins[i].classList.add('no');bad++}
+    });
+    if(empty){fb.className='fb bad';fb.textContent='Fill in all four.'}
+    else if(bad){fb.className='fb bad';fb.textContent='Check the red ones. Divide 0.03 by n first, add 1, then raise it to the power n.'}
+    else{fb.className='fb good';fb.textContent='Yes. $103.00, $103.03, $103.04, $103.05. Barely any difference.';ok()}
+  };
+},
+million:function(panel,ok){
+  var goals=[['$1 million by age 68',50,20000,2460],['$1 million by age 48',30,33333,10590]];
+  panel.insertAdjacentHTML('beforeend','<p>For each goal, how much do you put in per year? No growth: divide $1,000,000 by the years. At 7%: use the calculator below and adjust the yearly deposit until the total reaches about $1,000,000.</p><table class="tbl"><thead><tr><th>Goal</th><th>Years</th><th>No growth</th><th>At 7%</th></tr></thead><tbody></tbody></table>'
+   +'<div class="calc"><div class="g"><div><label>Yearly deposit</label><input type="tel" id="cd" value="1000"></div><div><label>Years</label><input type="tel" id="cy" value="50"></div><div><label>Yearly growth %</label><input type="tel" id="cr" value="7"></div><div><label>Starting money</label><input type="tel" id="cs" value="0"></div></div><div class="res" id="cres"></div><p class="hint">You can also use the free calculator at <a class="lnk" target="_blank" rel="noopener" href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator">investor.gov</a>.</p></div>'
+   +'<div class="row" style="margin-top:10px"><button class="btn ghost" id="ck">Check</button></div><div class="fb"></div>');
+  var tb=panel.querySelector('tbody'),ins=[],fb=panel.querySelector('.fb');
+  goals.forEach(function(g){
+    var tr=el('<tr><td>'+g[0]+'</td><td>'+g[1]+'</td><td><input type="tel" inputmode="decimal" placeholder="$"></td><td><input type="tel" inputmode="decimal" placeholder="$"></td></tr>');
+    tb.appendChild(tr);var q=tr.querySelectorAll('input');ins.push(q);
+  });
+  function calc(){
+    var d=num(panel.querySelector('#cd').value)||0,y=num(panel.querySelector('#cy').value)||0,r=(num(panel.querySelector('#cr').value)||0)/100,s=num(panel.querySelector('#cs').value)||0;
+    panel.querySelector('#cres').textContent='Ending total: '+money(fv(s,d,r,y),0);
+  }
+  [].forEach.call(panel.querySelectorAll('.calc input'),function(i){i.oninput=calc});calc();
+  panel.querySelector('#ck').onclick=function(){
+    var bad=0,empty=0;
+    goals.forEach(function(g,i){
+      var a=num(ins[i][0].value),b=num(ins[i][1].value);
+      ins[i][0].classList.remove('ok','no');ins[i][1].classList.remove('ok','no');
+      if(a==null||b==null){empty++;return}
+      if(Math.abs(a-g[2])<=g[2]*0.01)ins[i][0].classList.add('ok');else{ins[i][0].classList.add('no');bad++}
+      if(Math.abs(b-g[3])<=g[3]*0.04)ins[i][1].classList.add('ok');else{ins[i][1].classList.add('no');bad++}
+    });
+    if(empty){fb.className='fb bad';fb.textContent='Fill in both rows.'}
+    else if(bad){fb.className='fb bad';fb.textContent='Check the red ones. With no growth it is just $1,000,000 divided by the years. For 7%, keep adjusting the yearly deposit in the calculator.'}
+    else{fb.className='fb good';fb.textContent='About $2,460 a year (about $205 a month) for 50 years, or about $10,590 a year (about $882 a month) for 30 years.';ok()}
+  };
+},
+rank:function(panel,ok){
+  var items=['Savings account','CD','Government bond','S&P 500 index fund','One tech company\'s stock','A cryptocurrency'];
+  var usual=items.slice();
+  var shuffled=['One tech company\'s stock','Savings account','A cryptocurrency','Government bond','CD','S&P 500 index fund'];
+  var chosen=[];
+  panel.insertAdjacentHTML('beforeend','<p>Tap them in order, safest first, riskiest last.</p><div class="chips"></div><ol class="ranked"></ol><div class="row" style="margin-top:10px"><button class="btn ghost" id="rs">Start over</button></div><div class="fb"></div>');
+  var chips=panel.querySelector('.chips'),ol=panel.querySelector('.ranked'),fb=panel.querySelector('.fb');
+  function draw(){
+    chips.innerHTML='';
+    shuffled.forEach(function(n){
+      var b=el('<button class="chip'+(chosen.indexOf(n)>-1?' used':'')+'">'+esc(n)+'</button>');
+      b.onclick=function(){if(chosen.indexOf(n)>-1)return;chosen.push(n);draw();finish()};
+      chips.appendChild(b);
+    });
+    ol.innerHTML=chosen.map(function(n){return '<li>'+esc(n)+'</li>'}).join('');
+  }
+  function finish(){
+    if(chosen.length<items.length){fb.textContent='';return}
+    var same=chosen.every(function(n,i){return n===usual[i]});
+    fb.className='fb good';
+    fb.textContent=same?'That is the usual order, safest to riskiest.':'Here is the usual order, safest to riskiest: savings account, CD, government bond, index fund, single stock, cryptocurrency. Risk can shift a little, but that is how most people line them up.';
+    ok();
+  }
+  panel.querySelector('#rs').onclick=function(){chosen=[];fb.textContent='';draw()};
+  draw();
+},
+goals:function(panel,ok){
+  var gs=['Emergency money I might need next month','A car I want in 2 years','Retirement 45 years from now'];
+  panel.insertAdjacentHTML('beforeend','<p>Now tell Chief where you would put money for each goal, and why.</p>');
+  var ts=gs.map(function(g){
+    var d=el('<div style="margin-top:8px"><label style="font-size:13px;font-weight:800;color:var(--soft)">'+esc(g)+'</label><textarea style="min-height:64px" placeholder="Where I would put it and why"></textarea></div>');
+    panel.appendChild(d);return d.querySelector('textarea');
+  });
+  function chk(){if(ts.every(function(t){return t.value.trim().length>=3}))ok()}
+  ts.forEach(function(t){t.oninput=chk});
+  panel.insertAdjacentHTML('beforeend','<p class="hint">Chief\'s thinking: emergency money in a savings account. A car in 2 years in a savings account or a CD. Retirement in a diversified index fund. Your reasons count most.</p>');
+},
+jordan:function(panel,ok){
+  panel.insertAdjacentHTML('beforeend','<p>1. How much did Jordan put in total?</p><input type="tel" inputmode="decimal" id="j1" placeholder="$">'
+   +'<p style="margin-top:12px">2. Use the calculator. About how much does Jordan have at 65?</p><input type="tel" inputmode="decimal" id="j2" placeholder="$">'
+   +'<div class="calc"><div class="g"><div><label>Starting money</label><input type="tel" id="cs" value="0"></div><div><label>Yearly deposit</label><input type="tel" id="cd" value="3000"></div><div><label>Years of deposits</label><input type="tel" id="cy" value="6"></div><div><label>Years it then sits</label><input type="tel" id="cz" value="44"></div></div><div class="res" id="cres"></div><p class="hint">Growth is 7% a year. Or use the free calculator at <a class="lnk" target="_blank" rel="noopener" href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator">investor.gov</a>.</p></div>'
+   +'<p style="margin-top:12px">3. Look it up: what is the difference between a Roth IRA and a traditional IRA? Why might a Roth make sense for a teen?</p><textarea id="j3" placeholder="What I found..."></textarea><div class="row" style="margin-top:10px"><button class="btn ghost" id="ck">Check</button></div><div class="fb"></div>');
+  function calc(){
+    var s=num(panel.querySelector('#cs').value)||0,d=num(panel.querySelector('#cd').value)||0,y=num(panel.querySelector('#cy').value)||0,z=num(panel.querySelector('#cz').value)||0;
+    var a=fv(s,d,0.07,y);var b=fv(a,0,0.07,z);
+    panel.querySelector('#cres').textContent='Ending total: '+money(b,0);
+  }
+  [].forEach.call(panel.querySelectorAll('.calc input'),function(i){i.oninput=calc});calc();
+  var fb=panel.querySelector('.fb');
+  panel.querySelector('#ck').onclick=function(){
+    var a=num(panel.querySelector('#j1').value),b=num(panel.querySelector('#j2').value),t=panel.querySelector('#j3').value.trim();
+    var m=[];
+    if(a!==18000)m.push('Question 1: 6 summers times $3,000.');
+    if(b==null||b<350000||b>450000)m.push('Question 2: try the calculator with 6 years of deposits, then let it sit.');
+    if(t.length<3)m.push('Question 3: write what you found.');
+    if(m.length){fb.className='fb bad';fb.textContent=m.join(' ')}
+    else{fb.className='fb good';fb.textContent='Jordan put in $18,000 and has roughly $394,000 at 65. Six summers of saving, and time did the rest.';ok()}
+  };
+}
+};
+
+/* ---------- quiz + end ---------- */
+function quiz(i){
+  var L=cur.L;setTheme(L);stopVoice();
+  var q=L.quiz[i];
+  var root=shell(L,'Show Chief What You Know: question '+(i+1)+' of '+L.quiz.length);
+  var bar=root.querySelector('.bar i');bar.style.width=Math.round(100*(flat(L).length-2)/(flat(L).length-1))+'%';
+  root.appendChild(bubble('Show me what you got. ',null));
+  var panel=el('<div class="pause"><span class="lab">PAUSE</span><p>'+esc(q.q)+'</p></div>');
+  root.appendChild(panel);
+  var foot=footer(i<L.quiz.length-1?'Next question':'Finish',function(){i<L.quiz.length-1?quiz(i+1):end()},true);
+  var ok=function(){foot.querySelector('#nx').disabled=false};
+  if(q.num){
+    panel.insertAdjacentHTML('beforeend','<input type="tel" inputmode="decimal" placeholder="Years"><div class="row" style="margin-top:10px"><button class="btn ghost" id="ck">Check</button></div><div class="fb"></div>');
+    var inp=panel.querySelector('input'),fb=panel.querySelector('.fb');
+    panel.querySelector('#ck').onclick=function(){var v=num(inp.value);if(v!=null&&q.num(v)){fb.className='fb good';fb.textContent=q.a;ok()}else{fb.className='fb bad';fb.textContent='Try 72 divided by the rate.'}};
+  }else{
+    panel.insertAdjacentHTML('beforeend','<textarea placeholder="Your answer"></textarea><div class="fb"></div>');
+    var t=panel.querySelector('textarea'),f2=panel.querySelector('.fb'),shown=false;
+    t.oninput=function(){if(t.value.trim().length>=3){ok();if(!shown&&q.a){shown=true;f2.className='fb good';f2.textContent='Chief\'s answer: '+q.a}}};
+  }
+  root.appendChild(foot);
+  window.scrollTo(0,0);
+}
+function end(){
+  var L=cur.L;setTheme(L);stopVoice();
+  var st=SAVED[L.id]||{};st.done=true;SAVED[L.id]=st;save(SAVED);
+  app.innerHTML='';
+  var d=el('<div class="panel done"><div style="display:flex;justify-content:center"></div><div class="big" style="margin-top:10px">Nice work.</div><p>You finished <b>'+esc(L.title)+'</b> with Chief.</p><h3>Take It Home</h3><p>'+esc(L.home)+'</p><div class="foot" style="justify-content:center"><button class="btn ghost" id="again">Play again</button><button class="btn gold" id="hm">More lessons</button></div></div>');
+  d.firstChild.appendChild(chiefAvatar('chiefBig'));
+  app.appendChild(d);
+  d.querySelector('#hm').onclick=home;
+  d.querySelector('#again').onclick=function(){hist=[];intro(L)};
+  window.scrollTo(0,0);
+}
+
+window.__ckprep={LESSONS:LESSONS};
+home();
+</script>
+</body>
+</html>
