@@ -333,7 +333,7 @@ function home(){
     var c=el('<button class="lcard '+L.cls+'"><span class="tag">'+L.level+' &middot; '+L.grades+'</span><h2>'+esc(L.title)+'</h2><p>'+esc(L.blurb)+'</p><p>About '+L.mins+' minutes</p><span class="go">'+label+(st.done?' &#10003;':'')+'</span></button>');
     c.onclick=function(){intro(L)};cards.appendChild(c);
   });
-  var lab=el('<a class="lcard lab" href="lab/" style="text-decoration:none;background:linear-gradient(160deg,#0B2A4D,#071C35)"><span class="tag">Ages 12 to 17 &middot; Grades 6 to 12</span><h2>Chief\'s Money Lab</h2><p>Ten lessons, a money lab with sliders, challenge questions and a printable certificate.</p><span class="go">Open the lab</span></a>');
+  var lab=el('<a class="lcard lab" href="lab/" style="text-decoration:none;background:linear-gradient(160deg,#0B2A4D,#071C35)"><span class="tag">Chief Leader Life &middot; Ages 12 to 17</span><h2>The Money Lab</h2><p>Ten lessons, a money lab with sliders, challenge questions and a printable certificate.</p><span class="go">Open The Money Lab</span></a>');
   lab.style.gridColumn='1 / -1';lab.style.minHeight='0';
   cards.appendChild(lab);
   app.appendChild(cards);

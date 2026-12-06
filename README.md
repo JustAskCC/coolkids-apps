@@ -11,7 +11,7 @@ Learning apps starring the Cool Kids, live at **[apps.coolkidsuniversity.com](ht
 | Math Club (grades 1 to 5) | `mathclub/` | [apps.coolkidsuniversity.com/mathclub](https://apps.coolkidsuniversity.com/mathclub/) |
 | Dollars and Cents (money for kids) | `dollarsandcents/` | [apps.coolkidsuniversity.com/dollarsandcents](https://apps.coolkidsuniversity.com/dollarsandcents/) |
 | CK Prep with Chief (investing lessons) | `ckprep/` | [apps.coolkidsuniversity.com/ckprep](https://apps.coolkidsuniversity.com/ckprep/) |
-| Chief's Money Lab (10 lessons inside CK Prep) | `ckprep/lab/` | [apps.coolkidsuniversity.com/ckprep/lab](https://apps.coolkidsuniversity.com/ckprep/lab/) |
+| The Money Lab by Chief Leader Life (10 lessons inside CK Prep) | `ckprep/lab/` | [apps.coolkidsuniversity.com/ckprep/lab](https://apps.coolkidsuniversity.com/ckprep/lab/) |
 | Carter's Rap Studio | `rapstudio/` | [apps.coolkidsuniversity.com/rapstudio](https://apps.coolkidsuniversity.com/rapstudio/) |
 
 Cool Kids University and its characters are owned by CiCi Caver. See `LICENSE`.
