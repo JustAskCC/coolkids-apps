@@ -324,6 +324,7 @@ footer{text-align:center;font-size:13px;font-weight:600;color:var(--soft);paddin
 <script src="buddies.js"></script>
 <script src="answers.js"></script>
 <script src="answers_more.js"></script>
+<script src="calendar_answers.js"></script>
 <script src="calendar.js"></script>
 <script src="coach.js"></script>
 <script src="lookup.js" defer></script>
@@ -642,7 +643,7 @@ function cfg(){ if (CHALLENGES[d.mode]) return CHALLENGES[d.mode]; if (d.mode===
 /* Older writers (grades 5 and up) get the longer buddy entry, so the buddy writes about as much as they do. */
 function bigWriter(){ return d.mode==="chloe" || (d.mode!=="carter" && (state.grade ?? 1) >= 2); }
 function withMore(text, extra){ return (text && extra && bigWriter()) ? text+"\n\n"+extra : (text||""); }
-function refText(ref){ if (!ref) return ""; const p = ref.split(":"); if (p[0]==="daily") return withMore((ANSWERS.daily[+p[1]]||[])[+p[2]], (((window.ANSWERS_MORE||{}).daily||[])[+p[1]]||[])[+p[2]]); return withMore((ANSWERS[p[0]]||[])[+p[1]], ((window.ANSWERS_MORE||{})[p[0]]||[])[+p[1]]); }
+function refText(ref){ if (!ref) return ""; const p = ref.split(":"); if (p[0]==="cal") { const r = ((window.CAL_ANSWERS||{})[p[1]]||[])[+p[2]]; return r ? withMore(r[0], r[1]) : ""; } if (p[0]==="daily") return withMore((ANSWERS.daily[+p[1]]||[])[+p[2]], (((window.ANSWERS_MORE||{}).daily||[])[+p[1]]||[])[+p[2]]); return withMore((ANSWERS[p[0]]||[])[+p[1]], ((window.ANSWERS_MORE||{})[p[0]]||[])[+p[1]]); }
 function ymd(dt){ return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"); }
 let calView = null;
 function renderCal(){
